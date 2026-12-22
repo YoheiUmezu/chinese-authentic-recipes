@@ -1,0 +1,8 @@
+# Offline fixtures for `collect.mjs --dry-run` (hosts are reserved .example names; nothing is fetched).
+#! source=Fixture 百科 tier=reference
+https://fixtures.example/recipe/mapo-doufu
+#! source=Fixture 食譜 tier=editorial
+https://fixtures.example/recipe/lurou-fan
+https://fixtures.example/recipe/huiguorou
+https://fixtures.example/recipe/mapo-doufu
+https://fixtures.example/recipe/not-found

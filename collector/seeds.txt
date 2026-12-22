@@ -1,0 +1,489 @@
+# =============================================================================
+# seeds.txt — one-off collection seeds (CANDIDATE URLs only; nothing has been collected)
+#
+# Format
+#   - one URL per line; blank lines and lines starting with "#" are ignored
+#   - "#! source=… tier=…" sets metadata for the URLs that follow it
+# Provenance
+#   - Candidates came from WebSearch results (no URL was guessed or constructed).
+#   - Each URL was checked once with curl for HTTP status / redirect target / robots.txt ONLY (bodies discarded).
+#   - Blocked or unsuitable candidates are kept as comments ("# [blocked] …") and listed in docs/seed-status.md.
+#   - Only traditional preparations; no 快手/懒人/简易/减脂/微波炉/空气炸锅 variants.
+#   - The checks ran from the operator's normal network, NOT through the US VPN. Mainland-China hosts may behave
+#     differently (slower, blocked) from a US exit; see docs/seed-status.md.
+#   - Collect once; re-runs skip URLs already present in raw/manifest.json.
+#   - Regenerate with: node scripts/check-seeds.mjs && node scripts/build-seeds.mjs
+# =============================================================================
+
+
+# ===== 北部 (north) — active 22 / commented out 32 =====
+#! source=icook.tw tier=blog
+# 北京烤鴨（繁体）
+https://icook.tw/recipes/182351
+# 北京烤鴨（繁体）
+https://icook.tw/recipes/358035
+# 蔥燒海參（繁体）
+https://icook.tw/recipes/335884
+# 蔥燒海參（繁体）
+https://icook.tw/recipes/368322
+# 刀削麵（繁体）
+https://icook.tw/recipes/315925
+# 地三鮮（繁体）
+https://icook.tw/recipes/72476
+#! source=food.ltn.com.tw tier=editorial
+# 東北地三鮮（繁体）
+https://food.ltn.com.tw/article/1660
+#! source=icook.tw tier=blog
+# 東北酸菜白肉鍋（繁体）
+https://icook.tw/recipes/184446
+# 煎饼果子（繁体）
+https://icook.tw/recipes/277233
+#! source=visitbeijing.com.cn tier=reference
+# 烤鸭技艺（簡体）
+https://www.visitbeijing.com.cn/article/4Nly8R5MDhp
+# 老北京炸酱面（簡体）
+https://www.visitbeijing.com.cn/article/47QmSbf3unw
+#! source=icook.tw tier=blog
+# 老北京炸醬麵（繁体）
+https://icook.tw/recipes/385677
+# 木須刀削麵（繁体）
+https://icook.tw/recipes/187878
+#! source=zh.wikipedia.org tier=reference
+# 手抓肉（簡体）
+https://zh.wikipedia.org/zh-cn/%E6%89%8B%E6%8A%93%E8%82%89
+#! source=food.ltn.com.tw tier=editorial
+# 酸菜白肉鍋（繁体）
+https://food.ltn.com.tw/article/5143
+#! source=icook.tw tier=blog
+# 糖醋鍋包肉（繁体）
+https://icook.tw/recipes/482788
+# 天津煎餅果子之油條（繁体）
+https://icook.tw/recipes/232395
+# 小雞燉蘑菇（繁体）
+https://icook.tw/recipes/87839
+#! source=food.ltn.com.tw tier=editorial
+# 炸醬麵（繁体）
+https://food.ltn.com.tw/article/11436
+#! source=icook.tw tier=blog
+# 炸醬麵（繁体）
+https://icook.tw/recipes/26219
+# 炸醬麵（繁体）
+https://icook.tw/recipes/290947
+# 炸醬麵（老北京）（繁体）
+https://icook.tw/recipes/411863
+# --- commented out (see docs/seed-status.md) ---
+# [blocked 403] 北京烤鸭 https://home.meishichina.com/recipe-13692.html
+# [blocked 200] 葱烧海参 https://m.xiachufang.com/recipe/16207/
+# [non-recipe 200] 葱烧海参 https://www.peopleapp.com/rmharticle/30021974539
+# [blocked 403] 德州扒鸡 https://www.xinshipu.com/zuofa/59501
+# [blocked 403] 东北小鸡炖蘑菇 https://home.meishichina.com/recipe-53577.html
+# [blocked 403] 东北正宗锅包肉 https://www.xinshipu.com/zuofa/16964
+# [non-recipe 200] 狗不理包子 https://www.thenewslens.com/article/86641
+# [blocked] 狗不理包子 https://www.visitbeijing.com.cn/article/4EY8AWfgmCq
+# [blocked 200] 锅包肉 https://m.xiachufang.com/recipe/106918201/
+# [blocked 403] 锅包肉 https://www.xinshipu.com/zuofa/65763
+# [non-recipe 200] 河南烩面 https://m.bjnews.com.cn/detail/1738373880168955.html
+# [blocked 200] 河南羊肉烩面 https://m.xiachufang.com/recipe/102186621/
+# [blocked 403] 焦圈 https://www.xinshipu.com/zuofa/62755
+# [blocked 403] 九转大肠 https://home.meishichina.com/recipe-27731.html
+# [blocked 200] 九转大肠 https://m.xiachufang.com/recipe/106697908/
+# [blocked 403] 九转大肠 https://www.douguo.com/cookbook/1112898.html
+# [blocked] 老北京炸酱面 https://www.visitbeijing.com.cn/article/47QoLAmOhCr
+# [blocked 200] 内蒙古传统手把羊肉 https://m.xiachufang.com/recipe/103494763/
+# [non-recipe 200] 全聚德挂炉烤鸭 https://www.news.cn/culture/20250317/6823f3136a1f43c0871056fbdadcdd87/c.html
+# [non-recipe 200] 山西刀削面 https://m.thepaper.cn/baijiahao_19599195
+# [blocked 403] 山西莜面饺子 https://www.xinshipu.com/zuofa/279208
+# [blocked 403] 手把羊肉 https://home.meishichina.com/recipe-310781.html
+# [blocked 200] 酸菜白肉(杀猪菜) https://m.xiachufang.com/recipe/17883/
+# [blocked 403] 糖醋黄河鲤 https://www.meishichina.com/Eat/RMenu/200802/31534.html
+# [blocked 403] 糖醋黄河鲤鱼 https://www.douguo.com/cookbook/2076166.html
+# [blocked 403] 糖醋黄河鲤鱼 https://www.xinshipu.com/zuofa/60909
+# [blocked 403] 糖醋鲤鱼 https://www.xinshipu.com/zuofa/225411
+# [blocked 200] 糖醋鲤鱼（专业版） https://m.xiachufang.com/recipe/103674564/
+# [blocked 403] 小鸡炖蘑菇 https://www.xinshipu.com/zuofa/88897
+# [blocked 403] 油爆肚头 https://www.xinshipu.com/zuofa/101292
+# [blocked 403] 莜面栲栳栳 https://www.xinshipu.com/zuofa/154732
+# [blocked 200] 正宗北京烤鸭 https://m.xiachufang.com/recipe/100624391/
+
+# ===== 南部 (south) — active 43 / commented out 42 =====
+#! source=zh.wikipedia.org tier=reference
+# 白切鸡（簡体）
+https://zh.wikipedia.org/zh-hans/%E7%99%BD%E5%88%87%E9%9B%9E
+#! source=www.umami.recipes tier=blog
+# 白切雞（繁体）
+https://www.umami.recipes/zh-Hant/recipe/9lPFCuyzjLWlxYlAzI7A
+#! source=icook.tw tier=blog
+# 白斬雞（繁体）
+https://icook.tw/recipes/496189
+#! source=zh.wikibooks.org tier=reference
+# 煲仔饭甜豉油（簡体）
+https://zh.wikibooks.org/zh/%E9%A3%9F%E8%B0%B1/%E7%85%B2%E4%BB%94%E9%A5%AD%E7%94%9C%E8%B1%89%E6%B2%B9
+#! source=zh.wikipedia.org tier=reference
+# 叉燒（繁体）
+https://zh.wikipedia.org/zh-hant/%E5%8F%89%E7%87%92
+# 肠粉（簡体）
+https://zh.wikipedia.org/zh-hans/%E8%85%B8%E7%B2%89
+#! source=www.christinesrecipes.com tier=blog
+# 陳皮清蒸立魚（繁体）
+https://www.christinesrecipes.com/2013/07/steamed-bream-with-dried-mandarin-peel.html
+# 豉油雞【省醬油版】（繁体）
+https://www.christinesrecipes.com/2009/07/soy-sauce-chicken.html
+# 豉汁蒸鯧魚（繁体）
+https://www.christinesrecipes.com/2013/01/steamed-pomfret-with-black-bean-sauce.html
+#! source=zh.wikipedia.org tier=reference
+# 剁椒鱼头（簡体）
+https://zh.wikipedia.org/zh-cn/%E5%89%81%E6%A4%92%E9%B1%BC%E5%A4%B4
+#! source=icook.tw tier=blog
+# 剁椒魚頭（繁体）
+https://icook.tw/recipes/392763
+#! source=zh.wikibooks.org tier=reference
+# 剁椒魚頭（繁体）
+https://zh.wikibooks.org/zh-tw/%E9%A3%9F%E8%B0%B1/%E5%89%81%E6%A4%92%E9%B1%BC%E5%A4%B4
+#! source=zh.wikipedia.org tier=reference
+# 干炒牛河（簡体）
+https://zh.wikipedia.org/zh-hans/%E4%B9%BE%E7%82%92%E7%89%9B%E6%B2%B3
+#! source=icook.tw tier=blog
+# 港式叉燒（繁体）
+https://icook.tw/recipes/393985
+# 港式叉燒肉（繁体）
+https://icook.tw/recipes/457461
+# 港式腸粉（繁体）
+https://icook.tw/recipes/305997
+# 港式豉油雞（繁体）
+https://icook.tw/recipes/452962
+# 港式臘味煲仔飯（繁体）
+https://icook.tw/recipes/313631
+# 港式蘿蔔糕（繁体）
+https://icook.tw/recipes/184190
+# 港式蜜汁叉燒肉（繁体）
+https://icook.tw/recipes/395448
+# 港式乾炒牛河（繁体）
+https://icook.tw/recipes/166512
+#! source=zh.wikibooks.org tier=reference
+# 咕噜肉（簡体）
+https://zh.wikibooks.org/zh-cn/%E9%A3%9F%E8%AD%9C/%E5%92%95%E5%9A%95%E8%82%89
+#! source=icook.tw tier=blog
+# 咕嚕肉（繁体）
+https://icook.tw/recipes/292651
+# 海南雞飯（繁体）
+https://icook.tw/recipes/400108
+# 家傳白斬雞（繁体）
+https://icook.tw/recipes/166392
+# 經典港式煲仔飯（繁体）
+https://icook.tw/recipes/424482
+# 客家福菜燜豆腐（繁体）
+https://icook.tw/recipes/424630
+# 客家煎釀豆腐（繁体）
+https://icook.tw/recipes/227550
+#! source=zh.wikipedia.org tier=reference
+# 客家酿豆腐（簡体）
+https://zh.wikipedia.org/zh-sg/%E5%AE%A2%E5%AE%B6%E9%85%BF%E8%B1%86%E8%85%90
+#! source=icook.tw tier=blog
+# 客家小炒（繁体）
+https://icook.tw/recipes/274657
+#! source=zh.wikipedia.org tier=reference
+# 扣肉（簡体）
+https://zh.wikipedia.org/zh-cn/%E6%89%A3%E8%82%89
+#! source=icook.tw tier=blog
+# 玫瑰豉油雞（繁体）
+https://icook.tw/recipes/294095
+#! source=cook1cook.com tier=blog
+# 梅菜扣肉（繁体）
+https://cook1cook.com/recipe/53694
+#! source=icook.tw tier=blog
+# 梅菜扣肉（繁体）
+https://icook.tw/recipes/188211
+# 梅菜扣肉（繁体）
+https://icook.tw/recipes/306699
+#! source=zh.wikibooks.org tier=reference
+# 梅菜扣肉（簡体）
+https://zh.wikibooks.org/zh-cn/%E9%A3%9F%E8%B0%B1/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89
+#! source=cook1cook.com tier=blog
+# 嫩滑白切雞(薑蓉)（繁体）
+https://cook1cook.com/recipe/34553
+#! source=zh.wikipedia.org tier=reference
+# 牛肉丸（繁体）
+https://zh.wikipedia.org/zh-hant/%E7%89%9B%E8%82%89%E4%B8%B8
+#! source=cook1cook.com tier=blog
+# 乾炒牛河（繁体）
+https://cook1cook.com/recipe/32425
+#! source=icook.tw tier=blog
+# 乾炒牛河（繁体）
+https://icook.tw/recipes/309541
+#! source=zh.wikipedia.org tier=reference
+# 艇仔粥（簡体）
+https://zh.wikipedia.org/wiki/%E8%89%87%E4%BB%94%E7%B2%A5
+#! source=icook.tw tier=blog
+# 鹽焗雞（繁体）
+https://icook.tw/recipes/230793
+#! source=zh.wikipedia.org tier=reference
+# 鹽焗雞（繁体）
+https://zh.wikipedia.org/zh-tw/%E7%9B%90%E7%84%97%E9%B8%A1
+# --- commented out (see docs/seed-status.md) ---
+# [blocked 200] 白切鸡 https://m.xiachufang.com/recipe/184997/
+# [non-recipe 200] 白切雞 https://madewithlau.com/recipes/white-cut-chicken
+# [non-recipe 200] 白切雞 https://www.bowtie.com.hk/blog/zh/%E7%87%9F%E9%A4%8A%E8%B2%BC%E5%A3%AB/%E7%99%BD%E5%88%87%E9%9B%9E%E9%A3%AF/
+# [non-recipe 200] 白斬雞 https://kuomama.blogspot.com/2018/06/poached-chicken-ingredients-whole-free.html
+# [blocked 200] 煲仔饭/肠粉 https://m.xiachufang.com/recipe/103781413/
+# [blocked 200] 煲仔饭/肠粉 https://m.xiachufang.com/recipe/104181798/
+# [filtered 200] 煲仔飯 https://www.stheadline.com/food/3532017/煲仔飯食譜5款煲仔飯零失敗食譜-臘味手剁牛肉餅薑汁滑菇雞粒潮式香芋肉粒古法窩蛋章魚雞粒識煮食譜
+# [blocked 202] 叉燒 https://guide.michelin.com/tw/zh_TW/article/dining-out/cantonese-bbq-pork-char-siu
+# [filtered 200] 叉燒 https://www.stheadline.com/food/3334380/蜜汁叉燒簡易食譜5招祕訣在家自制叉燒-材料及步驟超簡單-識煮食譜
+# [non-recipe 200] 潮汕卤水鹅/牛肉火锅 https://www.stheadline.com/zh-hans/travel/3367555/汕头美食推介202510大老字号餐厅攻略-必吃牛肉火锅卤水鹅打冷生腌-高铁三日两夜旅游好去处
+# [non-recipe 200] 潮汕滷水 https://www.mirrormedia.mg/story/20200828food004
+# [non-recipe 200] 潮汕牛肉丸 https://www.163.com/dy/article/L3G29N9R0556LTMA.html
+# [non-recipe 200] 剁椒鱼头 https://m.maigoo.com/citiao/152622.html
+# [non-recipe 200] 剁椒鱼头 https://m.voc.com.cn/xhn/news/202606/32892935.html
+# [blocked 200] 剁椒鱼头 https://m.xiachufang.com/recipe/202964/
+# [blocked 200] 剁椒鱼头 https://m.xiachufang.com/recipe/264816
+# [non-recipe 200] 剁椒魚頭 https://supertaste.tvbs.com.tw/food/317567
+# [non-recipe 200] 剁椒魚頭 https://www.mirrormedia.mg/story/20210511food002
+# [non-recipe 200] 干炒牛河 https://global.hk01.com/教煮/60382707/干炒牛河食谱-河粉不黐底做法15分钟完成-3大秘诀惹味干身零难度
+# [non-recipe 200] 干炒牛河 https://www.epochtimes.com/gb/10/9/7/n3018350.htm
+# [blocked 403] 古法豉油雞 https://collection.news/appledaily/articles/7BVFNSGYDFFJDKPKEVD6MY4VSE
+# [blocked 403] 薑葱切雞髀 https://collection.news/appledaily/articles/4DDPCK4BV2AICGKEAFJQNUVLNY
+# [blocked 403] 客家酿豆腐 https://www.orientalcuisine.my/?p=37765
+# [blocked] 客家鹽焗雞 https://www.hakkaonline.com/article-1493-1.html
+# [blocked 202] 臘味煲仔飯 https://guide.michelin.com/tw/zh_TW/taipei-region/taipei/article/dining-in/cny-recipe-cured-meat-claypot-rice-three-coins
+# [non-recipe 200] 臘味煲仔飯 https://www.stheadline.com/food/3307327/
+# [blocked 200] 老火汤 https://m.xiachufang.com/category/1020867/
+# [non-recipe 200] 老火湯 https://health.tvbs.com.tw/nutrition/306450
+# [blocked] 柳州螺蛳粉 https://www.sohu.com/a/225659697_455433
+# [blocked 200] 螺蛳粉 https://m.xiachufang.com/recipe/104409293/
+# [non-recipe 200] 玫瑰豉油雞 https://std.stheadline.com/supplement/article/2495773/副刊-飲食街-識煮食譜-人氣名廚葉世昌教煮家常菜-玫瑰豉油雞-嫩滑入味富酒香
+# [non-recipe 200] 梅菜扣肉 https://health.udn.com/health/story/6036/6328413
+# [blocked 202] 沙薑蒸雞 https://guide.michelin.com/mo/zh_HK/macau-region/macau/article/dining-in/recipe_steamed_chicken_sand_ginger_run_chef_hung_chi_kwong
+# [non-recipe 200] 燒鵝 https://www.bowtie.com.hk/blog/zh/營養貼士/燒鵝飯/
+# [filtered 200] 燒鵝 https://www.stheadline.com/food/3369571/中國會燒味部主管郭錦文師傅-燒味達人鑽研新配方-6招貼士教煮簡易版飛天燒鵝食譜香港情味
+# [non-recipe 200] 文昌鸡 https://gs.ctrip.com/html5/you/travels/61/3962982.html
+# [non-recipe 200] 文昌鸡 https://ja.wikibooks.org/wiki/%E6%96%99%E7%90%86%E6%9C%AC/%E6%96%87%E6%98%8C%E9%B6%8F
+# [non-recipe 200] 文昌鸡 https://m.maigoo.com/citiao/152503.html
+# [non-recipe 200] 小炒黄牛肉 https://m.voc.com.cn/xhn/news/202503/28245252.html
+# [blocked 200] 小炒黄牛肉 https://m.xiachufang.com/recipe/106907674/
+# [blocked 403] 鹽焗雞 https://uptogo.com.tw/?p=1119817
+# [blocked 403] 鹽焗雞中翼 https://collection.news/appledaily/articles/63HQZCSDRXN3SEOBAHUWYBPJDU
+
+# ===== 西部 (west) — active 29 / commented out 18 =====
+#! source=christinesrecipes.com tier=blog
+# 擔擔麵（繁体）
+https://www.christinesrecipes.com/2013/03/dandan-noodles.html
+#! source=zh.wikibooks.org tier=reference
+# 夫妻肺片（簡体）
+https://zh.wikibooks.org/zh-cn/%E9%A3%9F%E8%B0%B1/%E5%A4%AB%E5%A6%BB%E8%82%BA%E7%89%87
+# 宫保鸡丁（簡体）
+https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81
+#! source=icook.tw tier=blog
+# 宮保雞丁（繁体）
+https://icook.tw/recipes/219960
+# 宮保雞丁（繁体）
+https://icook.tw/recipes/394141
+#! source=zh.wikibooks.org tier=reference
+# 宮保雞丁（繁体）
+https://zh.wikibooks.org/zh-hk/%E9%A3%9F%E8%B0%B1/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81
+#! source=icook.tw tier=blog
+# 过桥米线（繁体）
+https://icook.tw/recipes/16509
+#! source=icook.tw tier=editorial
+# 回鍋肉（繁体）
+https://icook.tw/recipes/250405
+#! source=icook.tw tier=blog
+# 回鍋肉（繁体）
+https://icook.tw/recipes/429972
+# 口水雞（繁体）
+https://icook.tw/recipes/459506
+#! source=zh.wikipedia.org tier=reference
+# 兰州牛肉面（簡体）
+https://zh.wikipedia.org/zh-hans/%E5%85%B0%E5%B7%9E%E7%89%9B%E8%82%89%E9%9D%A2
+#! source=food.ltn.com.tw tier=editorial
+# 麻婆豆腐（繁体）
+https://food.ltn.com.tw/article/7095
+#! source=icook.tw tier=editorial
+# 麻婆豆腐（繁体）
+https://icook.tw/recipes/244129
+#! source=icook.tw tier=blog
+# 麻婆豆腐（繁体）
+https://icook.tw/recipes/357929
+#! source=christinesrecipes.com tier=blog
+# 麻婆豆腐（繁体）
+https://www.christinesrecipes.com/2010/01/mapo-tofu.html
+#! source=zh.wikipedia.org tier=reference
+# 泡馍（簡体）
+https://zh.wikipedia.org/zh-cn/%E6%B3%A1%E9%A6%8D
+#! source=icook.tw tier=blog
+# 陝西肉夾饃（繁体）
+https://icook.tw/recipes/262791
+#! source=food.ltn.com.tw tier=editorial
+# 水煮牛肉（繁体）
+https://food.ltn.com.tw/article/10145
+#! source=icook.tw tier=blog
+# 水煮牛肉（繁体）
+https://icook.tw/recipes/318091
+# 四川擔擔麵（繁体）
+https://icook.tw/recipes/167632
+# 四川麻辣毛血旺（繁体）
+https://icook.tw/recipes/405937
+#! source=food.ltn.com.tw tier=editorial
+# 酸菜魚（繁体）
+https://food.ltn.com.tw/article/12571
+# 蒜泥白肉（繁体）
+https://food.ltn.com.tw/article/4195
+#! source=icook.tw tier=blog
+# 新疆大盤雞（繁体）
+https://icook.tw/recipes/306017
+# 羊肉泡饃（繁体）
+https://icook.tw/recipes/287189
+# 魚香肉絲（繁体）
+https://icook.tw/recipes/104918
+#! source=zh.wikibooks.org tier=reference
+# 魚香肉絲（繁体）
+https://zh.wikibooks.org/zh-hk/%E9%A3%9F%E8%B0%B1/%E9%B1%BC%E9%A6%99%E8%82%89%E4%B8%9D
+#! source=food.ltn.com.tw tier=editorial
+# 重慶小麵（繁体）
+https://food.ltn.com.tw/article/10985
+#! source=icook.tw tier=blog
+# 重慶小麵（繁体）
+https://icook.tw/recipes/467506
+# --- commented out (see docs/seed-status.md) ---
+# [blocked 200] 夫妻肺片 https://m.xiachufang.com/recipe/107671472/
+# [blocked 200] 夫妻肺片 https://m.xiachufang.com/recipe/13705/
+# [blocked 403] 宫保鸡丁 https://home.meishichina.com/recipe-23212.html
+# [non-recipe 200] 过桥米线 https://www.ourchinastory.com/zh/2807
+# [non-recipe 200] 過橋米線 https://news.tvbs.com.tw/travel/2024395
+# [blocked 429] 回锅肉 https://m.xiachufang.com/recipe/107639607/
+# [blocked 403] 烤包子 https://www.xinshipu.com/zuofa/67614
+# [non-recipe 200] 兰州牛肉面 https://m.thepaper.cn/baijiahao_15204824
+# [blocked 403] 麻婆豆腐 https://home.meishichina.com/recipe-401638.html
+# [blocked 403] 麻婆豆腐 https://home.meishichina.com/recipe-7533.html
+# [blocked 403] 麻婆豆腐 https://m.meishichina.com/recipe/291747/
+# [blocked 429] 陕西biangbiang面 https://m.xiachufang.com/recipe/106237499/
+# [blocked 429] 手抓饭 https://m.xiachufang.com/recipe/100624759/
+# [blocked 403] 水煮牛肉 https://www.xinshipu.com/zuofa/66248
+# [blocked 429] 新疆大盘鸡 https://m.xiachufang.com/recipe/103758144/
+# [blocked 429] 新疆大盘鸡 https://m.xiachufang.com/recipe/104242390/
+# [blocked 403] 羊肉泡馍 https://home.meishichina.com/recipe-596489.html
+# [blocked 429] 羊肉泡馍 https://m.xiachufang.com/recipe/101667814/
+
+# ===== 東部 (east) — active 34 / commented out 29 =====
+#! source=food.ltn.com.tw tier=editorial
+# 脆皮蚵仔煎（繁体）
+https://food.ltn.com.tw/article/12034
+#! source=zh.wikipedia.org tier=reference
+# 东坡肉（簡体）
+https://zh.wikipedia.org/zh-hans/%E4%B8%9C%E5%9D%A1%E8%82%89
+#! source=cook1cook.com tier=blog
+# 東坡肉（繁体）
+https://cook1cook.com/recipe/55204
+#! source=zh.wikibooks.org tier=reference
+# 東坡肉（繁体）
+https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%AD%9C/%E6%9D%B1%E5%9D%A1%E8%82%89
+#! source=www.ihchina.cn tier=reference
+# 佛跳墙（簡体）
+https://www.ihchina.cn/Article/Index/detail?id=14668
+#! source=zh.wikibooks.org tier=reference
+# 佛跳墙（簡体）
+https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E4%BD%9B%E8%B7%B3%E5%A2%99
+#! source=icook.tw tier=blog
+# 佛跳牆（繁体）
+https://icook.tw/recipes/185075
+# 佛跳牆（繁体）
+https://icook.tw/recipes/453689
+#! source=cook1cook.com tier=blog
+# 蚵仔煎（繁体）
+https://cook1cook.com/recipe/19007
+#! source=icook.tw tier=blog
+# 蚵仔煎（繁体）
+https://icook.tw/recipes/257829
+# 蚵仔煎（繁体）
+https://icook.tw/recipes/432546
+#! source=zh.wikibooks.org tier=reference
+# 蚵仔煎（繁体）
+https://zh.wikibooks.org/zh-tw/%E9%A3%9F%E8%AD%9C/%E8%9A%B5%E4%BB%94%E7%85%8E
+# 红烧狮子头（簡体）
+https://zh.wikibooks.org/zh-cn/%E9%A3%9F%E8%B0%B1/%E7%B4%85%E7%87%92%E7%8D%85%E5%AD%90%E9%A0%AD
+#! source=icook.tw tier=blog
+# 紅燒牛肉麵（繁体）
+https://icook.tw/recipes/346116
+# 紅燒肉（繁体）
+https://icook.tw/recipes/454121
+#! source=christinesrecipes.com tier=blog
+# 紅燒獅子頭（繁体）
+https://www.christinesrecipes.com/2014/01/lions-head-meatballs.html
+#! source=food.ltn.com.tw tier=editorial
+# 經典蚵仔煎（繁体）
+https://food.ltn.com.tw/article/338
+#! source=icook.tw tier=blog
+# 老上海紅燒肉（繁体）
+https://icook.tw/recipes/288813
+# 滷牛腱牛肉麵（繁体）
+https://icook.tw/recipes/109236
+#! source=icook.tw tier=editorial
+# 滷肉飯（繁体）
+https://icook.tw/recipes/277925
+#! source=icook.tw tier=blog
+# 滷肉飯（繁体）
+https://icook.tw/recipes/344500
+# 滷肉飯（繁体）
+https://icook.tw/recipes/391516
+#! source=icook.tw tier=editorial
+# 滷肉飯(肉燥飯)（繁体）
+https://icook.tw/recipes/267360
+#! source=icook.tw tier=blog
+# 毛式紅燒肉（繁体）
+https://icook.tw/recipes/212270
+#! source=zh.wikibooks.org tier=reference
+# 熱乾麵（繁体）
+https://zh.wikibooks.org/zh-hk/%E9%A3%9F%E8%B0%B1/%E7%83%AD%E5%B9%B2%E9%9D%A2
+# 三杯鸡（簡体）
+https://zh.wikibooks.org/zh-hans/%E9%A3%9F%E8%AD%9C/%E4%B8%89%E6%9D%AF%E9%9B%9E
+#! source=zh.wikipedia.org tier=reference
+# 三杯鸡（繁体）
+https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%9D%AF
+#! source=icook.tw tier=blog
+# 三杯雞（繁体）
+https://icook.tw/recipes/161587
+# 三杯雞（繁体）
+https://icook.tw/recipes/388770
+# 三杯雞（繁体）
+https://icook.tw/recipes/405443
+#! source=icook.tw tier=editorial
+# 三杯雞（繁体）
+https://icook.tw/recipes/405842
+#! source=zh.wikipedia.org tier=reference
+# 狮子头（簡体）
+https://zh.wikipedia.org/zh-hans/%E7%8B%AE%E5%AD%90%E5%A4%B4_(%E8%8F%9C%E8%82%B4)
+#! source=zh.wikisource.org tier=reference
+# 随园食单(第四节)（簡体）
+https://zh.wikisource.org/zh-hans/%E9%9A%A8%E5%9C%92%E9%A3%9F%E5%96%AE/%E7%AC%AC%E5%9B%9B%E7%AF%80
+#! source=zh.wikibooks.org tier=reference
+# 西湖醋魚（簡体）
+https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E8%A5%BF%E6%B9%96%E9%86%8B%E9%B1%BC
+# --- commented out (see docs/seed-status.md) ---
+# [blocked 403] 本帮红烧肉 https://home.meishichina.com/recipe-149511.html
+# [blocked 403] 本帮红烧肉 https://home.meishichina.com/recipe-61584.html
+# [blocked 429] 本帮红烧肉 https://m.xiachufang.com/recipe/101859298/
+# [blocked 405] 臭鳜鱼 https://www.huxiu.com/article/580024.html
+# [blocked 403] 大煮干丝 https://home.meishichina.com/recipe-66012.html
+# [blocked 403] 大煮干丝 https://m.meishichina.com/recipe/29416/
+# [blocked 403] 东坡肘子 https://home.meishichina.com/recipe-151617.html
+# [blocked 403] 东坡肘子 https://m.meishichina.com/blog/123496/
+# [blocked 429] 东坡肘子 https://m.xiachufang.com/recipe/255803/
+# [blocked 403] 东坡肘子 https://www.xinshipu.com/zuofa/224023
+# [non-recipe 200] 佛跳墙 https://www.chinanews.com.cn/sh/2022/08-23/9834543.shtml
+# [blocked 200] 湖北排骨藕汤 https://www.xiachufang.com/recipe/1071373/
+# [blocked] 徽州臭鳜鱼 https://m.sohu.com/a/978070774_122593872/
+# [blocked 403] 龙井虾仁 https://home.meishichina.com/recipe-30166.html
+# [blocked 403] 龙井虾仁 https://home.meishichina.com/recipe-632.html
+# [non-recipe 200] 毛氏红烧肉 https://m.voc.com.cn/xhn/news/202603/31684470.html
+# [blocked 200] 毛氏红烧肉 https://m.xiachufang.com/recipe/117259/
+# [blocked 200] 毛氏红烧肉 https://m.xiachufang.com/recipe/46460/
+# [non-recipe 200] 毛氏紅燒肉 https://health.udn.com/health/story/6036/3317001
+# [non-recipe 200] 毛氏紅燒肉 https://www.mirrormedia.mg/story/20210609food006
+# [blocked 403] 排骨藕汤 https://home.meishichina.com/recipe-15408.html
+# [blocked 403] 清炖狮子头 https://www.xinshipu.com/zuofa/34497
+# [blocked 403] 砂锅腌笃鲜 https://www.xinshipu.com/zuofa/695154
+# [blocked 429] 武汉热干面 https://m.xiachufang.com/recipe/104259587/
+# [blocked 429] 西湖醋鱼 https://m.xiachufang.com/recipe/103762979/
+# [blocked 429] 西湖龙井虾仁 https://m.xiachufang.com/recipe/106415345/
+# [blocked 403] 腌笃鲜 https://www.xinshipu.com/zuofa/35004
+# [blocked 403] 扬州狮子头 https://www.xinshipu.com/zuofa/146144
+# [blocked 403] 正宗西湖醋鱼 https://www.xinshipu.com/zuofa/116732

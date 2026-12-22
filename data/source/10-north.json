@@ -1,0 +1,565 @@
+[
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: visitbeijing.com.cn",
+    "source_url": "https://www.visitbeijing.com.cn/article/4Nly8R5MDhp",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [
+      "家庭のオーブンでは吊るし焼きができないため、網にのせ、天板に水を張って焼くと近い仕上がりになる。"
+    ],
+    "slug": "beijing-kaoya",
+    "title_ja": "北京ダック",
+    "title_zh": "北京烤鸭",
+    "province": "beijing",
+    "cuisine": "beijing",
+    "category": "recai",
+    "authenticity_score": 5,
+    "text_ja": "京菜を代表する名菜。吊るし焼きで皮を薄く香ばしく仕上げ、薄餅・甜麺醤・葱とともに食べる。",
+    "text_zh": "北京烤鸭是京菜的代表名菜，讲究挂炉烤制、皮脆肉嫩，传统吃法配薄饼、甜面酱与葱丝。",
+    "ingredients": [
+      {
+        "name": "鸭",
+        "required": true,
+        "amount_label": "1羽（約2.5kg）"
+      },
+      {
+        "name": "麦芽糖",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "白醋",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "適量（皮に掛ける湯）"
+      },
+      {
+        "name": "盐",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "面粉",
+        "required": true,
+        "amount_label": "200g（薄餅用）"
+      },
+      {
+        "name": "甜面酱",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "3本"
+      },
+      {
+        "name": "黄瓜",
+        "required": true,
+        "amount_label": "2本"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "アヒルを洗い、首から空気を入れて皮と身を離し、内臓を除いて水気を拭く。",
+        "zh": "鸭子洗净，从颈部充气使皮肉分离，去除内脏，擦干水分。"
+      },
+      {
+        "ja": "沸騰した湯を皮全体にかけて皮を締め、麦芽糖と酢を溶いた液を塗る。",
+        "zh": "用沸水烫皮使其收紧，再刷上麦芽糖和白醋调成的糖水。"
+      },
+      {
+        "ja": "風通しの良い所に吊るし、半日から一晩かけて皮を乾かす。",
+        "zh": "挂在通风处晾干表皮，半天至一夜。"
+      },
+      {
+        "ja": "腹に少量の水を入れ、約230℃で40〜50分、皮が濃い飴色になるまで焼く。",
+        "zh": "腹内注入少量清水，以约230度烤40至50分钟，至表皮枣红酥脆。"
+      },
+      {
+        "ja": "小麦粉を熱湯でこねて薄く焼いた薄餅に、皮付きの肉、甜麺醤、白髪ねぎ、きゅうりを巻いて食べる。",
+        "zh": "片下带皮鸭肉，配薄饼、甜面酱、葱丝和黄瓜条卷食。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: visitbeijing.com.cn",
+    "source_url": "https://www.visitbeijing.com.cn/article/47QmSbf3unw",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "zhajiang-mian",
+    "title_ja": "北京炸醤麺",
+    "title_zh": "北京炸酱面",
+    "province": "beijing",
+    "cuisine": "beijing",
+    "category": "zhushi",
+    "authenticity_score": 5,
+    "text_ja": "北京の家庭で食べ継がれてきた伝統の麺。黄醤（甜麺醤）を肉とじっくり炒めて肉味噌にし、野菜の千切りと和える。",
+    "text_zh": "炸酱面是老北京的传统家常面食，用黄酱与五花肉小火炒制成酱，配黄瓜丝、豆芽等菜码拌食。",
+    "ingredients": [
+      {
+        "name": "面条",
+        "required": true,
+        "amount_label": "400g"
+      },
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "200g"
+      },
+      {
+        "name": "黄酱",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "小葱",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "1片"
+      },
+      {
+        "name": "黄瓜",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "豆芽",
+        "required": true,
+        "amount_label": "100g"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "適量（酱を溶く）"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豚バラ肉を5mm角に切り、ねぎとしょうがをみじん切りにする。",
+        "zh": "五花肉切成小丁，葱姜切末。"
+      },
+      {
+        "ja": "鍋に油を熱し、豚肉を脂が出るまで炒めてねぎ・しょうがを加えて香りを立てる。",
+        "zh": "锅中倒油烧热，下肉丁煸炒出油，加入葱姜末炒香。"
+      },
+      {
+        "ja": "黄醤を加え、少量ずつ水を足しながら弱火で10分ほど、油がにじむまで炒め煮にする。",
+        "zh": "加入黄酱，分次少量加水，小火炒制约10分钟至酱色红亮、油酱分明。"
+      },
+      {
+        "ja": "麺を茹で、冷水にくぐらせて水気を切り、器に盛る。",
+        "zh": "面条煮熟，过凉水后沥干盛碗。"
+      },
+      {
+        "ja": "炸醤をのせ、きゅうりの千切りとゆでもやしを添えてよく混ぜる。",
+        "zh": "浇上炸酱，配黄瓜丝和焯过的豆芽，拌匀即食。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "サンプル（一般知識による執筆・未収集・未検証）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "cong-bao-yangrou",
+    "title_ja": "羊肉のねぎ強火炒め",
+    "title_zh": "葱爆羊肉",
+    "province": "shandong",
+    "cuisine": "shandong",
+    "category": "recai",
+    "authenticity_score": 4,
+    "text_ja": "魯菜の「爆」の技法を代表する一皿。大ぶりのねぎと羊肉を強火で一気に炒める。",
+    "text_zh": "葱爆羊肉是鲁菜传统名菜，以爆炒技法见长，大葱香浓，羊肉滑嫩无膻味。",
+    "ingredients": [
+      {
+        "name": "羊肉",
+        "required": true,
+        "amount_label": "300g（薄切り）"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "大蒜",
+        "required": true,
+        "amount_label": "3片"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "米醋",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "香油",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "淀粉",
+        "required": false,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "少々"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "羊肉を薄切りにし、醤油・紹興酒・片栗粉で下味をつける。",
+        "zh": "羊肉切薄片，用生抽、料酒、淀粉抓匀腌制。"
+      },
+      {
+        "ja": "長ねぎは斜めに厚めに切り、にんにくは薄切りにする。",
+        "zh": "大葱斜切厚片，蒜切片。"
+      },
+      {
+        "ja": "鍋を煙が出るほど熱して油を入れ、羊肉を強火で素早く炒めて八分通り火を通す。",
+        "zh": "锅烧至冒烟下油，放入羊肉大火快速煸炒至八成熟。"
+      },
+      {
+        "ja": "ねぎとにんにくを加え、鍋肌から酢を回し入れて強火で炒め合わせる。",
+        "zh": "下葱、蒜，沿锅边淋入醋，大火爆炒。"
+      },
+      {
+        "ja": "塩で味を整えてごま油を回しかけ、ねぎがしんなりしたら火を止める。",
+        "zh": "加盐调味，淋香油，葱段断生即可出锅。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "サンプル（一般知識による執筆・未収集・未検証）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "tangcu-liyu",
+    "title_ja": "鯉の甘酢あんかけ",
+    "title_zh": "糖醋鲤鱼",
+    "province": "shandong",
+    "cuisine": "shandong",
+    "category": "recai",
+    "authenticity_score": 4,
+    "text_ja": "黄河の鯉を丸ごと揚げ、甘酸っぱいあんをかける魯菜の名菜。宴席料理として知られる。",
+    "text_zh": "糖醋鲤鱼是鲁菜传统名菜，选用黄河鲤鱼，炸至外酥里嫩，浇上酸甜芡汁，为宴席常见大菜。",
+    "ingredients": [
+      {
+        "name": "鲤鱼",
+        "required": true,
+        "amount_label": "1尾（約700g）"
+      },
+      {
+        "name": "淀粉",
+        "required": true,
+        "amount_label": "100g"
+      },
+      {
+        "name": "面粉",
+        "required": true,
+        "amount_label": "50g"
+      },
+      {
+        "name": "白糖",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "米醋",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "1片"
+      },
+      {
+        "name": "大蒜",
+        "required": true,
+        "amount_label": "2片"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "揚げ油 適量"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "100ml"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "小さじ1/2"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "鯉は鱗と内臓を除き、身に切り込みを入れて塩と紹興酒で下味をつける。",
+        "zh": "鲤鱼去鳞去内脏，鱼身两面剞花刀，用盐、料酒腌制。"
+      },
+      {
+        "ja": "片栗粉と小麦粉を水で溶いた衣を、切り込みの中まで魚全体に塗る。",
+        "zh": "淀粉加面粉调糊，均匀裹满鱼身，切口处也要抹到。"
+      },
+      {
+        "ja": "170〜180℃の油で頭と尾を持ち上げ形を整えながら、金色になるまで揚げて皿に盛る。",
+        "zh": "油烧至六七成热，提起鱼头尾定型，炸至金黄酥脆，捞出装盘。"
+      },
+      {
+        "ja": "鍋に油少々でねぎ・しょうが・にんにくを炒め、水・砂糖・酢・醤油を加えて煮立て、水溶き片栗粉でとろみをつける。",
+        "zh": "锅留底油，炒葱姜蒜末，加水、糖、醋、酱油烧开，勾芡熬至浓稠。"
+      },
+      {
+        "ja": "熱いあんを揚げた魚にかける。",
+        "zh": "趁热将糖醋汁浇在鱼身上。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: icook.tw",
+    "source_url": "https://icook.tw/recipes/482788",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "guobaorou",
+    "title_ja": "豚肉の甘酢カリカリ揚げ",
+    "title_zh": "锅包肉",
+    "province": "heilongjiang",
+    "cuisine": "dongbei",
+    "category": "recai",
+    "authenticity_score": 4,
+    "text_ja": "東北料理の代表格。薄切り肉を二度揚げしてカリッと仕上げ、甘酢のたれを手早く絡める。",
+    "text_zh": "锅包肉是东北菜的经典名菜，起源于哈尔滨，外酥里嫩、酸甜适口，讲究复炸与糖醋汁的火候。",
+    "ingredients": [
+      {
+        "name": "里脊肉",
+        "required": true,
+        "amount_label": "300g"
+      },
+      {
+        "name": "淀粉",
+        "required": true,
+        "amount_label": "150g"
+      },
+      {
+        "name": "白糖",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "米醋",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "1片（千切り）"
+      },
+      {
+        "name": "小葱",
+        "required": true,
+        "amount_label": "1本（千切り）"
+      },
+      {
+        "name": "香菜",
+        "required": true,
+        "amount_label": "1本分（茎）"
+      },
+      {
+        "name": "胡萝卜",
+        "required": false,
+        "amount_label": "少々（千切り）"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "揚げ油 適量"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "小さじ1/2"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "小さじ2"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豚ヒレ肉を厚さ5mmほどの薄切りにし、塩と酒で下味をつける。",
+        "zh": "里脊肉切成约5毫米厚片，加盐、料酒腌10分钟。"
+      },
+      {
+        "ja": "片栗粉に水を加えて静置し、沈んだ粉を使ってとろりとした衣を作る。",
+        "zh": "淀粉加水静置沉淀，倒去上层清水，用沉底的湿淀粉调成糊。"
+      },
+      {
+        "ja": "肉に衣をつけ、160℃の油で一度揚げて取り出し、油温を上げて再度カリッと揚げる。",
+        "zh": "肉片挂糊，六成热油下锅炸至定型捞出，油温升高后复炸至金黄酥脆。"
+      },
+      {
+        "ja": "砂糖・酢・醤油・水を鍋で煮詰め、泡が大きくなったらしょうが・ねぎ・人参・パクチーの千切りを炒める。",
+        "zh": "锅中放糖、醋、酱油和少许水烧至起泡浓稠，下姜丝、葱丝、胡萝卜丝、香菜梗炒香。"
+      },
+      {
+        "ja": "揚げた肉を入れ、素早く絡めて皿に盛る。",
+        "zh": "倒入炸好的肉片，快速翻匀出锅。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: icook.tw",
+    "source_url": "https://icook.tw/recipes/315925",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "daoxiaomian",
+    "title_ja": "刀削麺",
+    "title_zh": "刀削面",
+    "province": "shanxi",
+    "cuisine": "shanxi",
+    "category": "zhushi",
+    "authenticity_score": 4,
+    "text_ja": "山西を代表する小麦の麺。硬めの生地を専用の刀で沸騰した湯に削り入れ、老陳酢の効いたトマト卵の卤をかける。",
+    "text_zh": "刀削面是山西传统面食，面团以刀削入沸水，面片中厚边薄、筋道耐嚼，常浇番茄鸡蛋卤并淋山西老陈醋。",
+    "ingredients": [
+      {
+        "name": "高筋面粉",
+        "required": true,
+        "amount_label": "400g"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "約180ml"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "小さじ1/2"
+      },
+      {
+        "name": "番茄",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "鸡蛋",
+        "required": true,
+        "amount_label": "2個"
+      },
+      {
+        "name": "小葱",
+        "required": true,
+        "amount_label": "2本"
+      },
+      {
+        "name": "老陈醋",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "小さじ2"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "強力粉に塩水を少しずつ加え、硬めの生地にこねて30分以上寝かせる。",
+        "zh": "面粉加盐水分次揉成偏硬的面团，盖湿布醒面30分钟以上。"
+      },
+      {
+        "ja": "トマトは湯むきして角切りにし、卵は溶く。",
+        "zh": "番茄去皮切丁，鸡蛋打散。"
+      },
+      {
+        "ja": "油で卵を炒めて取り出し、トマトを炒めて水分が出たら卵を戻し、醤油と塩で味を整えて卤にする。",
+        "zh": "热锅下油炒蛋盛出，再炒番茄出汁，倒回鸡蛋，加酱油和盐调味成卤。"
+      },
+      {
+        "ja": "生地を手にのせ、刀で沸騰した湯の中へ直接削り入れる。",
+        "zh": "左手托面团，右手持削刀，将面片直接削入沸水锅中。"
+      },
+      {
+        "ja": "麺が浮いたらすくい、卤をかけ、老陳酢を回しかけてねぎを散らす。",
+        "zh": "面浮起后捞出，浇上卤，淋老陈醋，撒葱花。"
+      }
+    ]
+  }
+]

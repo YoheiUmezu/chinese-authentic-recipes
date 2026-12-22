@@ -1,0 +1,24 @@
+{
+  "ingredient_categories": {
+    "meat": "豚・牛・羊",
+    "poultry": "鶏・鴨",
+    "seafood": "魚介",
+    "egg-tofu": "卵・豆腐・大豆",
+    "vegetable": "野菜・きのこ",
+    "aromatic": "香味野菜",
+    "spice": "香辛料",
+    "sauce": "調味料・酢・酒",
+    "oil": "油脂",
+    "grain": "米・麺・粉",
+    "preserved": "漬物・加工肉・乾物",
+    "sweet": "砂糖・甘味・ナッツ",
+    "stock": "スープ・出汁"
+  },
+  "recipe_categories": {
+    "liangcai": "前菜（凉菜）",
+    "recai": "主菜（热菜）",
+    "tang": "スープ（汤羹）",
+    "zhushi": "主食（飯・麺）",
+    "xiaochi": "軽食・点心（小吃）"
+  }
+}

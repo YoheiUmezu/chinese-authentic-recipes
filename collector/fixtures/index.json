@@ -1,0 +1,5 @@
+{
+  "https://fixtures.example/recipe/mapo-doufu": { "html": "mapo-doufu.html", "images": { "https://fixtures.example/img/mapo.jpg": "images/mapo.jpg" } },
+  "https://fixtures.example/recipe/lurou-fan": { "html": "lurou-fan.html", "images": { "https://fixtures.example/img/lurou.jpg": "images/lurou.jpg" } },
+  "https://fixtures.example/recipe/huiguorou": { "html": "huiguorou.html", "images": {} }
+}

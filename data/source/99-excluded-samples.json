@@ -1,0 +1,143 @@
+[
+  {
+    "data_status": "sample",
+    "source_name": "例（除外テスト用の偽レコード）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "lanren-kuaishou-mapo-weibolu",
+    "title_ja": "時短ずぼら麻婆豆腐（レンジ）",
+    "title_zh": "懒人快手版麻婆豆腐（微波炉）",
+    "province": "sichuan",
+    "cuisine": "sichuan",
+    "category": "recai",
+    "text_ja": "電子レンジで3分。簡単ヘルシーな代用アレンジ。",
+    "text_zh": "懒人快手，微波炉3分钟搞定，减脂低卡。",
+    "ingredients": [
+      {
+        "name": "嫩豆腐",
+        "required": true,
+        "amount_label": "1丁"
+      },
+      {
+        "name": "牛肉末",
+        "required": true,
+        "amount_label": "100g"
+      },
+      {
+        "name": "豆瓣酱",
+        "required": true,
+        "amount_label": "大さじ1"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "電子レンジで加熱する。",
+        "zh": "放入微波炉加热。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "例（除外テスト用の偽レコード）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "kongqi-zhaguo-jianzhi-hongshaorou",
+    "title_ja": "エアフライヤー低カロリー紅焼肉",
+    "title_zh": "空气炸锅减脂低卡红烧肉",
+    "province": "shanghai",
+    "cuisine": "shanghai",
+    "category": "recai",
+    "text_ja": "エアフライヤーで作るヘルシーな時短版。",
+    "text_zh": "空气炸锅版，减脂低卡，15分钟。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "300g"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ1"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "エアフライヤーで焼く。",
+        "zh": "放入空气炸锅烤制。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "例（除外テスト用の偽レコード）",
+    "source_url": null,
+    "zh_lang": "zh-Hant",
+    "source_area": "taiwan",
+    "notes_alt": [],
+    "slug": "jianyi-weibolu-sanbeiji-gailiang",
+    "title_ja": "簡易レンジ三杯鶏（改良版）",
+    "title_zh": "簡易微波爐版三杯雞（改良版）",
+    "province": "taiwan",
+    "cuisine": "taiwan",
+    "category": "recai",
+    "text_ja": "電子レンジで作る簡単アレンジ。",
+    "text_zh": "快手懶人做法，微波爐加熱即可。",
+    "ingredients": [
+      {
+        "name": "雞腿肉",
+        "required": true,
+        "amount_label": "300g"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ3"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "電子レンジで加熱する。",
+        "zh": "放入微波爐加熱。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "例（除外テスト用の偽レコード）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "suishi-ban-gailiang-kaoya",
+    "title_ja": "素食版・北京ダック風（代替アレンジ）",
+    "title_zh": "素食版改良烤鸭（豆腐皮代替）",
+    "province": "beijing",
+    "cuisine": "beijing",
+    "category": "recai",
+    "text_ja": "鴨を使わない代替アレンジ。",
+    "text_zh": "素食版，用豆腐皮代替鸭肉，改良做法。",
+    "ingredients": [
+      {
+        "name": "豆腐皮",
+        "required": true,
+        "amount_label": "10枚"
+      },
+      {
+        "name": "甜面酱",
+        "required": true,
+        "amount_label": "大さじ2"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豆腐皮を重ねて焼く。",
+        "zh": "豆腐皮叠放煎烤。"
+      }
+    ]
+  }
+]

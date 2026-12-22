@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#efece3">
+  <title>中華料理辞典 — ガチ中華 伝統レシピ・食材逆引き</title>
+  <meta name="description" content="手持ちの食材から、北部・南部・西部・東部の伝統的な中華料理を逆引きできる個人用の辞典（サンプルデータ）。">
+  <link rel="preload" href="./fonts/spectral-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./config.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">料理の一覧へ移動</a>
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="brand">
+        <span class="brand__seal" aria-hidden="true">菜</span>
+        <div>
+          <h1 class="wordmark">中華料理辞典</h1>
+          <p class="masthead__sub">手持ちの食材から引く、伝統の中華レシピ</p>
+        </div>
+      </div>
+      <p class="masthead__count" id="catalog-count" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <div class="notice" id="sample-notice" role="note" hidden>
+    <strong>サンプルデータ（未収集・未検証）</strong>
+    <span>掲載の料理・分量・工程は一般知識で書いた見本で、ネットワーク収集も裏取りもしていません。「参考先」のリンクは存在確認のみで、内容はそこから取得していません。</span>
+  </div>
+
+  <div class="layout">
+    <aside class="pantry" aria-labelledby="pantry-title">
+      <h2 id="pantry-title" class="section-title">手持ちの食材</h2>
+
+      <div class="combo" role="search">
+        <label class="sr-only" for="ing-input">食材名で検索</label>
+        <svg class="combo__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="ing-input" class="combo__input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
+               role="combobox" aria-expanded="false" aria-controls="ing-list" aria-autocomplete="list"
+               placeholder="食材名（例: 五花肉・ねぎ・huajiao）">
+        <ul id="ing-list" class="combo__list" role="listbox" aria-label="食材の候補" hidden></ul>
+      </div>
+
+      <div class="selected" aria-live="polite">
+        <p class="selected__label" id="selected-label">選択中の食材 <span id="selected-count" class="num"></span></p>
+        <ul id="selected-chips" class="chips" aria-labelledby="selected-label"></ul>
+        <p id="selected-empty" class="hint">日本語・簡体字・繁体字・ピンインで入力するか、下の分類から選べます。</p>
+        <button id="clear-all" class="linkbtn" type="button" hidden>すべて解除</button>
+      </div>
+
+      <details id="browse" class="browse" open>
+        <summary class="browse__summary"><span>分類から選ぶ</span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div id="cat-tabs" class="cat-tabs" role="group" aria-label="食材の分類"></div>
+        <ul id="cat-chips" class="pick-grid" aria-live="polite"></ul>
+      </details>
+    </aside>
+
+    <main class="results" id="results" tabindex="-1">
+      <section class="regions" aria-labelledby="regions-title">
+        <h2 id="regions-title" class="sr-only">地域で絞り込む</h2>
+        <div id="macro-tabs" class="macro-tabs" role="group" aria-label="4大地域"></div>
+        <p id="macro-hint" class="macro-hint"></p>
+      </section>
+
+      <div class="toolbar">
+        <h2 class="section-title toolbar__title">料理 <span id="result-count" class="num"></span></h2>
+        <details class="filters" id="filters" open>
+          <summary class="filters__summary"><span>絞り込み・並び替え</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="toolbar__filters">
+            <label class="field"><span>地方料理</span><select id="f-cuisine"></select></label>
+            <label class="field"><span>区分</span><select id="f-category"></select></label>
+            <label class="field"><span>並び順</span><select id="f-sort"></select></label>
+          </div>
+        </details>
+      </div>
+      <p id="match-note" class="match-note"></p>
+      <div id="status" class="status" role="status"></div>
+      <ol id="cards" class="cards"></ol>
+    </main>
+  </div>
+
+  <footer class="colophon"><p>伝統度は出典・地域性・工程の典型性から付けた 1〜5 の目安です。分量は目安としてご利用ください。中国語は出典の表記（大陸＝簡体字、香港・台湾＝繁体字）のまま併記しています。</p></footer>
+  <noscript><p class="status">この辞典の表示には JavaScript が必要です。</p></noscript>
+</body>
+</html>

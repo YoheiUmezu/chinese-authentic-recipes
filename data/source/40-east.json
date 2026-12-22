@@ -1,0 +1,601 @@
+[
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: icook.tw",
+    "source_url": "https://icook.tw/recipes/288813",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "shanghai-hongshaorou",
+    "title_ja": "上海式紅焼肉",
+    "title_zh": "上海红烧肉",
+    "province": "shanghai",
+    "cuisine": "shanghai",
+    "category": "recai",
+    "authenticity_score": 4,
+    "text_ja": "本帮菜の代表。濃口醤油と氷砂糖で甘めに煮込み、照りと柔らかさが身上。",
+    "text_zh": "红烧肉是上海本帮菜的传统名菜，浓油赤酱，口味偏甜，肉质酥软、色泽红亮。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "冰糖",
+        "required": true,
+        "amount_label": "25g"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ1.5"
+      },
+      {
+        "name": "老抽",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "3片"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "八角",
+        "required": true,
+        "amount_label": "1個"
+      },
+      {
+        "name": "桂皮",
+        "required": true,
+        "amount_label": "1片"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "少々"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "適量"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豚バラ肉を3cm角に切り、冷水からゆでて水気を切る。",
+        "zh": "五花肉切3厘米见方的块，冷水下锅焯水，沥干。"
+      },
+      {
+        "ja": "鍋に少量の油と氷砂糖を弱火で溶かし、色づいたら肉を加えて全体に飴色をつける。",
+        "zh": "锅中放少许油和冰糖，小火炒出糖色，放入肉块翻炒上色。"
+      },
+      {
+        "ja": "紹興酒・醤油・老抽を加え、しょうが・ねぎ・八角・桂皮とかぶる量の熱湯を入れる。",
+        "zh": "加料酒、生抽、老抽，放姜、葱、八角、桂皮和刚没过肉的热水。"
+      },
+      {
+        "ja": "強火で煮立ててから弱火にし、蓋をして約1時間煮る。",
+        "zh": "大火烧开后转小火，盖盖焖煮约1小时。"
+      },
+      {
+        "ja": "蓋を取って強火で煮汁を詰め、とろりと照りが出たら仕上げる。",
+        "zh": "开盖大火收汁，至汤汁浓稠油亮。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: zh.wikibooks.org",
+    "source_url": "https://zh.wikibooks.org/wiki/%E9%A3%9F%E8%B0%B1/%E8%A5%BF%E6%B9%96%E9%86%8B%E9%B1%BC",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "xihu-cuyu",
+    "title_ja": "西湖の草魚の甘酢あん",
+    "title_zh": "西湖醋鱼",
+    "province": "zhejiang",
+    "cuisine": "zhejiang",
+    "category": "recai",
+    "authenticity_score": 5,
+    "text_ja": "杭州の名菜。草魚を茹で、黒酢と砂糖のあんをかける。「蟹のような風味」と評される。",
+    "text_zh": "西湖醋鱼是杭帮菜的传统名菜，选用草鱼，水煮后浇糖醋芡汁，鱼肉鲜嫩，带蟹肉般的鲜味。",
+    "ingredients": [
+      {
+        "name": "草鱼",
+        "required": true,
+        "amount_label": "1尾（約700g）"
+      },
+      {
+        "name": "镇江香醋",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "白糖",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "20g（みじん）"
+      },
+      {
+        "name": "淀粉",
+        "required": true,
+        "amount_label": "大さじ1.5"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "300ml"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "草魚は数日蓄養して泥臭さを抜き、さばいて背骨に沿って二枚に開き、切り込みを入れる。",
+        "zh": "草鱼饿养一两天去土腥味，宰杀后沿脊骨片成两片，在带脊骨的一片上剞刀。"
+      },
+      {
+        "ja": "湯を沸かして魚を入れ、再沸騰したら弱火にして蓋をし、約3分で火を通して水気を切り皿に盛る。",
+        "zh": "锅中烧开水，放入鱼，水再沸即转微火，加盖焖约3分钟至刚熟，沥干水分装盘。"
+      },
+      {
+        "ja": "別の鍋に魚のゆで汁少量・醤油・紹興酒・砂糖・黒酢・しょうがみじんを入れて煮立てる。",
+        "zh": "另起锅，放入少量鱼汤、酱油、料酒、糖、醋、姜末烧开。"
+      },
+      {
+        "ja": "水溶き片栗粉でとろみをつけ、魚全体にかけて仕上げる。",
+        "zh": "勾芡成透明浓汁，浇淋在鱼身上即可上桌。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: zh.wikipedia.org",
+    "source_url": "https://zh.wikipedia.org/zh-hans/%E4%B8%9C%E5%9D%A1%E8%82%89",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "dongpo-rou",
+    "title_ja": "東坡肉",
+    "title_zh": "东坡肉",
+    "province": "zhejiang",
+    "cuisine": "zhejiang",
+    "category": "recai",
+    "authenticity_score": 5,
+    "text_ja": "北宋の蘇東坡にちなむ杭州の名菜。皮付き豚バラ肉を紹興酒でじっくり蒸し煮にする。",
+    "text_zh": "东坡肉相传与苏东坡有关，是浙菜传统名菜，用带皮五花肉加绍兴酒、酱油、冰糖慢火焖制，酥烂而形不散。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "600g（皮付き）"
+      },
+      {
+        "name": "绍兴酒",
+        "required": true,
+        "amount_label": "200ml"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "冰糖",
+        "required": true,
+        "amount_label": "40g"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "3本"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "5片"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "少量"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "皮付き豚バラ肉を5cm角に切り、ゆでこぼして洗う。",
+        "zh": "带皮五花肉切成5厘米见方，焯水后洗净。"
+      },
+      {
+        "ja": "鍋底にねぎとしょうがを敷き、肉を皮を下にして並べる。",
+        "zh": "锅底垫上葱姜，将肉块皮朝下摆放。"
+      },
+      {
+        "ja": "紹興酒・醤油・氷砂糖とごく少量の水を加えて蓋をする。",
+        "zh": "加入绍兴酒、酱油、冰糖和少量水，盖紧锅盖。"
+      },
+      {
+        "ja": "最弱火で2時間以上、煮汁が少なくなるまで蒸し煮にする。",
+        "zh": "以微火焖炖2小时以上，至肉酥烂、汤汁收浓。"
+      },
+      {
+        "ja": "肉を取り出して皿に盛り、煮汁をかける。",
+        "zh": "取出装盘，淋上收浓的原汁。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: zh.wikipedia.org",
+    "source_url": "https://zh.wikipedia.org/zh-hans/%E7%8B%AE%E5%AD%90%E5%A4%B4_(%E8%8F%9C%E8%82%B4)",
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "qingdun-shizitou",
+    "title_ja": "淮揚式 獅子頭の澄まし煮",
+    "title_zh": "清炖狮子头",
+    "province": "jiangsu",
+    "cuisine": "huaiyang",
+    "category": "recai",
+    "authenticity_score": 5,
+    "text_ja": "淮揚料理を代表する肉団子。包丁で刻んだ肥瘦の肉を大きな団子にし、白菜と共に澄んだスープで2時間蒸し煮にする。",
+    "text_zh": "清炖狮子头是淮扬菜传统名菜，肥瘦肉手工细切，不用绞肉机，肉圆大而松软入口即化，汤清味醇。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "500g（赤身7：脂身3）"
+      },
+      {
+        "name": "荸荠",
+        "required": true,
+        "amount_label": "4個"
+      },
+      {
+        "name": "鸡蛋",
+        "required": true,
+        "amount_label": "1個"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "10g"
+      },
+      {
+        "name": "大葱",
+        "required": true,
+        "amount_label": "1本"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "淀粉",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "大白菜",
+        "required": true,
+        "amount_label": "4枚"
+      },
+      {
+        "name": "鸡汤",
+        "required": true,
+        "amount_label": "800ml"
+      },
+      {
+        "name": "白胡椒",
+        "required": false,
+        "amount_label": "少々"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豚バラ肉を米粒大に包丁で刻み（挽き肉機は使わない）、クログワイはみじん切りにする。",
+        "zh": "五花肉切成米粒大小的细丁（不用绞肉机），荸荠拍碎切末。"
+      },
+      {
+        "ja": "肉に卵・塩・紹興酒・しょうがねぎ水・片栗粉を加え、一方向に粘りが出るまで混ぜる。",
+        "zh": "肉末加蛋液、盐、料酒、姜葱水、淀粉，朝一个方向搅打上劲。"
+      },
+      {
+        "ja": "クログワイを混ぜ、手に水を付けて拳大に丸める。",
+        "zh": "拌入荸荠，手蘸水团成拳头大的圆球。"
+      },
+      {
+        "ja": "土鍋に白菜を敷いて団子をのせ、熱いスープを注いで蓋をし、最弱火で約2時間煮る。",
+        "zh": "砂锅铺白菜叶，放入肉圆，加热鸡汤，盖盖微火炖约2小时。"
+      },
+      {
+        "ja": "塩で味を整え、白胡椒を振る。",
+        "zh": "加盐调味，撒少许白胡椒。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "参考先（サンプルの内容は一般知識で執筆。このページから取得したものではありません）: icook.tw",
+    "source_url": "https://icook.tw/recipes/277925",
+    "zh_lang": "zh-Hant",
+    "source_area": "taiwan",
+    "notes_alt": [],
+    "slug": "lurou-fan",
+    "title_ja": "台湾式 魯肉飯",
+    "title_zh": "滷肉飯",
+    "province": "taiwan",
+    "cuisine": "taiwan",
+    "category": "zhushi",
+    "authenticity_score": 4,
+    "text_ja": "台湾の国民的な丼。刻んだ豚バラ肉を揚げ赤ねぎと醤油で煮込み、白飯にかける。",
+    "text_zh": "滷肉飯是台灣傳統庶民美食，以豬五花與紅蔥酥小火滷製，醬香濃郁，淋在白飯上食用。",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "紅蔥頭",
+        "required": true,
+        "amount_label": "6粒"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ4"
+      },
+      {
+        "name": "冰糖",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "米酒",
+        "required": true,
+        "amount_label": "大さじ3"
+      },
+      {
+        "name": "五香粉",
+        "required": true,
+        "amount_label": "小さじ1/2"
+      },
+      {
+        "name": "白胡椒",
+        "required": true,
+        "amount_label": "少々"
+      },
+      {
+        "name": "大米",
+        "required": true,
+        "amount_label": "2合"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "雞蛋",
+        "required": false,
+        "amount_label": "3個（滷蛋用）"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "600ml"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "豚バラ肉を幅約1cmの棒状に切り、赤エシャロットは薄切りにする。",
+        "zh": "五花肉切成約1公分寬的條狀，紅蔥頭切片。"
+      },
+      {
+        "ja": "鍋に油を入れ、弱火でエシャロットを黄金色にカリッと揚げて取り出す。",
+        "zh": "鍋中放油，小火將紅蔥頭炸至金黃酥脆，撈出備用。"
+      },
+      {
+        "ja": "同じ鍋で肉を炒め、表面が色づいて脂が出るまで焼く。",
+        "zh": "原鍋放入肉條，炒至表面金黃出油。"
+      },
+      {
+        "ja": "醤油・氷砂糖・米酒・五香粉・白胡椒・水を加え、揚げエシャロットを戻して弱火で約1時間煮る。",
+        "zh": "加入醬油、冰糖、米酒、五香粉、白胡椒粉和水，放回紅蔥酥，小火滷約1小時。"
+      },
+      {
+        "ja": "煮汁が濃くなったら熱い白飯にかけ、好みで煮卵を添える。",
+        "zh": "滷汁收濃後，淋在熱白飯上，可配滷蛋。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "サンプル（一般知識による執筆・未収集・未検証）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "paigu-ou-tang",
+    "title_ja": "スペアリブとれんこんのスープ",
+    "title_zh": "排骨藕汤",
+    "province": "hubei",
+    "cuisine": "hubei",
+    "category": "tang",
+    "authenticity_score": 4,
+    "text_ja": "湖北（武漢）の冬の定番スープ。粉質のれんこんがほろりと崩れ、スペアリブの旨みを含む。",
+    "text_zh": "排骨藕汤是湖北传统名汤，常用粉藕与猪排骨小火慢煨，汤色乳白，藕粉糯、排骨酥烂。",
+    "ingredients": [
+      {
+        "name": "排骨",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "莲藕",
+        "required": true,
+        "amount_label": "500g"
+      },
+      {
+        "name": "姜",
+        "required": true,
+        "amount_label": "3片"
+      },
+      {
+        "name": "料酒",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "盐",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "小葱",
+        "required": false,
+        "amount_label": "少々"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "1.5L"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "スペアリブはぶつ切りにして冷水からゆでこぼし、洗う。",
+        "zh": "排骨斩段，冷水下锅焯水，洗净。"
+      },
+      {
+        "ja": "れんこんは皮をむいて乱切りにする。",
+        "zh": "莲藕去皮，切滚刀块。"
+      },
+      {
+        "ja": "土鍋にスペアリブ・しょうが・酒・水を入れ、沸騰したら弱火で30分煮る。",
+        "zh": "砂锅放排骨、姜片、料酒和清水，烧开后转小火炖30分钟。"
+      },
+      {
+        "ja": "れんこんを加えて1時間ほど煮込み、塩で味を整え、小ねぎを散らす。",
+        "zh": "放入莲藕再炖约1小时，下盐调味，撒葱花。"
+      }
+    ]
+  },
+  {
+    "data_status": "sample",
+    "source_name": "サンプル（一般知識による執筆・未収集・未検証）",
+    "source_url": null,
+    "zh_lang": "zh-Hans",
+    "source_area": "mainland",
+    "notes_alt": [],
+    "slug": "su-shao-e",
+    "title_ja": "素焼き鵞鳥（湯葉の椎茸・筍巻き）",
+    "title_zh": "素烧鹅",
+    "province": "shanghai",
+    "cuisine": "shanghai",
+    "category": "liangcai",
+    "authenticity_score": 4,
+    "text_ja": "湯葉で椎茸と筍を巻き、鵞鳥に見立てて煮含める江南の伝統精進料理。味付けは清淡で素朴。",
+    "text_zh": "素烧鹅是江浙沪一带的传统素菜，用豆腐皮卷香菇和笋丝煎后焖烧，口味清淡，做法并不简单。",
+    "ingredients": [
+      {
+        "name": "豆腐皮",
+        "required": true,
+        "amount_label": "6枚"
+      },
+      {
+        "name": "干香菇",
+        "required": true,
+        "amount_label": "4個"
+      },
+      {
+        "name": "冬笋",
+        "required": true,
+        "amount_label": "100g"
+      },
+      {
+        "name": "生抽",
+        "required": true,
+        "amount_label": "大さじ2"
+      },
+      {
+        "name": "白糖",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "香油",
+        "required": true,
+        "amount_label": "小さじ1"
+      },
+      {
+        "name": "食用油",
+        "required": true,
+        "amount_label": "大さじ1"
+      },
+      {
+        "name": "淀粉",
+        "required": true,
+        "amount_label": "少々（水溶き）"
+      },
+      {
+        "name": "清水",
+        "required": true,
+        "amount_label": "150ml"
+      }
+    ],
+    "steps": [
+      {
+        "ja": "干し椎茸を戻して細切りにし、たけのこも細切りにして炒め、醤油と砂糖で薄く味付けして冷まし、具にする。",
+        "zh": "香菇泡发切丝，笋切丝，下锅炒香，加少许酱油和糖调味，晾凉做馅。"
+      },
+      {
+        "ja": "湯葉を湿らせて広げ、2枚重ねて具をのせ、きつめに巻いて細長い筒にする。",
+        "zh": "豆腐皮蘸湿铺平，叠两张，放上馅料，卷成紧实的长条。"
+      },
+      {
+        "ja": "巻き終わりを水溶き片栗粉で留め、油で表面がこんがりするまで焼く。",
+        "zh": "接口处抹水淀粉封口，入油锅煎至表面金黄。"
+      },
+      {
+        "ja": "醤油・砂糖・水を加えて弱火で10分煮含め、ごま油を回しかける。",
+        "zh": "加酱油、糖和水，小火煮约10分钟入味，淋香油。"
+      },
+      {
+        "ja": "冷めたら斜めに切り分ける。",
+        "zh": "放凉后斜切成段装盘。"
+      }
+    ]
+  }
+]
