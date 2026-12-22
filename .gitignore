@@ -24,3 +24,6 @@ docs/_work/
 screenshots/
 
 .DS_Store
+
+# local editor tooling
+.cursor/
