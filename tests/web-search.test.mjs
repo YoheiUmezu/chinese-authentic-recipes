@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readJson } from './helpers.mjs';
+import { readSample } from './helpers.mjs';
 import { buildIndex, suggest, matchRecipes, cuisinesFor, imageChain, zhLabel } from '../web/src/search.js';
 
-const ings = readJson('web/public/data/ingredients.json');
-const recipes = readJson('web/public/data/recipes.json');
-const regions = readJson('web/public/data/regions.json');
+// The committed sample (data/source) is built into a temp dir: web/public/data/{recipes,ingredients}.json are gitignored.
+const ings = await readSample('ingredients.json');
+const recipes = await readSample('recipes.json');
+const regions = await readSample('regions.json');
 const index = buildIndex(ings);
 const top = (q) => suggest(index, q)[0]?.canonical;
 

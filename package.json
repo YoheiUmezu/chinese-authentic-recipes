@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "ガチ中華 伝統レシピ＆食材逆引きアプリ（サンプルデータ段階）",
+  "description": "ガチ中華 伝統レシピ＆食材逆引きアプリ",
   "engines": { "node": ">=22.13" },
   "scripts": {
     "extract": "node pipeline/cli.mjs extract",

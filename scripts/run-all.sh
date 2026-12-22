@@ -5,8 +5,12 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 SHOTS=0; [[ "${1:-}" == "--screenshots" ]] && SHOTS=1
 step() { printf '\n\033[1m== %s ==\033[0m\n' "$1"; }
+# Source selection: data/collected (curated, gitignored) wins whenever it holds *.json; otherwise the committed sample data/source.
+# The pipeline itself refuses to export the sample over web/public/data while data/collected exists.
+if compgen -G "data/collected/*.json" > /dev/null; then SRC=data/collected; else SRC=data/source; fi
+echo "source: $SRC"
 step "1-3/6 normalize → SQLite + integrity check → JSON export"
-node pipeline/cli.mjs all
+node pipeline/cli.mjs all --source "$SRC"
 step "4/6 WebP generation (sample placeholders under chinese/)"
 node media/generate.mjs
 step "5/6 tests"

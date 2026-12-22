@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { ROOT, tmp, dict, categories, regions, readJson, cli, goodRecord, writeSource, pipelineArgs } from './helpers.mjs';
+import { ROOT, tmp, dict, categories, regions, readJson, cli, goodRecord, writeSource, pipelineArgs, readSample } from './helpers.mjs';
 import { buildResolver } from '../pipeline/lib/normalize.mjs';
 import { validateRegions, validateDictionary, validateRecipes, validateDb } from '../pipeline/lib/validate.mjs';
 import { normalizeAll } from '../pipeline/lib/build.mjs';
@@ -107,12 +107,24 @@ test('excluded records are listed in the exclusion log, not exported', () => {
   assert.deepEqual(out.map((x) => x.slug), ['test-dish']);
 });
 
-test('exported JSON in web/public/data has the documented shape', () => {
-  const recipes = readJson('web/public/data/recipes.json');
-  const ing = readJson('web/public/data/ingredients.json');
+test('exported JSON has the documented shape (sample build)', async () => {
+  const recipes = await readSample('recipes.json');
+  const ing = await readSample('ingredients.json');
   assert.ok(recipes.length >= 20 && Object.keys(ing).length >= 80);
   for (const r of recipes) {
     for (const k of ['slug', 'title_ja', 'title_zh', 'zh_lang', 'source_area', 'macro_region', 'province', 'cuisine', 'category', 'authenticity_score', 'data_status', 'source_url', 'image_key', 'ingredients', 'steps', 'notes_alt']) assert.ok(k in r, `${r.slug}.${k}`);
     assert.ok(r.steps.every((s) => s.ja && s.zh));
   }
+});
+
+test('applyImageFallbacks: recipes without a photo point at their category fallback; photo keys stay untouched', async () => {
+  const { applyImageFallbacks } = await import('../pipeline/lib/export.mjs');
+  const rs = [
+    { slug: 'has-photo', category: 'main', image_key: 'chinese/recipes/has-photo.webp' },
+    { slug: 'no-photo', category: 'soup', image_key: 'chinese/recipes/no-photo.webp' },
+  ];
+  const out = applyImageFallbacks(rs, (s) => s === 'has-photo');
+  assert.equal(out[0].image_key, 'chinese/recipes/has-photo.webp');
+  assert.equal(out[1].image_key, 'chinese/fallbacks/soup.webp');
+  assert.equal(rs[1].image_key, 'chinese/recipes/no-photo.webp');
 });

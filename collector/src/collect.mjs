@@ -49,23 +49,30 @@ async function downloadImages(rawDir, id, urls, fetchImage) {
 
 /**
  * Core loop (exported for tests). `fetchPage(url) → {html, status, finalUrl}`; `fetchImage(url) → {buf, ext}`.
- * Returns stats { fetched, skipped, failed, aborted }.
+ * A 403/429 marks that host as blocked for the rest of the run: its remaining seeds are recorded as
+ * `skipped-host-blocked` without any network request, while other hosts carry on.
+ * Returns stats { fetched, skipped, failed, skippedBlocked, blockedHosts, aborted }; `aborted` stays false when the run
+ * completed (blocked hosts are reported via blockedHosts, not by aborting).
  */
 export async function runCollect({ seeds, rawDir, fetchPage, fetchImage, delayMs = 0, jitterMs = 0, limit = Infinity, force = false, mode = 'live', log = console.log, robots = null, sleepFn = sleep }) {
   const manifestFile = path.join(rawDir, 'manifest.json');
   const manifest = readManifest(manifestFile);
-  const stats = { fetched: 0, skipped: 0, failed: 0, aborted: false };
+  const stats = { fetched: 0, skipped: 0, failed: 0, skippedBlocked: 0, blockedHosts: [], aborted: false };
+  const blocked = new Set();
+  const hostOf = (u) => { try { return new URL(u).host; } catch { return u; } };
   let networkCalls = 0;
   for (const seed of seeds) {
     if (!force && isFetched(manifest, seed.url, rawDir)) { stats.skipped++; log(`  = skip (already fetched) ${seed.url}`); continue; }
     if (stats.fetched >= limit) { log(`  limit ${limit} reached`); break; }
+    const host = hostOf(seed.url);
+    if (blocked.has(host)) { manifest.entries[seed.url] = { status: 'skipped-host-blocked', host, fetched_at: new Date().toISOString() }; writeManifest(manifestFile, manifest); stats.skippedBlocked++; log(`  - skip (host blocked) ${seed.url}`); continue; }
     if (robots && !(await robots(seed.url))) { manifest.entries[seed.url] = { status: 'skipped-robots', fetched_at: new Date().toISOString() }; writeManifest(manifestFile, manifest); log(`  ! robots.txt disallows ${seed.url}`); stats.failed++; continue; }
     if (networkCalls > 0 && delayMs > 0) await sleepFn(delayMs + Math.floor(Math.random() * (jitterMs + 1)));
     networkCalls++;
     const id = makeId(seed.url);
     try {
       const page = await fetchPage(seed.url);
-      if (page.status === 403 || page.status === 429) { stats.aborted = true; log(`  ✖ HTTP ${page.status} on ${seed.url} — stopping to stay polite (try later / reduce rate)`); manifest.entries[seed.url] = { status: 'error', error: `HTTP ${page.status}`, fetched_at: new Date().toISOString() }; writeManifest(manifestFile, manifest); break; }
+      if (page.status === 403 || page.status === 429) { blocked.add(host); stats.blockedHosts.push(host); log(`  ✖ HTTP ${page.status} on ${seed.url} — host ${host} marked blocked; no further requests to it this run`); manifest.entries[seed.url] = { status: 'error', error: `HTTP ${page.status}`, fetched_at: new Date().toISOString() }; writeManifest(manifestFile, manifest); stats.failed++; continue; }
       if (page.status >= 400 || !page.html) throw new Error(`HTTP ${page.status}`);
       const fetched_at = new Date().toISOString();
       const rel = save(rawDir, id, seed, page.html, { fetched_at, http_status: page.status, final_url: page.finalUrl, mode });
@@ -163,7 +170,8 @@ export async function main(argv = process.argv.slice(2)) {
   try {
     stats = await runCollect({ seeds, rawDir, fetchPage: fetchers.fetchPage, fetchImage: fetchers.fetchImage, delayMs, jitterMs, limit, force: o.force, mode: dry ? 'dry-run' : 'live', robots: live?.robots ?? null });
   } finally { await live?.close(); }
-  console.log(`collector: fetched=${stats.fetched} skipped=${stats.skipped} failed=${stats.failed}${stats.aborted ? ' ABORTED(rate-limit)' : ''}`);
+  console.log(`collector: fetched=${stats.fetched} skipped=${stats.skipped} failed=${stats.failed} skipped-host-blocked=${stats.skippedBlocked}${stats.aborted ? ' ABORTED' : ''}`);
+  if (stats.blockedHosts.length) console.log(`collector: blocked host(s) (HTTP 403/429; retry later / slower): ${stats.blockedHosts.join(', ')}`);
   if (!dry) console.log('Next: disconnect the VPN → node collector/src/post-collect.mjs');
   return stats.aborted ? 3 : 0;
 }

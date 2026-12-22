@@ -23,6 +23,25 @@ export const goodRecord = (over = {}) => ({
   steps: [{ ja: '豆腐を切る。', zh: '豆腐切块。' }, { ja: '炒める。', zh: '下锅翻炒。' }], notes_alt: [], ...over,
 });
 export function writeSource(dir, records) { fs.writeFileSync(path.join(dir, 'recs.json'), JSON.stringify(records)); }
+
+let sampleBuild = null;
+/** Build the committed SAMPLE dataset (data/source) into a temp dir, so tests never depend on gitignored web/public/data. → { work, data, media } */
+export async function buildSample({ media = false } = {}) {
+  if (!sampleBuild) {
+    const work = tmp('sample-');
+    const out = path.join(work, 'data');
+    const r = cli(['all', '--quiet', '--source', path.join(ROOT, 'data/source'), '--db', path.join(work, 'db.sqlite'), '--out', out, '--build', path.join(work, 'build')]);
+    if (r.code !== 0) throw new Error(`sample build failed: ${r.err}`);
+    sampleBuild = { work, data: out, media: null };
+  }
+  if (media && !sampleBuild.media) {
+    const { generateMedia } = await import('../media/generate.mjs');
+    sampleBuild.media = path.join(sampleBuild.work, 'media');
+    await generateMedia({ data: sampleBuild.data, out: sampleBuild.media, originals: path.join(sampleBuild.work, 'no-originals'), placeholders: true });
+  }
+  return sampleBuild;
+}
+export const readSample = async (name) => JSON.parse(fs.readFileSync(path.join((await buildSample()).data, name), 'utf8'));
 export function pipelineArgs(dirs, extra = []) {
   return ['all', '--quiet', '--source', dirs.source, '--db', path.join(dirs.work, 'db.sqlite'), '--out', path.join(dirs.work, 'out'), '--build', path.join(dirs.work, 'build'), ...extra];
 }

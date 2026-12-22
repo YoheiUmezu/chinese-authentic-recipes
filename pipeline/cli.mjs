@@ -3,13 +3,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { defaults } from './lib/paths.mjs';
+import { defaults, defaultSourceDir, ROOT } from './lib/paths.mjs';
 import { loadDictionary } from './lib/normalize.mjs';
 import { loadSourceRecords, loadRegions, normalizeAll, excludedReportMarkdown } from './lib/build.mjs';
 import { validateDictionary, validateRecipes, validateRegions, validateDb, printErrors } from './lib/validate.mjs';
 import { openDb, upsertAll, counts, readDataset } from './lib/db.mjs';
-import { exportDataset, stableStringify, writeIfChanged } from './lib/export.mjs';
-import { extractRecipeFromHtml } from './lib/extract.mjs';
+import { exportDataset, applyImageFallbacks, stableStringify, writeIfChanged } from './lib/export.mjs';
+import { extractPage } from './lib/extract-sites.mjs';
 
 const { positionals, values: o } = parseArgs({
   allowPositionals: true,
@@ -24,6 +24,7 @@ const { positionals, values: o } = parseArgs({
     raw: { type: 'string', default: defaults.raw },
     'out-extracted': { type: 'string', default: defaults.extracted },
     quiet: { type: 'boolean', default: false },
+    'allow-sample': { type: 'boolean', default: false },
   },
 });
 const cmd = positionals[0] ?? 'all';
@@ -36,22 +37,23 @@ function fail(title, errs) {
 }
 
 function cmdExtract() {
+  // Curator digests: one JSON per collected page, keyed by the manifest id (no slug collisions). Not data/collected records.
   const manifestFile = path.join(o.raw, 'manifest.json');
   if (!fs.existsSync(manifestFile)) { console.error(`no manifest at ${manifestFile}; run the collector first`); process.exit(1); }
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
-  let n = 0;
+  let n = 0, empty = 0;
   for (const [url, e] of Object.entries(manifest.entries).sort()) {
     if (e.status !== 'ok') continue;
     const html = fs.readFileSync(path.join(o.raw, e.html), 'utf8');
     const meta = e.meta ? JSON.parse(fs.readFileSync(path.join(o.raw, e.meta), 'utf8')) : {};
-    const draft = extractRecipeFromHtml(html, { url, source_name: meta.source_name ?? '', source_tier: meta.source_tier ?? 'blog' });
-    if (!draft.slug) continue;
-    draft.image_files = (e.images ?? []).map((i) => i.file);
-    writeIfChanged(path.join(o['out-extracted'], `${draft.slug}.json`), stableStringify(draft));
+    const d = extractPage(html, { url });
+    const draft = { id: e.id, source_url: url, source_name: meta.source_name ?? '', source_tier: meta.source_tier ?? 'blog', ...d, image_files: (e.images ?? []).map((i) => i.file) };
+    writeIfChanged(path.join(o['out-extracted'], `${e.id}.json`), stableStringify(draft));
     n++;
-    log(`  extracted ${draft.slug || '(no ascii slug)'} (${draft.extraction}, ${draft.zh_lang}, ${draft.ingredients.length} ingredients, ${draft.steps_zh.length} steps)`);
+    if (!d.ingredients.length || !d.steps.length) empty++;
+    log(`  ${e.id.slice(0, 44).padEnd(44)} ${d.method.padEnd(10)} ingredients=${String(d.ingredients.length).padStart(2)} steps=${String(d.steps.length).padStart(2)}  ${d.title.slice(0, 24)}`);
   }
-  log(`extract: ${n} draft(s) → ${path.relative(process.cwd(), o['out-extracted'])}  (drafts need slug/title_ja/steps[].ja/province/cuisine/category before they can enter data/collected)`);
+  log(`extract: ${n} page digest(s) → ${path.relative(process.cwd(), o['out-extracted'])} (${empty} without both ingredients and steps: non-recipe or prose pages)`);
 }
 
 function runAll({ withExport }) {
@@ -60,6 +62,13 @@ function runAll({ withExport }) {
   const regions = loadRegions(o.regions);
   const regionErrs = validateRegions(regions);
   if (regionErrs.length) fail('region table invalid', regionErrs);
+  // Guard: the committed sample (data/source) must never overwrite the served output while curated data exists.
+  const sampleDir = path.join(ROOT, 'data', 'source');
+  if (withExport && path.resolve(o.source) === sampleDir && path.resolve(o.out) === path.resolve(defaults.outData) && defaultSourceDir() !== sampleDir && !o['allow-sample']) {
+    console.error('refusing to export the sample data/source over web/public/data while data/collected exists (use --source data/collected, or --allow-sample / --out <dir> for a throw-away export)');
+    process.exit(2);
+  }
+  log(`source: ${path.relative(process.cwd(), path.resolve(o.source)) || '.'}`);
   const source = loadSourceRecords(o.source);
   const norm = normalizeAll(source, dictionary, regions);
   const dictErrs = validateDictionary(dictionary, categories, norm.collisions);
@@ -92,6 +101,12 @@ function runAll({ withExport }) {
 
   if (withExport) {
     const ds = readDataset(db);
+    // Only for the served output: throw-away exports (--out <dir>) keep the canonical recipes/<slug>.webp keys.
+    if (path.resolve(o.out) === path.resolve(defaults.outData)) {
+      const photoDir = path.join(ROOT, 'web', 'public', 'media', 'chinese', 'recipes');
+      ds.recipes = applyImageFallbacks(ds.recipes, (slug) => fs.existsSync(path.join(photoDir, `${slug}.webp`)));
+      log(`image_key: ${ds.recipes.filter((r) => r.image_key.startsWith('chinese/fallbacks/')).length} recipe(s) without photo → category fallback`);
+    }
     const { written } = exportDataset(ds, categories, regions, o.out);
     log(`export: ${Object.entries(written).map(([f, w]) => `${f}${w ? ' (written)' : ' (unchanged)'}`).join(', ')} → ${path.relative(process.cwd(), o.out)}`);
   }

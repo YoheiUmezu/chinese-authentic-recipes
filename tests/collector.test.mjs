@@ -34,13 +34,27 @@ test('fixture dry-run: fetches pages from fixtures only, writes manifest, is ide
   assert.ok(again.skipped >= 3);
 });
 
-test('collect aborts politely on HTTP 429', async () => {
+test('collect: HTTP 429/403 blocks only that host; its remaining seeds are skipped with no request, others continue', async () => {
   const rawDir = tmp();
-  const seeds = [{ url: 'https://a.example/1' }, { url: 'https://a.example/2' }];
-  let calls = 0;
-  const stats = await runCollect({ seeds, rawDir, fetchPage: async () => { calls++; return { status: 429, html: '' }; }, fetchImage: async () => null, log: () => {} });
-  assert.equal(stats.aborted, true);
-  assert.equal(calls, 1);
+  const seeds = [{ url: 'https://a.example/1' }, { url: 'https://a.example/2' }, { url: 'https://b.example/1' }, { url: 'https://c.example/1' }, { url: 'https://a.example/3' }];
+  const requested = [];
+  const fetchPage = async (url) => {
+    requested.push(url);
+    if (url.startsWith('https://a.example')) return { status: 429, html: '' };
+    if (url.startsWith('https://b.example')) return { status: 403, html: '' };
+    return { status: 200, html: '<html><title>ok</title><body>hi</body></html>', finalUrl: url };
+  };
+  const stats = await runCollect({ seeds, rawDir, fetchPage, fetchImage: async () => null, log: () => {} });
+  assert.deepEqual(requested, ['https://a.example/1', 'https://b.example/1', 'https://c.example/1']);
+  assert.equal(stats.aborted, false);
+  assert.equal(stats.fetched, 1);
+  assert.equal(stats.skippedBlocked, 2);
+  assert.deepEqual([...stats.blockedHosts].sort(), ['a.example', 'b.example']);
+  const m = JSON.parse(fs.readFileSync(path.join(rawDir, 'manifest.json'), 'utf8')).entries;
+  assert.equal(m['https://a.example/1'].error, 'HTTP 429');
+  assert.equal(m['https://a.example/2'].status, 'skipped-host-blocked');
+  assert.equal(m['https://a.example/3'].status, 'skipped-host-blocked');
+  assert.equal(m['https://c.example/1'].status, 'ok');
 });
 
 test('extract: Simplified JSON-LD, Traditional JSON-LD, and fallback HTML', () => {

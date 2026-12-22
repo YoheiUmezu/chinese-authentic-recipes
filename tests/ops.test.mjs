@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import { ROOT, tmp } from './helpers.mjs';
+import { defaultSourceDir } from '../pipeline/lib/paths.mjs';
 
 const sh = (script, args = [], env = {}) => spawnSync('bash', [path.join(ROOT, script), ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -96,6 +98,19 @@ test('docker compose / Dockerfile are scoped to this project and never publish p
 test('.gitignore keeps secrets, raw data, build output and screenshots out of git', () => {
   const g = read('.gitignore');
   for (const p of ['.env', 'raw/', 'node_modules', 'web/dist', 'screenshots/', '*.sqlite']) assert.ok(g.includes(p), p);
+  // PUBLIC repo: third-party-derived content (curated recipes, exported dataset, collected photos) must never be committed
+  for (const p of ['data/collected/', 'web/public/data/recipes.json', 'web/public/data/ingredients.json', 'web/public/media/chinese/recipes/']) assert.ok(g.split('\n').includes(p), p);
+});
+
+test('default pipeline source switches to data/collected when it holds records; the sample cannot overwrite served output', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'src-'));
+  fs.mkdirSync(path.join(root, 'data/source'), { recursive: true });
+  assert.equal(defaultSourceDir(root), path.join(root, 'data/source'));
+  fs.mkdirSync(path.join(root, 'data/collected'));
+  assert.equal(defaultSourceDir(root), path.join(root, 'data/source'), 'empty data/collected does not count');
+  fs.writeFileSync(path.join(root, 'data/collected/x.json'), '[]');
+  assert.equal(defaultSourceDir(root), path.join(root, 'data/collected'));
+  assert.match(read('scripts/run-all.sh'), /data\/collected/);
 });
 
 test('seed-status doc lists all four regions with valid/blocked counts', () => {

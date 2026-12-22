@@ -3,10 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { ROOT, tmp, readJson } from './helpers.mjs';
+import { ROOT, tmp, buildSample } from './helpers.mjs';
+import { generateMedia } from '../media/generate.mjs';
 import { main as upload, offendingKeys, listMedia, KEY_RE, KEY_PREFIX } from '../media/upload-r2.mjs';
 
-const MEDIA = path.join(ROOT, 'web/public/media');
+// web/public/{data,media} hold third-party-derived output and are gitignored: tests build the committed sample into a temp dir.
+const sample = await buildSample({ media: true });
+const MEDIA = sample.media;
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(sample.data, path.basename(rel)), 'utf8'));
 
 test('every generated image sits under chinese/ and every recipe/ingredient image_key exists as a WebP', async () => {
   const recipes = readJson('web/public/data/recipes.json');
@@ -27,7 +31,7 @@ const capture = () => { const lines = []; return { lines, log: (x) => lines.push
 
 test('uploader: dry-run by default (no network, no credentials needed)', async () => {
   const c = capture();
-  const code = await upload([], {}, c.log);
+  const code = await upload(['--dir', MEDIA], {}, c.log);
   assert.equal(code, 0);
   const out = c.lines.join('\n');
   assert.match(out, /DRY RUN/);
@@ -75,7 +79,36 @@ test('uploader source has no delete operation of any kind', () => {
   assert.match(src, /PutObjectCommand/);
 });
 
-test('web config points samples at local /media; production URL documented but not active', () => {
+test('web config points at the shared public R2 bucket (all keys under chinese/)', () => {
   const cfg = fs.readFileSync(path.join(ROOT, 'web/public/config.js'), 'utf8');
-  assert.match(cfg, /R2_BASE_URL:\s*"\/media"/);
+  assert.match(cfg, /R2_BASE_URL:\s*"https:\/\/pub-620dfbea37484e3db86c6b716f7f07d8\.r2\.dev"/);
+});
+
+test('generate (served mode): only real photos become recipe images; stale files are pruned; upload lists exactly the referenced keys', async () => {
+  const work = tmp('gen-');
+  const originals = path.join(work, 'originals');
+  fs.mkdirSync(path.join(originals, 'recipes'), { recursive: true });
+  const recipes = readJson('recipes.json');
+  const withPhoto = recipes[0].slug;
+  await sharp({ create: { width: 1000, height: 700, channels: 3, background: '#a33' } }).jpeg().toFile(path.join(originals, 'recipes', `${withPhoto}.jpg`));
+  const out = path.join(work, 'media');
+  // stale files from an earlier (e.g. sample) run must disappear
+  fs.mkdirSync(path.join(out, 'chinese/recipes'), { recursive: true });
+  fs.copyFileSync(path.join(MEDIA, 'chinese/fallbacks/recipe.webp'), path.join(out, 'chinese/recipes/stale-sample-dish.webp'));
+  const s = await generateMedia({ data: sample.data, out, originals });
+  assert.equal(s.recipesWithoutPhoto, recipes.length - 1);
+  assert.deepEqual(s.pruned, ['chinese/recipes/stale-sample-dish.webp']);
+  const meta = await sharp(path.join(out, `chinese/recipes/${withPhoto}.webp`)).metadata();
+  assert.equal(meta.format, 'webp');
+  assert.ok(meta.width >= 600 && meta.width <= 800, `recipe width ${meta.width}`);
+  const ings = readJson('ingredients.json');
+  const cats = readJson('categories.json');
+  const expected = new Set([`chinese/recipes/${withPhoto}.webp`, ...Object.values(ings).map((i) => i.image_key), 'chinese/fallbacks/recipe.webp',
+    ...[...Object.keys(cats.ingredient_categories), ...Object.keys(cats.recipe_categories)].map((k) => `chinese/fallbacks/${k}.webp`)]);
+  assert.deepEqual(new Set(listMedia(out).map((i) => i.key)), expected);
+  for (const i of Object.values(ings)) { const m = await sharp(path.join(out, i.image_key)).metadata(); assert.ok(m.width >= 128 && m.width <= 256); }
+  const c = capture();
+  assert.equal(await upload(['--dir', out, '--dry-run'], {}, c.log), 0);
+  const listed = c.lines.filter((l) => /would upload/.test(l)).map((l) => l.trim().split(/\s+/)[2]);
+  assert.deepEqual(new Set(listed), expected);
 });

@@ -2,7 +2,7 @@
 
 手持ちの食材から、伝統的な中華料理を逆引きする個人用の辞典（静的 Web）。イタリア版（`italian-traditional-recipes`）と同じ構成を中華向けに作り直したものです。
 
-> **サンプルデータ（未収集・未検証）** — 現在の 25 皿・100 食材は、一般知識で自作した見本です。ネットワーク収集も裏取りもしていません。`source_url` に入っている URL は「存在を確認した参考先」であって、内容の取得元ではありません。
+> **データの扱い（公開リポジトリ）** — 配信データは一回限りの収集（`raw/`）から手作業で整えた `data/collected/` です。第三者サイト由来のため **`data/collected/`・`web/public/data/{recipes,ingredients}.json`・`web/public/media/chinese/recipes/`（収集写真）は `.gitignore` で git 管理外**です。リポジトリに入っているのは自作サンプル `data/source/`（テスト用）だけで、`data/collected/` が存在すればパイプライン・`scripts/run-all.sh` の既定入力は自動的にそちらになり、サンプルは配信物を上書きできません。採否と理由は [`docs/curation-report.md`](docs/curation-report.md)。
 
 ## クイックスタート
 ```bash
@@ -48,7 +48,8 @@ Node 22.13 以上（組み込み `node:sqlite` を使用）。
 
 ## 画像
 - キーはすべて `chinese/recipes/…`・`chinese/ingredients/…`・`chinese/fallbacks/…`。R2 バケット `italian-recipe` はイタリア版と共有のため、他のキーはアップローダが拒否します。
-- サンプルは `web/public/media/chinese/` の生成画像を `/media` から表示（`web/public/config.js` の `R2_BASE_URL`）。本番への切替は [`docs/pre-live-checklist.md`](docs/pre-live-checklist.md)。
+- 料理画像は、収集ページの元画像に**完成品が写っている場合だけ** `media/originals/recipes/<slug>.<ext>`（git 管理外）に置き、`node media/generate.mjs` が 720×540 の WebP にします。写真が無い料理は画像を作らず、アプリがカテゴリ別フォールバック（`chinese/fallbacks/<category>.webp`）を表示します。食材は 192×192 のサムネイルを 1 つずつ生成。配信データが参照しないキーは生成時に削除されるので、`node media/upload-r2.mjs --dry-run` の一覧＝配信に必要なキーそのものです。
+- `web/public/config.js` の `R2_BASE_URL` は共有バケットの公開 URL（`https://pub-620dfbea37484e3db86c6b716f7f07d8.r2.dev`）。アップロードは運用者が実施（[`docs/pre-live-checklist.md`](docs/pre-live-checklist.md)）。ローカルでアップロード前の見た目を確認するときは `R2_BASE_URL: "/media"` に変えます。
 
 ## 収集（まだ実行していません）
 一回限り・米国 VPN 経由。出口国が US でなければ中止。手順とシークレットの扱いは [`docs/pre-live-checklist.md`](docs/pre-live-checklist.md)。シード候補の確認結果は [`docs/seed-status.md`](docs/seed-status.md)（有効 128 件 / ブロック 85 件。地域別は同文書）。フィクスチャでの動作確認: `npm run collect:dry`。
@@ -64,3 +65,6 @@ Node 22.13 以上（組み込み `node:sqlite` を使用）。
 
 ## デザイン
 [`PRODUCT.md`](PRODUCT.md)・[`DESIGN.md`](DESIGN.md)。世界観は「線装本の菜譜／朱印／墨」。
+
+## 配信（現行）
+イタリア版と同じ方式。`node scripts/serve-static.mjs web/dist 127.0.0.1 8091`（nohup で常駐）+ `tailscale serve --bg --https=8445 http://127.0.0.1:8091`（tailnet 限定・Funnel なし）。停止は `tailscale serve --https=8445 off`。

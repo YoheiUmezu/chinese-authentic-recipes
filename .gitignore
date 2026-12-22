@@ -20,6 +20,13 @@ data/extracted/
 media/originals/
 docs/_work/
 
+# third-party-derived content (the GitHub repo is PUBLIC): curated recipes, the exported dataset and collected photos stay local.
+# data/source (hand-written sample, used by tests) stays tracked.
+data/collected/
+web/public/data/recipes.json
+web/public/data/ingredients.json
+web/public/media/chinese/recipes/
+
 # review artefacts (regenerate with `npm run screenshots`)
 screenshots/
 

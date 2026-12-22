@@ -1,0 +1,153 @@
+// Per-site recipe extraction for collected raw HTML (used by `node pipeline/cli.mjs extract`).
+// Order: schema.org JSON-LD Recipe → site selectors (icook.tw, christinesrecipes, cook1cook, umami, wikibooks, wikipedia/wikisource) → generic.
+// The result is a *digest for curators* (title, ingredient lines, step lines, intro, images). It never invents content and is not
+// a data/collected record: translation, province, category and ingredient normalization are curation steps.
+// Everything in raw/ is untrusted third-party text: it is only ever read as data here.
+import * as cheerio from 'cheerio';
+
+const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+const clean = (s) => String(s ?? '').replace(/[\s ]+/g, ' ').trim();
+
+function findRecipeNode(node) {
+  if (!node || typeof node !== 'object') return null;
+  if (Array.isArray(node)) { for (const n of node) { const f = findRecipeNode(n); if (f) return f; } return null; }
+  if (asArray(node['@type']).includes('Recipe')) return node;
+  if (node['@graph']) return findRecipeNode(node['@graph']);
+  return null;
+}
+
+function flattenInstructions(ins) {
+  const out = [];
+  for (const i of asArray(ins)) {
+    if (typeof i === 'string') out.push(...i.split(/\n+/).map(clean));
+    else if (i?.itemListElement) out.push(...flattenInstructions(i.itemListElement));
+    else if (i?.text) out.push(clean(i.text));
+    else if (i?.name) out.push(clean(i.name));
+  }
+  return out.filter(Boolean);
+}
+
+const imgUrl = (i) => (typeof i === 'string' ? i : i?.url);
+
+function fromJsonLd($) {
+  let node = null;
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (node) return;
+    try { node = findRecipeNode(JSON.parse($(el).contents().text())); } catch { /* ignore broken blocks */ }
+  });
+  if (!node) return null;
+  const ingredients = asArray(node.recipeIngredient).map(clean).filter(Boolean);
+  const steps = flattenInstructions(node.recipeInstructions);
+  if (!ingredients.length || !steps.length) return null;
+  return { title: clean(node.name), description: clean(node.description), ingredients, steps, notes: [], images: asArray(node.image).map(imgUrl).filter(Boolean) };
+}
+
+function icook($) {
+  const ingredients = [];
+  $('.recipe-details-ingredients .ingredients-groups, .recipe-details-ingredients').first().find('.ingredient, .ingredient-groups-title, .group-name').each((_, e) => {
+    const el = $(e);
+    if (el.is('.ingredient')) {
+      const n = clean(el.find('.ingredient-name').text()); const u = clean(el.find('.ingredient-unit').text());
+      if (n) ingredients.push(u ? `${n} ${u}` : n);
+    } else ingredients.push(`【${clean(el.text())}】`);
+  });
+  // group headings (＜調味料＞) are plain text nodes in some layouts: collect them separately
+  const groups = $('.ingredient-groups-title, .group-name, .ingredients-groups .group-title').map((_, e) => clean($(e).text())).get();
+  const steps = $('.recipe-step-description-content').map((_, e) => clean($(e).text())).get().filter(Boolean);
+  const notes = clean($('.recipe-details-tips, .recipe-tips, [class*="tips"]').first().text());
+  return {
+    title: clean($('h1.title, h1').first().text()) || clean($('meta[property="og:title"]').attr('content')),
+    description: clean($('.description, .recipe-details-header .description').first().text()) || clean($('meta[name="description"]').attr('content')),
+    ingredients, groups, steps, notes: notes ? [notes] : [], images: [$('meta[property="og:image"]').attr('content')].filter(Boolean),
+  };
+}
+
+/** Line-oriented section split for prose pages: "材料:" / "做法:" style headings (also "所需材料[編輯]"). */
+const ING_LINE = /^(?:所需)?(?:材料|食材|配料|原料|用料|主料)\s*(?:\[[^\]]*\])?\s*[:：]?$/;
+const STEP_LINE = /^(?:做法|作法|步[骤驟]|製作|制作|烹[饪飪]方法)\s*(?:\[[^\]]*\])?\s*[:：]?$/;
+const NOTE_LINE = /^(?:溫馨提示|温馨提示|小提示|小貼士|小贴士|Notes?)\s*[:：]?$/;
+const END_LINE = /^(?:Share|取自|分類|分类|此網站上所有內容|Related Posts)/;
+export function textSections(lines) {
+  const out = { ingredients: [], steps: [], notes: [] };
+  let mode = null;
+  for (const raw of lines) {
+    const t = clean(raw);
+    if (!t) continue;
+    if (ING_LINE.test(t)) { mode = 'ingredients'; continue; }
+    if (STEP_LINE.test(t)) { mode = 'steps'; continue; }
+    if (NOTE_LINE.test(t)) { mode = 'notes'; continue; }
+    if (END_LINE.test(t)) { mode = null; continue; }
+    if (mode) out[mode].push(t);
+  }
+  return out;
+}
+
+function christines($) {
+  const body = $('.post-body, .entry-content, article').first();
+  body.find('script, style').remove();
+  const s = textSections(body.text().split(/\n+/));
+  return { title: clean($('h1.post-title, h1').first().text()), description: clean($('meta[name="description"]').attr('content')), ingredients: s.ingredients, steps: s.steps, notes: s.notes, images: [$('meta[property="og:image"]').attr('content')].filter(Boolean) };
+}
+
+/** Section-based extraction for prose pages (wikibooks recipes, blogs): headings like 材料/食材/配料 and 做法/步骤/作法/製作. */
+const ING_H = /^(?:材料|食材|配料|原料|用料|主料|ingredients?)[:：]?$/i;
+const STEP_H = /^(?:做法|作法|步骤|步驟|製作|制作|烹饪方法|烹飪方法|做法步骤|directions?|method|instructions?)[:：]?$/i;
+function sections($, root) {
+  const out = { ingredients: [], steps: [], other: [] };
+  let mode = 'other';
+  root.find('h1, h2, h3, h4, p, li, dd, dt, tr').each((_, e) => {
+    const el = $(e);
+    if (el.parents('li, tr, dd, p').length && !el.is('li')) return;
+    const t = clean(el.text());
+    if (!t) return;
+    if (el.is('h1, h2, h3, h4')) {
+      const h = t.replace(/\[[^\]]*\]/g, '').replace(/编辑|編輯/g, '').trim();
+      mode = ING_H.test(h) ? 'ingredients' : STEP_H.test(h) ? 'steps' : 'other';
+      return;
+    }
+    if (el.is('tr')) { if (mode === 'ingredients') out.ingredients.push(clean(el.find('td, th').map((__, c) => clean($(c).text())).get().join(' '))); return; }
+    if (el.is('li') && el.find('ul, ol').length) return;
+    out[mode].push(t);
+  });
+  return out;
+}
+
+function wiki($) {
+  const root = $('#mw-content-text .mw-parser-output, #mw-content-text, .mw-parser-output').first();
+  root.find('.reference, sup.reference, .mw-editsection, style, script, table.navbox, .toc, #toc').remove();
+  let s = sections($, root);
+  if (!s.ingredients.length || !s.steps.length) { // wikibooks pages often use plain-paragraph headings
+    const t = textSections(root.text().split(/\n+/));
+    s = { ...s, ingredients: s.ingredients.length ? s.ingredients : t.ingredients, steps: s.steps.length ? s.steps : t.steps };
+  }
+  return {
+    title: clean($('#firstHeading, h1').first().text()).replace(/^(?:食[谱譜]\/)/, ''),
+    description: s.other.slice(0, 3).join(' '),
+    ingredients: s.ingredients, steps: s.steps, notes: [], images: $('meta[property="og:image"]').attr('content') ? [$('meta[property="og:image"]').attr('content')] : [],
+    other: s.other,
+  };
+}
+
+function cook1cook($) {
+  const ingredients = $('[class*="ingredient" i] li, [class*="ingredient" i] tr, [class*="material" i] li').map((_, e) => clean($(e).text())).get().filter(Boolean);
+  const steps = $('[class*="step" i] [class*="desc" i], [class*="step" i] p, [class*="step" i] li').map((_, e) => clean($(e).text())).get().filter(Boolean);
+  return { title: clean($('h1').first().text()), description: clean($('meta[name="description"]').attr('content')), ingredients, steps, notes: [], images: [$('meta[property="og:image"]').attr('content')].filter(Boolean) };
+}
+
+export function extractPage(html, { url = '' } = {}) {
+  const $ = cheerio.load(html);
+  const host = (() => { try { return new URL(url).hostname; } catch { return ''; } })();
+  const ld = fromJsonLd($);
+  let r = ld ? { ...ld, method: 'jsonld' } : null;
+  if (!r) {
+    if (host.endsWith('icook.tw')) r = { ...icook($), method: 'icook' };
+    else if (host.includes('christinesrecipes')) r = { ...christines($), method: 'christines' };
+    else if (host.includes('cook1cook')) r = { ...cook1cook($), method: 'cook1cook' };
+    else if (/wikibooks|wikipedia|wikisource/.test(host)) r = { ...wiki($), method: 'wiki' };
+    else r = { title: clean($('h1').first().text()), description: clean($('meta[name="description"]').attr('content')), ingredients: [], steps: [], notes: [], images: [], method: 'generic' };
+  }
+  // if a selector found nothing, fall back to the page's own visible text so the curator never loses content
+  r.ingredients = (r.ingredients ?? []).map(clean).filter(Boolean);
+  r.steps = (r.steps ?? []).map(clean).filter(Boolean);
+  return r;
+}

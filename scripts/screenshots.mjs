@@ -14,7 +14,8 @@ fs.mkdirSync(OUT, { recursive: true });
 if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('web/dist missing — run the web build first'); process.exit(1); }
 
 const { server, port } = await startStaticServer(DIST);
-const base = `http://127.0.0.1:${port}/`;
+// BASE_URL=https://<tailnet-host>:8445/ captures the deployed site instead of the local build.
+const base = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
 const browser = await chromium.launch();
 const problems = [];
 const report = [];
@@ -52,6 +53,7 @@ async function session(name, viewport) {
   const shot = (n) => page.screenshot({ path: path.join(OUT, `${name}-${n}-${suffix}.png`) });
   await page.mouse.move(0, 0);
 
+  if (await page.locator('#sample-notice').isVisible() && (await page.evaluate(() => fetch('data/recipes.json').then((r) => r.text()))).includes('"data_status": "collected"')) problems.push(`sample banner visible on collected data at ${name}`);
   // 1) list (initial)
   await shot('list');
   await overflowCheck(page, `${name} list`);
@@ -92,10 +94,24 @@ async function session(name, viewport) {
   report.push(`${name}: region=west cards=${cards} non-west=${wrong}`);
   if (!cards || wrong) problems.push(`region filter broken at ${name}`);
 
+  // 5) every macro region: card count, leakage, and a screenshot
+  for (const k of ['north', 'south', 'west', 'east']) {
+    await page.locator(`.macro[data-macro="${k}"]`).click();
+    await page.waitForTimeout(500);
+    await page.evaluate(() => document.querySelector('.regions').scrollIntoView());
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(600);
+    await shot(`region-${k}`);
+    const n = await page.locator('.card').count();
+    const leak = await page.locator(`.card:not([data-macro="${k}"])`).count();
+    report.push(`${name}: region=${k} cards=${n} other-region=${leak}`);
+    if (!n || leak) problems.push(`region filter ${k} broken at ${name}`);
+  }
+
   // image fallback chain
   if (name === 'desktop') {
     const p2 = await ctx.newPage();
-    await p2.route('**/media/chinese/recipes/**', (r) => r.abort());
+    await p2.route('**/chinese/recipes/**', (r) => r.abort());
     await p2.goto(base, { waitUntil: 'networkidle' });
     await p2.waitForSelector('html[data-ready="true"]');
     await p2.waitForTimeout(500);
