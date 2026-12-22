@@ -1,5 +1,6 @@
 // Pure search / match / sort logic (no DOM) — unit-tested in tests/web-search.test.mjs.
 import { fold } from './fold.js';
+import { EDITION_ORDER } from './edition.js';
 
 export { fold };
 
@@ -42,14 +43,27 @@ export function suggest(index, query, exclude = new Set(), limit = 8) {
 }
 
 /**
+ * Dish-name search: katakana reading (title_kana), the whole Japanese title and the original Chinese title.
+ * Input is folded like the ingredient search (hiragana → katakana, Traditional → Simplified, spaces / ・ ignored),
+ * so "まーぼー", "マーボー" and "麻婆" all find マーボードウフ. Several words (space separated) must all match.
+ */
+export function nameMatches(recipe, query) {
+  const hay = fold([recipe.title_kana ?? '', recipe.title_ja, recipe.title_zh].join(' '));
+  const words = String(query ?? '').normalize('NFKC').split(/[\s　]+/).map(fold).filter(Boolean);
+  return words.length > 0 && words.every((w) => hay.includes(w));
+}
+
+/**
  * Match every recipe against the selected ingredient set.
  * rate = matchedRequired / totalRequired ; missing = required ingredients not selected.
- * Filters: macro (north/south/west/east), cuisine (key), category (course).
+ * Filters: macro (north/south/west/east), cuisine (key), category (course), edition (mainland/taiwan/hongkong/wiki). All combine (AND).
  */
-export function matchRecipes(recipes, selected, { macro = '', cuisine = '', category = '' } = {}) {
+export function matchRecipes(recipes, selected, { macro = '', cuisine = '', category = '', edition = '', name = '' } = {}) {
   const out = [];
   for (const recipe of recipes) {
+    if (name && !nameMatches(recipe, name)) continue;
     if (macro && recipe.macro_region !== macro) continue;
+    if (edition && recipe.edition !== edition) continue;
     if (cuisine && recipe.cuisine !== cuisine) continue;
     if (category && recipe.category !== category) continue;
     const required = recipe.ingredients.filter((i) => i.required);
@@ -75,7 +89,8 @@ export const SORTS = {
 };
 
 export function sortResults(list, sort) {
-  const byName = (a, b) => a.recipe.title_ja.localeCompare(b.recipe.title_ja, 'ja');
+  // same dish from several editions: stable order by edition, then slug
+  const byName = (a, b) => a.recipe.title_ja.localeCompare(b.recipe.title_ja, 'ja') || EDITION_ORDER.indexOf(a.recipe.edition) - EDITION_ORDER.indexOf(b.recipe.edition) || (a.recipe.slug < b.recipe.slug ? -1 : 1);
   const cmp = {
     match: (a, b) => b.rate - a.rate || a.missing.length - b.missing.length || b.recipe.authenticity_score - a.recipe.authenticity_score || byName(a, b),
     missing: (a, b) => a.missing.length - b.missing.length || b.rate - a.rate || b.recipe.authenticity_score - a.recipe.authenticity_score || byName(a, b),
@@ -83,6 +98,13 @@ export function sortResults(list, sort) {
     name: byName,
   }[sort] ?? byName;
   return [...list].sort(cmp);
+}
+
+/** Editions present in the data (in display order) with their recipe counts, optionally restricted to a macro region: [[key, n], …]. */
+export function editionCounts(recipes, macro = '') {
+  const n = {};
+  for (const r of recipes) if (!macro || r.macro_region === macro) n[r.edition] = (n[r.edition] ?? 0) + 1;
+  return EDITION_ORDER.filter((k) => recipes.some((r) => r.edition === k)).map((k) => [k, n[k] ?? 0]);
 }
 
 /** Cuisines selectable for a macro region ('' = every cuisine that occurs in the data), as [key, entry] pairs. */

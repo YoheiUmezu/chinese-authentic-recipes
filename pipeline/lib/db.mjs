@@ -17,9 +17,11 @@ CREATE TABLE IF NOT EXISTS ingredients (
 CREATE TABLE IF NOT EXISTS recipes (
   slug        TEXT PRIMARY KEY,
   title_ja    TEXT NOT NULL,
+  title_kana  TEXT NOT NULL DEFAULT '',
   title_zh    TEXT NOT NULL,
   zh_lang     TEXT NOT NULL CHECK (zh_lang IN ('zh-Hans','zh-Hant')),
   source_area TEXT NOT NULL CHECK (source_area IN ('mainland','hongkong','taiwan')),
+  edition     TEXT NOT NULL CHECK (edition IN ('mainland','taiwan','hongkong','wiki')),
   macro_region TEXT NOT NULL CHECK (macro_region IN ('north','south','west','east')),
   province    TEXT NOT NULL,
   cuisine     TEXT,
@@ -55,6 +57,9 @@ export function openDb(file) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = DELETE; PRAGMA foreign_keys = OFF;');
+  // The tables are a derived, fully re-synced store: an older file without the `edition` column is rebuilt rather than altered.
+  const existing = db.prepare("PRAGMA table_info('recipes')").all();
+  if (existing.length && !(existing.some((c) => c.name === 'edition') && existing.some((c) => c.name === 'title_kana'))) db.exec('DROP TABLE IF EXISTS recipe_ingredients; DROP TABLE IF EXISTS raw_sources; DROP TABLE IF EXISTS recipes;');
   db.exec(SCHEMA);
   return db;
 }
@@ -63,7 +68,7 @@ export function openDb(file) {
 export function upsertAll(db, { dictionary, recipes, metas = {} }) {
   const insIng = db.prepare(`INSERT INTO ingredients (canonical,label_ja,label_zh,label_zh_hant,pinyin,category,image_key,aliases_json) VALUES (?,?,?,?,?,?,?,?)
     ON CONFLICT(canonical) DO UPDATE SET label_ja=excluded.label_ja,label_zh=excluded.label_zh,label_zh_hant=excluded.label_zh_hant,pinyin=excluded.pinyin,category=excluded.category,image_key=excluded.image_key,aliases_json=excluded.aliases_json`);
-  const cols = 'slug,title_ja,title_zh,zh_lang,source_area,macro_region,province,cuisine,category,authenticity_score,data_status,source_url,source_name,image_key,steps_json,notes_alt_json';
+  const cols = 'slug,title_ja,title_kana,title_zh,zh_lang,source_area,edition,macro_region,province,cuisine,category,authenticity_score,data_status,source_url,source_name,image_key,steps_json,notes_alt_json';
   const upd = cols.split(',').slice(1).map((c) => `${c}=excluded.${c}`).join(',');
   const insRec = db.prepare(`INSERT INTO recipes (${cols}) VALUES (${cols.split(',').map(() => '?').join(',')}) ON CONFLICT(slug) DO UPDATE SET ${upd}`);
   const delRI = db.prepare('DELETE FROM recipe_ingredients WHERE recipe_slug = ?');
@@ -76,7 +81,7 @@ export function upsertAll(db, { dictionary, recipes, metas = {} }) {
       insIng.run(canonical, e.label_ja, e.label_zh, e.label_zh_hant ?? null, e.pinyin, e.category, e.image_key ?? `chinese/ingredients/${canonical}.webp`, JSON.stringify([...(e.aliases ?? [])]));
     }
     for (const r of recipes) {
-      insRec.run(r.slug, r.title_ja, r.title_zh, r.zh_lang, r.source_area, r.macro_region, r.province, r.cuisine, r.category, r.authenticity_score, r.data_status, r.source_url, r.source_name, r.image_key, JSON.stringify(r.steps), JSON.stringify(r.notes_alt));
+      insRec.run(r.slug, r.title_ja, r.title_kana ?? '', r.title_zh, r.zh_lang, r.source_area, r.edition, r.macro_region, r.province, r.cuisine, r.category, r.authenticity_score, r.data_status, r.source_url, r.source_name, r.image_key, JSON.stringify(r.steps), JSON.stringify(r.notes_alt));
       delRI.run(r.slug);
       r.ingredients.forEach((i, idx) => insRI.run(r.slug, i.canonical, idx, i.required ? 1 : 0, i.amount_label));
       const m = metas[r.slug]?.[0];
@@ -111,7 +116,7 @@ export function readDataset(db) {
   const ri = db.prepare('SELECT canonical, required, amount_label FROM recipe_ingredients WHERE recipe_slug = ? ORDER BY position');
   for (const r of db.prepare('SELECT * FROM recipes ORDER BY slug').all()) {
     recipes.push({
-      slug: r.slug, title_ja: r.title_ja, title_zh: r.title_zh, zh_lang: r.zh_lang, source_area: r.source_area,
+      slug: r.slug, title_ja: r.title_ja, title_kana: r.title_kana, title_zh: r.title_zh, zh_lang: r.zh_lang, source_area: r.source_area, edition: r.edition,
       macro_region: r.macro_region, province: r.province, cuisine: r.cuisine, category: r.category,
       authenticity_score: r.authenticity_score, data_status: r.data_status, source_url: r.source_url, source_name: r.source_name, image_key: r.image_key,
       ingredients: ri.all(r.slug).map((i) => ({ canonical: i.canonical, required: i.required === 1, amount_label: i.amount_label })),

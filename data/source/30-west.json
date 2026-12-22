@@ -7,7 +7,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "mapo-doufu",
-    "title_ja": "麻婆豆腐",
+    "title_ja": "マーボードウフ（豆腐とひき肉を唐辛子と花椒で煮込む四川の名菜）",
     "title_zh": "麻婆豆腐",
     "province": "sichuan",
     "cuisine": "sichuan",
@@ -103,7 +103,8 @@
         "ja": "器に盛り、花椒粉を振る。",
         "zh": "装盘，撒上花椒粉。"
       }
-    ]
+    ],
+    "title_kana": "マーボードウフ"
   },
   {
     "data_status": "sample",
@@ -113,7 +114,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "huiguorou",
-    "title_ja": "回鍋肉",
+    "title_ja": "ホイコーロー（茹でた豚肉を薄切りにして甜麺醤などで炒める四川料理）",
     "title_zh": "回锅肉",
     "province": "sichuan",
     "cuisine": "sichuan",
@@ -194,7 +195,8 @@
         "ja": "青蒜を加えてさっと炒め、醤油で味を整える。",
         "zh": "加入青蒜段，淋少许酱油，断生即起锅。"
       }
-    ]
+    ],
+    "title_kana": "ホイコーロー"
   },
   {
     "data_status": "sample",
@@ -204,7 +206,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "gongbao-jiding",
-    "title_ja": "宮保鶏丁",
+    "title_ja": "クンパオチーディン（鶏肉の角切りを唐辛子・花椒・ピーナッツと炒める四川料理）",
     "title_zh": "宫保鸡丁",
     "province": "sichuan",
     "cuisine": "sichuan",
@@ -310,7 +312,8 @@
         "ja": "合わせ調味料を回し入れ、とろみがついたら揚げたピーナッツを加えて混ぜる。",
         "zh": "烹入碗汁，待汁收浓，加入炸好的花生米翻匀出锅。"
       }
-    ]
+    ],
+    "title_kana": "クンパオチーディン"
   },
   {
     "data_status": "sample",
@@ -320,7 +323,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "dandan-mian",
-    "title_ja": "担担麺（四川式汁なし）",
+    "title_ja": "タンタンメン（辣油とごまだれ、ひき肉を合わせた四川の麺）",
     "title_zh": "担担面",
     "province": "sichuan",
     "cuisine": "sichuan",
@@ -407,7 +410,8 @@
         "ja": "麺を器に入れ、肉そぼろをのせ、砕いたピーナッツと小ねぎを散らし、よく混ぜて食べる。",
         "zh": "面条入碗，盖上臊子，撒碎花生和葱花，拌匀食用。"
       }
-    ]
+    ],
+    "title_kana": "タンタンメン"
   },
   {
     "data_status": "sample",
@@ -417,7 +421,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "roujiamo",
-    "title_ja": "肉夾饃（陝西式豚の煮込みバーガー）",
+    "title_ja": "ロージャーモー（煮込んだ豚肉を平たいパンに挟む陝西の軽食）",
     "title_zh": "肉夹馍",
     "province": "shaanxi",
     "cuisine": "shaanxi",
@@ -523,7 +527,8 @@
         "ja": "刻んだ肉を饃に詰める。好みで刻んだ青唐辛子を加える。",
         "zh": "将肉馅夹入馍中，可加青椒碎。"
       }
-    ]
+    ],
+    "title_kana": "ロージャーモー"
   },
   {
     "data_status": "sample",
@@ -533,7 +538,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "xinjiang-dapanji",
-    "title_ja": "新疆風 鶏と芋の大皿煮込み",
+    "title_ja": "ダーパンジー（鶏肉とじゃがいもを辛く煮て太麺と食べる新疆の大皿料理）",
     "title_zh": "新疆大盘鸡",
     "province": "xinjiang",
     "cuisine": "xibei",
@@ -639,6 +644,7 @@
         "ja": "茹でた麺を大皿に敷き、鶏と煮汁をかける。",
         "zh": "煮好的面条垫底，铺上鸡肉浇汁。"
       }
-    ]
+    ],
+    "title_kana": "ダーパンジー"
   }
 ]

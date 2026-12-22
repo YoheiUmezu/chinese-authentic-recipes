@@ -7,7 +7,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "shanghai-hongshaorou",
-    "title_ja": "上海式紅焼肉",
+    "title_ja": "ホンシャオロウ（豚バラ肉を醤油と砂糖で甘辛く煮る角煮）",
     "title_zh": "上海红烧肉",
     "province": "shanghai",
     "cuisine": "shanghai",
@@ -93,7 +93,8 @@
         "ja": "蓋を取って強火で煮汁を詰め、とろりと照りが出たら仕上げる。",
         "zh": "开盖大火收汁，至汤汁浓稠油亮。"
       }
-    ]
+    ],
+    "title_kana": "ホンシャオロウ"
   },
   {
     "data_status": "sample",
@@ -103,7 +104,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "xihu-cuyu",
-    "title_ja": "西湖の草魚の甘酢あん",
+    "title_ja": "シーフーツーユイ（茹でた草魚に甘酢あんをかける杭州の名菜）",
     "title_zh": "西湖醋鱼",
     "province": "zhejiang",
     "cuisine": "zhejiang",
@@ -170,7 +171,8 @@
         "ja": "水溶き片栗粉でとろみをつけ、魚全体にかけて仕上げる。",
         "zh": "勾芡成透明浓汁，浇淋在鱼身上即可上桌。"
       }
-    ]
+    ],
+    "title_kana": "シーフーツーユイ"
   },
   {
     "data_status": "sample",
@@ -180,7 +182,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "dongpo-rou",
-    "title_ja": "東坡肉",
+    "title_ja": "トンポーロー（豚バラ肉を黄酒と醤油でじっくり煮込む角煮）",
     "title_zh": "东坡肉",
     "province": "zhejiang",
     "cuisine": "zhejiang",
@@ -246,7 +248,8 @@
         "ja": "肉を取り出して皿に盛り、煮汁をかける。",
         "zh": "取出装盘，淋上收浓的原汁。"
       }
-    ]
+    ],
+    "title_kana": "トンポーロー"
   },
   {
     "data_status": "sample",
@@ -256,7 +259,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "qingdun-shizitou",
-    "title_ja": "淮揚式 獅子頭の澄まし煮",
+    "title_ja": "チンドゥンシーズトウ（大きな肉団子を澄んだスープでやわらかく煮る淮揚の名菜）",
     "title_zh": "清炖狮子头",
     "province": "jiangsu",
     "cuisine": "huaiyang",
@@ -342,7 +345,8 @@
         "ja": "塩で味を整え、白胡椒を振る。",
         "zh": "加盐调味，撒少许白胡椒。"
       }
-    ]
+    ],
+    "title_kana": "チンドゥンシーズトウ"
   },
   {
     "data_status": "sample",
@@ -352,7 +356,7 @@
     "source_area": "taiwan",
     "notes_alt": [],
     "slug": "lurou-fan",
-    "title_ja": "台湾式 魯肉飯",
+    "title_ja": "ルーローハン（甘辛く煮た豚肉をご飯にかける台湾の定番）",
     "title_zh": "滷肉飯",
     "province": "taiwan",
     "cuisine": "taiwan",
@@ -438,7 +442,8 @@
         "ja": "煮汁が濃くなったら熱い白飯にかけ、好みで煮卵を添える。",
         "zh": "滷汁收濃後，淋在熱白飯上，可配滷蛋。"
       }
-    ]
+    ],
+    "title_kana": "ルーローハン"
   },
   {
     "data_status": "sample",
@@ -448,7 +453,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "paigu-ou-tang",
-    "title_ja": "スペアリブとれんこんのスープ",
+    "title_ja": "パイグーオウタン（豚のスペアリブとれんこんを煮込んだ滋味深いスープ）",
     "title_zh": "排骨藕汤",
     "province": "hubei",
     "cuisine": "hubei",
@@ -510,7 +515,8 @@
         "ja": "れんこんを加えて1時間ほど煮込み、塩で味を整え、小ねぎを散らす。",
         "zh": "放入莲藕再炖约1小时，下盐调味，撒葱花。"
       }
-    ]
+    ],
+    "title_kana": "パイグーオウタン"
   },
   {
     "data_status": "sample",
@@ -520,7 +526,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "su-shao-e",
-    "title_ja": "素焼き鵞鳥（湯葉の椎茸・筍巻き）",
+    "title_ja": "スーシャオオー（湯葉を鵞鳥に見立てた精進の煮込み）",
     "title_zh": "素烧鹅",
     "province": "shanghai",
     "cuisine": "shanghai",
@@ -596,6 +602,7 @@
         "ja": "冷めたら斜めに切り分ける。",
         "zh": "放凉后斜切成段装盘。"
       }
-    ]
+    ],
+    "title_kana": "スーシャオオー"
   }
 ]

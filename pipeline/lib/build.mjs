@@ -4,6 +4,7 @@ import path from 'node:path';
 import { buildResolver } from './normalize.mjs';
 import { checkAuthenticity, finalScore } from './authenticity.mjs';
 import { formatSteps } from './steps.mjs';
+import { deriveEdition } from '../../web/src/edition.js';
 
 /** Read every *.json under dir (object or array of objects). Sorted for determinism. */
 export function loadSourceRecords(dir) {
@@ -42,9 +43,11 @@ export function normalizeRecord(rec, dictionary, resolver, regions) {
     recipe: {
       slug: rec.slug,
       title_ja: rec.title_ja,
+      title_kana: rec.title_kana,
       title_zh: rec.title_zh,
       zh_lang: rec.zh_lang,
       source_area: rec.source_area,
+      edition: deriveEdition({ ...rec, data_status: rec.data_status ?? 'collected' }),
       macro_region: province ? regions.provinces[province]?.macro_region ?? null : null, // derived from the single province table
       province,
       cuisine: rec.cuisine ?? null,

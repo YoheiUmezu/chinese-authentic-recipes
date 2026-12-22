@@ -12,15 +12,21 @@ import { fold } from '../../web/src/fold.js';
  * 简单 in an intro sentence, 代替/改良 in a historical remark.
  */
 export const EXCLUDE_RULES = [
-  { id: 'kuaishou', re: /快手|懒人|速成|省时|零失败|新手友好|偷懒/, scope: 'meta', why: '時短・手抜き系 (快手/懒人/速成/省时)' },
-  { id: 'jianyi', re: /简易|简单|简化/, scope: 'title', why: '簡易版 (简易/简单/简化 をタイトルに含む)' },
+  { id: 'kuaishou', re: /快手|懒人|速成|省时|零失败|新手友好|偷懒|省事|省力|零厨艺|厨房小白|小白也|新手也|新手必学|一学就会/, scope: 'meta', why: '時短・手抜き系 (快手/懒人/速成/省时/省事)' },
+  { id: 'jianyi', re: /简易|简单|简化|简便|简版/, scope: 'title', why: '簡易版 (简易/简单/简化/简便 をタイトルに含む)' },
+  { id: 'skip-step', re: /免炸|免揉|免烤|免蒸|免煮|免炒|免油炸|一锅出/, scope: 'title', why: '工程省略 (免炸/免揉/一锅出)' },
+  { id: 'light-title', re: /少油|无油|零卡|0卡|控糖|轻脂|健康版|低gi/, scope: 'title', why: 'ライト系タイトル (少油/无油/零卡/控糖)。工程中の「少油」は対象外' },
+  { id: 'convenience', re: /预制菜|半成品/, scope: 'meta', why: '調理済み・半加工品 (预制菜/半成品)' },
+  { id: 'convenience-title', re: /速冻|速食|即食/, scope: 'title', why: '即席・冷凍 (速冻/速食/即食)' },
+  { id: 'cheap-version', re: /平价版|低配版|简配版|山寨版|穷人版|阉割版|平民版/, scope: 'meta', why: '廉価・簡略版 (平价版/低配版/简配版)' },
+  { id: 'viral', re: /网红|抖音|爆款|火爆全网/, scope: 'title', why: 'SNS 流行アレンジ (网红/抖音/爆款)' },
   { id: 'light', re: /减脂|减肥|低卡|低热量|低脂|低糖|低盐|无油版|少油版|少糖版|健身餐|轻食/, scope: 'steps', why: 'ライト・低カロリー版 (减脂/低卡/低脂)' },
-  { id: 'appliance', re: /微波炉|空气炸锅|电饭煲版|电饭锅版|烤箱版|懒人锅|一键/, scope: 'steps', why: '家電調理 (微波炉/空气炸锅)' },
+  { id: 'appliance', re: /微波炉|空气炸锅|气炸锅|电压力锅|电炖锅|破壁机|蒸烤箱|电饼铛|电饭煲版|电饭锅版|烤箱版|懒人锅|一键/, scope: 'steps', why: '家電調理 (微波炉/空气炸锅/气炸锅/电压力锅)' },
   { id: 'substitute', re: /代替|替代|平替|代用|替身版/, scope: 'title', why: '代用品アレンジ (代替/替代/平替)' },
   { id: 'substitute-phrase', re: /代替版|替代版|平替版|代替品版/, scope: 'meta', why: '代用版 (代替版/替代版)' },
-  { id: 'variant', re: /改良版|改良配方|改良做法|改良食谱|创新|融合菜|新派|新式|魔改|fusion|vegan/, scope: 'meta', why: 'アレンジ・再解釈 (改良版/创新/融合)' },
+  { id: 'variant', re: /改良版|改良配方|改良做法|改良食谱|创新|融合菜|新派|新式|魔改|升级版|升级做法|重制版|fusion|vegan/, scope: 'meta', why: 'アレンジ・再解釈 (改良版/创新/融合)' },
   { id: 'veg-variant', re: /素食版|纯素版|全素版|素版|素食改良|素食化/, scope: 'meta', why: '素食版アレンジ' },
-  { id: 'quick-minutes', re: /(?:^|[^0-9])(?:5|10|15|五|十)\s*分钟(?:搞定|快手|出锅|上桌|完成)?/, scope: 'title', why: '数分系の時短 (5/10 分钟)' },
+  { id: 'quick-minutes', re: /(?:^|[^0-9])(?:5|10|15|20|30|五|十|二十|三十)\s*分钟(?:搞定|快手|出锅|上桌|完成)?/, scope: 'title', why: '数分系の時短 (5/10 分钟)' },
   { id: 'ja-shortcut', re: /時短|レンチン|電子レンジ|レンジで|レンジ調理|アレンジ|ヘルシー|低カロリー|ずぼら|ズボラ|エアフライヤー|ノンフライヤー|インスタント|ワンパン|お手軽/, scope: 'steps', why: '日本語の時短・アレンジ表現' },
   { id: 'ja-weak', re: /簡単|かんたん|簡易|ライト|代用|冷凍|代替|レンジ/, scope: 'title', why: '日本語タイトルの簡単・ライト・代用' },
 ];

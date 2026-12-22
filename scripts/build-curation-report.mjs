@@ -57,7 +57,7 @@ for (const [k, lab] of Object.entries(categories.recipe_categories)) L.push(`| $
 L.push('');
 L.push('## 採用した料理', '', '| 地域 | slug | 料理名 | 省 | カテゴリ | 伝統度 | 出典 |', '| --- | --- | --- | --- | --- | ---: | --- |');
 for (const r of [...recipes].sort((a, b) => macroOf(a).localeCompare(macroOf(b)) || a.slug.localeCompare(b.slug))) {
-  L.push(`| ${macroOf(r)} | ${r.slug} | ${esc(r.title_ja)}（${esc(r.title_zh)}） | ${regions.provinces[r.province].label_ja} | ${categories.recipe_categories[r.category]} | ${r.authenticity_score} | [${esc(r.source_name)}](${r.source_url}) |`);
+  L.push(`| ${macroOf(r)} | ${r.slug} | ${esc(r.title_ja)}<br>${esc(r.title_zh)} | ${regions.provinces[r.province].label_ja} | ${categories.recipe_categories[r.category]} | ${r.authenticity_score} | [${esc(r.source_name)}](${r.source_url}) |`);
 }
 L.push('', '## 全 115 ページの採否', '', '| # | ページ | 判定 | slug / 理由 |', '| ---: | --- | --- | --- |');
 for (const pg of pages) {

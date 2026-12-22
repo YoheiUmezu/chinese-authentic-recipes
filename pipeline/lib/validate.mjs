@@ -1,5 +1,6 @@
 // FR-04: strict validation. Pure functions → arrays of { code, where, message }.
 import { leaksAlternative } from './steps.mjs';
+import { EDITIONS, editionOfHost, hostOf } from '../../web/src/edition.js';
 import { HANT_ONLY, HANS_ONLY, scriptOf } from '../../web/src/fold.js';
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -10,6 +11,8 @@ export const INGREDIENT_IMAGE_RE = /^chinese\/ingredients\/[a-z0-9]+(?:-[a-z0-9]
 export const MACRO_REGIONS = ['north', 'south', 'west', 'east'];
 export const ZH_LANGS = ['zh-Hans', 'zh-Hant'];
 export const SOURCE_AREAS = { mainland: 'zh-Hans', hongkong: 'zh-Hant', taiwan: 'zh-Hant' };
+/** 料理名の読み: カタカナのみ（長音ー・中黒・は可）。ピンイン・ローマ字・ひらがな・漢字は不可。 */
+export const KANA_RE = /^[ァ-ヶー・]+$/;
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
 
 export function validateRegions(regions) {
@@ -58,6 +61,12 @@ export function validateRecipes(recipes, dictionary, categories, regions) {
     for (const f of ['title_ja', 'title_zh', 'category', 'image_key', 'province']) {
       if (!nonEmpty(r[f])) errs.push({ code: 'MISSING_FIELD', where: w, message: `missing required field ${f}` });
     }
+    // --- 料理名: title_kana = カタカナの読み、title_ja = 「title_kana（日本語の説明）」 ---
+    if (!nonEmpty(r.title_kana)) errs.push({ code: 'MISSING_TITLE_KANA', where: w, message: 'title_kana (カタカナ読み) is required' });
+    else {
+      if (!KANA_RE.test(r.title_kana)) errs.push({ code: 'BAD_TITLE_KANA', where: w, message: `title_kana must be katakana only (ー・ allowed): ${r.title_kana}` });
+      if (nonEmpty(r.title_ja) && !(r.title_ja.startsWith(`${r.title_kana}（`) && /^（[^（）]+）$/.test(r.title_ja.slice(r.title_kana.length)))) errs.push({ code: 'BAD_TITLE_JA_FORMAT', where: w, message: `title_ja must be "title_kana（日本語の説明）": ${r.title_ja}` });
+    }
     // --- region ---
     if (nonEmpty(r.province)) {
       const p = regions.provinces[r.province];
@@ -74,6 +83,15 @@ export function validateRecipes(recipes, dictionary, categories, regions) {
     if (!ZH_LANGS.includes(r.zh_lang)) errs.push({ code: 'BAD_ZH_LANG', where: w, message: `zh_lang must be zh-Hans or zh-Hant (got ${r.zh_lang})` });
     if (!SOURCE_AREAS[r.source_area]) errs.push({ code: 'BAD_SOURCE_AREA', where: w, message: `source_area must be mainland/hongkong/taiwan (got ${r.source_area})` });
     else if (ZH_LANGS.includes(r.zh_lang) && SOURCE_AREAS[r.source_area] !== r.zh_lang) errs.push({ code: 'LANG_AREA_MISMATCH', where: w, message: `${r.source_area} sources are written in ${SOURCE_AREAS[r.source_area]}, record says ${r.zh_lang}` });
+    // --- edition (出典の版): must be decidable from the data and agree with the source host / area ---
+    if (r.edition == null || r.edition === '') errs.push({ code: 'EDITION_MISSING', where: w, message: 'edition could not be determined: the source host is not in the edition table — set "edition" explicitly on the record' });
+    else if (!EDITIONS[r.edition]) errs.push({ code: 'BAD_EDITION', where: w, message: `edition must be ${Object.keys(EDITIONS).join('/')} (got ${r.edition})` });
+    else {
+      const area = EDITIONS[r.edition].area;
+      if (area && SOURCE_AREAS[r.source_area] && r.source_area !== area) errs.push({ code: 'EDITION_AREA_MISMATCH', where: w, message: `edition ${r.edition} requires source_area ${area} (got ${r.source_area})` });
+      const hostEdition = r.data_status === 'collected' ? editionOfHost(hostOf(r.source_url)) : null;
+      if (hostEdition && hostEdition !== r.edition) errs.push({ code: 'EDITION_HOST_MISMATCH', where: w, message: `source host ${hostOf(r.source_url)} belongs to edition ${hostEdition}, record says ${r.edition}` });
+    }
     const zhText = [r.title_zh, ...(r.steps ?? []).map((s) => s.zh)].join('');
     const sc = scriptOf(zhText);
     if (r.zh_lang === 'zh-Hans' && (sc === 'hant' || sc === 'mixed')) errs.push({ code: 'LANG_MISMATCH', where: w, message: `zh_lang is zh-Hans but the Chinese text contains Traditional-only characters (${[...zhText].filter((c) => HANT_ONLY.includes(c)).slice(0, 4).join('')})` });
@@ -111,7 +129,7 @@ export function validateRecipes(recipes, dictionary, categories, regions) {
     }
     if (!Array.isArray(r.notes_alt) || r.notes_alt.some((s) => !nonEmpty(s))) errs.push({ code: 'MISSING_FIELD', where: w, message: 'notes_alt must be an array of non-empty strings (may be empty)' });
   }
-  for (const [slug, n] of seen) if (n > 1) errs.push({ code: 'DUPLICATE_SLUG', where: `recipe:${slug}`, message: `slug appears ${n} times` });
+  for (const [slug, n] of seen) if (n > 1) errs.push({ code: 'DUPLICATE_SLUG', where: `recipe:${slug}`, message: `slug appears ${n} times (the same dish from another edition is a separate recipe: give the mainland one a "-cn" suffix)` });
   return errs;
 }
 
@@ -122,7 +140,8 @@ export function validateDb(db) {
   for (const r of q(`SELECT slug, COUNT(*) n FROM recipes GROUP BY slug HAVING n > 1`)) errs.push({ code: 'DUPLICATE_SLUG', where: `recipe:${r.slug}`, message: 'duplicate slug in db' });
   for (const r of q(`SELECT ri.recipe_slug s, ri.canonical c FROM recipe_ingredients ri LEFT JOIN ingredients i ON i.canonical = ri.canonical WHERE i.canonical IS NULL`)) errs.push({ code: 'UNREGISTERED_CANONICAL', where: `recipe:${r.s}`, message: `canonical "${r.c}" not in ingredients table` });
   for (const r of q(`SELECT ri.recipe_slug s FROM recipe_ingredients ri LEFT JOIN recipes r ON r.slug = ri.recipe_slug WHERE r.slug IS NULL`)) errs.push({ code: 'ORPHAN_ROW', where: `recipe:${r.s}`, message: 'recipe_ingredients row without recipe' });
-  for (const r of q(`SELECT slug FROM recipes WHERE slug='' OR title_ja='' OR title_zh='' OR province='' OR image_key='' OR steps_json='[]'`)) errs.push({ code: 'MISSING_FIELD', where: `recipe:${r.slug}`, message: 'empty required column' });
+  for (const r of q(`SELECT slug FROM recipes WHERE edition NOT IN ('mainland','taiwan','hongkong','wiki')`)) errs.push({ code: 'BAD_EDITION', where: `recipe:${r.slug}`, message: 'invalid edition in db' });
+  for (const r of q(`SELECT slug FROM recipes WHERE slug='' OR title_ja='' OR title_kana='' OR title_zh='' OR province='' OR image_key='' OR steps_json='[]'`)) errs.push({ code: 'MISSING_FIELD', where: `recipe:${r.slug}`, message: 'empty required column' });
   for (const r of q(`SELECT slug FROM recipes WHERE data_status='collected' AND (source_url IS NULL OR source_url='')`)) errs.push({ code: 'MISSING_SOURCE_URL', where: `recipe:${r.slug}`, message: 'collected recipe without source_url' });
   for (const r of q(`SELECT slug FROM recipes WHERE image_key NOT LIKE 'chinese/recipes/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `recipe:${r.slug}`, message: 'image_key outside chinese/' });
   for (const r of q(`SELECT canonical FROM ingredients WHERE image_key NOT LIKE 'chinese/ingredients/%'`)) errs.push({ code: 'BAD_IMAGE_KEY', where: `ingredient:${r.canonical}`, message: 'image_key outside chinese/' });

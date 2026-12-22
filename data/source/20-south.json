@@ -7,7 +7,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "baiqie-ji",
-    "title_ja": "広東式蒸し鶏（白切鶏）",
+    "title_ja": "パイチエジー（茹でた鶏を氷水で締め、薬味だれで食べる広東の鶏料理）",
     "title_zh": "白切鸡",
     "province": "guangdong",
     "cuisine": "guangdong",
@@ -73,7 +73,8 @@
         "ja": "骨ごとぶつ切りにして盛り、たれを添える。",
         "zh": "斩件摆盘，配姜葱蓉蘸食。"
       }
-    ]
+    ],
+    "title_kana": "パイチエジー"
   },
   {
     "data_status": "sample",
@@ -83,7 +84,7 @@
     "source_area": "hongkong",
     "notes_alt": [],
     "slug": "cha-shao",
-    "title_ja": "香港式チャーシュー",
+    "title_ja": "チャーシュー（蜜だれを塗って焼き上げる香港式の焼き豚）",
     "title_zh": "蜜汁叉燒",
     "province": "hongkong",
     "cuisine": "hongkong",
@@ -164,7 +165,8 @@
         "ja": "焼き上がりにもう一度蜜を塗り、少し休ませてから切り分ける。",
         "zh": "出爐後再刷一層蜜糖，靜置片刻再切片。"
       }
-    ]
+    ],
+    "title_kana": "チャーシュー"
   },
   {
     "data_status": "sample",
@@ -174,7 +176,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "dongguayimi-laoya-tang",
-    "title_ja": "冬瓜とハトムギの老鴨スープ",
+    "title_ja": "ドングアイーミーラオヤータン（冬瓜とハトムギを入れて煮込む滋養の鴨スープ）",
     "title_zh": "冬瓜薏米老鸭汤",
     "province": "guangdong",
     "cuisine": "guangdong",
@@ -236,7 +238,8 @@
         "ja": "冬瓜を加えてさらに30分煮て、塩で味を整える。",
         "zh": "加入冬瓜再煲30分钟，下盐调味即可。"
       }
-    ]
+    ],
+    "title_kana": "ドングアイーミーラオヤータン"
   },
   {
     "data_status": "sample",
@@ -246,7 +249,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "bao-zai-fan",
-    "title_ja": "土鍋炊き腊味ご飯（煲仔飯）",
+    "title_ja": "バオザイファン（小さな土鍋で炊き、おこげまで楽しむ広東のご飯）",
     "title_zh": "煲仔饭",
     "province": "guangdong",
     "cuisine": "guangdong",
@@ -322,7 +325,8 @@
         "ja": "底から返すようによく混ぜて食べる。",
         "zh": "食用前自底部拌匀。"
       }
-    ]
+    ],
+    "title_kana": "バオザイファン"
   },
   {
     "data_status": "sample",
@@ -332,7 +336,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "hunan-hongshaorou",
-    "title_ja": "湖南式紅焼肉（毛氏紅焼肉）",
+    "title_ja": "マオシーホンシャオロウ（湖南の毛氏流で作る豚バラの角煮）",
     "title_zh": "毛氏红烧肉",
     "province": "hunan",
     "cuisine": "hunan",
@@ -428,7 +432,8 @@
         "ja": "強火で煮汁を詰め、塩で味を整えて照りが出たら火を止める。",
         "zh": "大火收汁，加盐调味，至汤汁浓稠红亮。"
       }
-    ]
+    ],
+    "title_kana": "マオシーホンシャオロウ"
   },
   {
     "data_status": "sample",
@@ -438,7 +443,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "duojiao-yutou",
-    "title_ja": "魚の頭の刻み唐辛子蒸し",
+    "title_ja": "ドゥオジャオユイトウ（魚の頭に刻み唐辛子をのせて蒸す湖南の名菜）",
     "title_zh": "剁椒鱼头",
     "province": "hunan",
     "cuisine": "hunan",
@@ -519,6 +524,7 @@
         "ja": "熱した油をかけて香りを立たせる。",
         "zh": "浇上烧热的油激香。"
       }
-    ]
+    ],
+    "title_kana": "ドゥオジャオユイトウ"
   }
 ]

@@ -2,7 +2,7 @@
 
 手持ちの食材から、伝統的な中華料理を逆引きする個人用の辞典（静的 Web）。イタリア版（`italian-traditional-recipes`）と同じ構成を中華向けに作り直したものです。
 
-> **データの扱い（公開リポジトリ）** — 配信データは一回限りの収集（`raw/`）から手作業で整えた `data/collected/` です。第三者サイト由来のため **`data/collected/`・`web/public/data/{recipes,ingredients}.json`・`web/public/media/chinese/recipes/`（収集写真）は `.gitignore` で git 管理外**です。リポジトリに入っているのは自作サンプル `data/source/`（テスト用）だけで、`data/collected/` が存在すればパイプライン・`scripts/run-all.sh` の既定入力は自動的にそちらになり、サンプルは配信物を上書きできません。採否と理由は [`docs/curation-report.md`](docs/curation-report.md)。
+> **データの扱い（公開リポジトリ）** — 配信データは一回限りの収集（`raw/`）から手作業で整えた `data/collected/` です。第三者サイト由来のため **`data/collected/`・`web/public/data/{recipes,ingredients}.json`・`web/public/media/chinese/recipes/`（収集写真）は `.gitignore` で git 管理外**です。リポジトリに入っているのは自作サンプル `data/source/`（テスト用）だけで、`data/collected/` が存在すればパイプライン・`scripts/run-all.sh` の既定入力は自動的にそちらになり、サンプルは配信物を上書きできません。採否と理由は [`docs/curation-report.md`](docs/curation-report.md)。現在の収録は **86 品**（初回の 45 品 ＋ 大陸版 41 品〔`data/collected/mainland-*.json`、美食天下由来、slug は末尾 `-cn`〕。地域別は北部 15・南部 24・西部 26・東部 21、食材辞書 211 件）。
 
 ## クイックスタート
 ```bash
@@ -41,8 +41,30 @@ Node 22.13 以上（組み込み `node:sqlite` を使用）。
 
 変更したい場合は `regions.json` の 1 行を直すだけで、UI・検証・件数がすべて追従します。
 
+## 出典の版（edition）
+レシピごとに `edition` を持ちます（`web/src/edition.js` が唯一の定義。パイプラインの導出・検証と UI が共用）。
+
+| edition | 表示 | 決まり方 |
+| --- | --- | --- |
+| `mainland` | 大陸版 | 出典ホストが本土サイト（下厨房・豆果・美食天下・百度百科・`.cn` 等）。`source_area: mainland`・簡体字が必須 |
+| `taiwan` | 台湾版 | `.tw`（愛料理など）。`source_area: taiwan` |
+| `hongkong` | 香港版 | `.hk`・好煮易・Christine's Recipes。`source_area: hongkong` |
+| `wiki` | 多地域編集 | Wikibooks / Wikipedia 等。URL の `/zh-cn/` `/zh-tw/` `/zh-hk/` は表記変換にすぎず執筆地域の根拠にならないため、大陸・台湾・香港のいずれにも分類しない |
+
+- 収集データ（`data_status: collected`）は出典ホストから導出。未知のホストは推測せず、レコードに `edition` を明記しないと `EDITION_MISSING` で検証エラー。サンプルのみ `source_area` から導出。
+- 検証: `EDITION_MISSING` / `BAD_EDITION` / `EDITION_AREA_MISMATCH`（mainland/taiwan/hongkong は source_area と一致が必要）/ `EDITION_HOST_MISMATCH`（ホスト表と矛盾）。
+- 同じ料理名でも版が違えば別レシピ（slug は別。大陸版で既存 slug と衝突する場合は末尾 `-cn`）。UI は版タグと「出典の版」絞り込み（地域タブと併用可、URL ハッシュ `e=`）を持ちます。
+
+## 料理名（title_kana / title_ja / title_zh）
+イタリア版と同じ構成です。表示名 `title_ja` は **「カタカナ読み（日本語の説明）」**（例: `マーボードウフ（豆腐とひき肉を唐辛子と花椒で煮込む四川の名菜）`）、読みだけを `title_kana` に持ち、その下に原語名 `title_zh` を `lang` 付きで表示します。ルビ・ピンイン・ローマ字は出しません。
+
+- 読みは、日本で定着した呼び名があればそれ、無ければ普通話の発音をカタカナにした**発音表記**（広東語読みは日本語資料で定着を確認できた腸粉＝チョンファンのみ）。全皿の slug / `title_kana` / `title_zh` / 根拠は [`docs/furigana.md`](docs/furigana.md)。
+- 読みの決定は `data/title-readings.json` の 1 か所。直したら `node scripts/apply-titles.mjs`（`data/collected`・`data/source` へ反映）→ `node scripts/build-furigana-doc.mjs`（一覧を再生成）。同じ料理の版違いは同じ読み・同じ説明。
+- 検証: `MISSING_TITLE_KANA`（欠損）/ `BAD_TITLE_KANA`（カタカナ以外。長音「ー」・中黒「・」は可）/ `BAD_TITLE_JA_FORMAT`（`title_ja` が `title_kana（…）` でない）。`extract` の下書きは `title_kana: ""` を持つので、未記入のまま入れても止まります。
+- UI の「料理名で探す」: カタカナ・ひらがな・簡体字／繁体字・説明文の語で絞り込み（スペース区切りは AND、URL ハッシュ `q=`、他の絞り込み・食材選択と併用可）。
+
 ## 正統派フィルタと伝統度
-- 除外: 快手/懒人/简易/减脂/低卡/微波炉/空气炸锅/代替/改良版/素食版/時短/簡単/レンジ/アレンジ 等（繁体字は同一ルールで判定）。「清淡」「素」始まりの伝統料理、紹介文中の「简单」は除外しない。
+- 除外: 快手/懒人/简易/简便/省事/免炸/一锅出/减脂/低卡/少油版/微波炉/空气炸锅/气炸锅/电压力锅/预制菜/平价版/网红/代替/改良版/升级版/素食版/時短/簡単/レンジ/アレンジ 等（繁体字は同一ルールで判定）。「清淡」「素」始まりの伝統料理、紹介文中の「简单」は除外しない。
 - 代用・変更の情報は `notes_alt` に隔離し、工程（`steps`）に混ぜない（混入は検証エラー）。
 - 伝統度 1〜5: 省の確定・出典の格・伝統を示す語・材料の少なさ等で算出（明示指定があればそれを優先）。詳細は `pipeline/lib/authenticity.mjs`。
 
@@ -68,3 +90,8 @@ Node 22.13 以上（組み込み `node:sqlite` を使用）。
 
 ## 配信（現行）
 イタリア版と同じ方式。`node scripts/serve-static.mjs web/dist 127.0.0.1 8091`（nohup で常駐）+ `tailscale serve --bg --https=8445 http://127.0.0.1:8091`（tailnet 限定・Funnel なし）。停止は `tailscale serve --https=8445 off`。
+
+## PWA（インストール・オフライン）
+- `web/public/manifest.webmanifest` とアイコン（`web/public/icons/`、`npm run pwa:icons` で再生成）。
+- `web/sw.template.js` を `web/pwa-plugin.mjs` がビルド時に `dist/sw.js` へ展開。ハッシュ付きアセット・フォント・アイコンは版付き precache、HTML・データ・config.js は network-first、R2 と /media の画像は件数上限つき cache-first。
+- ビルド後に `npm run pwa:check`（Playwright でマニフェスト・SW 登録・オフライン再読込を確認）。

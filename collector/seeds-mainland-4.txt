@@ -1,0 +1,217 @@
+# supplement (same one-off run)
+#! source=美食天下 meishichina.com tier=blog
+# 东北酸菜白肉
+https://home.meishichina.com/recipe-310152.html
+#! source=美食天下 meishichina.com tier=blog
+# 东北酸菜白肉
+https://home.meishichina.com/recipe-137871.html
+#! source=美食天下 meishichina.com tier=blog
+# 东北酸菜白肉
+https://home.meishichina.com/recipe-311862.html
+#! source=美食天下 meishichina.com tier=blog
+# 老北京炸酱面
+https://home.meishichina.com/recipe-326797.html
+#! source=美食天下 meishichina.com tier=blog
+# 老北京炸酱面
+https://home.meishichina.com/recipe-108489.html
+#! source=美食天下 meishichina.com tier=blog
+# 老北京炸酱面
+https://home.meishichina.com/recipe-9778.html
+#! source=美食天下 meishichina.com tier=blog
+# 刀削面
+https://home.meishichina.com/space-201900-do-blog-id-421224.html
+#! source=美食天下 meishichina.com tier=blog
+# 刀削面
+https://home.meishichina.com/recipe-464997.html
+#! source=美食天下 meishichina.com tier=blog
+# 刀削面
+https://home.meishichina.com/recipe-56573.html
+#! source=美食天下 meishichina.com tier=blog
+# 油条
+https://home.meishichina.com/recipe-516062.html
+#! source=美食天下 meishichina.com tier=blog
+# 油条
+https://home.meishichina.com/recipe-160751.html
+#! source=美食天下 meishichina.com tier=blog
+# 油条
+https://home.meishichina.com/recipe-499966.html
+#! source=美食天下 meishichina.com tier=blog
+# 小鸡炖蘑菇
+https://home.meishichina.com/recipe-160338.html
+#! source=美食天下 meishichina.com tier=blog
+# 小鸡炖蘑菇
+https://home.meishichina.com/recipe-252584.html
+#! source=美食天下 meishichina.com tier=blog
+# 小鸡炖蘑菇
+https://home.meishichina.com/recipe-239219.html
+#! source=美食天下 meishichina.com tier=blog
+# 豉油鸡
+https://home.meishichina.com/recipe-229068.html
+#! source=美食天下 meishichina.com tier=blog
+# 豉油鸡
+https://home.meishichina.com/recipe-165936.html
+#! source=美食天下 meishichina.com tier=blog
+# 豉油鸡
+https://home.meishichina.com/recipe-175998.html
+#! source=美食天下 meishichina.com tier=blog
+# 客家酿豆腐
+https://home.meishichina.com/recipe-204820.html
+#! source=美食天下 meishichina.com tier=blog
+# 客家酿豆腐
+https://home.meishichina.com/recipe-100151.html
+#! source=美食天下 meishichina.com tier=blog
+# 客家酿豆腐
+https://home.meishichina.com/recipe-275359.html
+#! source=美食天下 meishichina.com tier=blog
+# 萝卜糕
+https://home.meishichina.com/recipe-433378.html
+#! source=美食天下 meishichina.com tier=blog
+# 萝卜糕
+https://home.meishichina.com/recipe-379803.html
+#! source=美食天下 meishichina.com tier=blog
+# 萝卜糕
+https://home.meishichina.com/recipe-189697.html
+#! source=美食天下 meishichina.com tier=blog
+# 梅菜扣肉
+https://home.meishichina.com/recipe-351846.html
+#! source=美食天下 meishichina.com tier=blog
+# 梅菜扣肉
+https://home.meishichina.com/recipe-38690.html
+#! source=美食天下 meishichina.com tier=blog
+# 梅菜扣肉
+https://home.meishichina.com/recipe-443828.html
+#! source=美食天下 meishichina.com tier=blog
+# 重庆小面
+https://home.meishichina.com/recipe-296898.html
+#! source=美食天下 meishichina.com tier=blog
+# 重庆小面
+https://home.meishichina.com/recipe-463867.html
+#! source=美食天下 meishichina.com tier=blog
+# 重庆小面
+https://home.meishichina.com/recipe-330498.html
+#! source=美食天下 meishichina.com tier=blog
+# 回锅肉
+https://home.meishichina.com/recipe-167361.html
+#! source=美食天下 meishichina.com tier=blog
+# 回锅肉
+https://home.meishichina.com/recipe-540018.html
+#! source=美食天下 meishichina.com tier=blog
+# 回锅肉
+https://home.meishichina.com/recipe-127789.html
+#! source=美食天下 meishichina.com tier=blog
+# 佛跳墙
+https://home.meishichina.com/recipe-28949.html
+#! source=美食天下 meishichina.com tier=blog
+# 佛跳墙
+https://home.meishichina.com/recipe-257755.html
+#! source=美食天下 meishichina.com tier=blog
+# 佛跳墙
+https://home.meishichina.com/recipe-600037.html
+#! source=美食天下 meishichina.com tier=blog
+# 过桥米线
+https://home.meishichina.com/recipe-382880.html
+#! source=美食天下 meishichina.com tier=blog
+# 过桥米线
+https://home.meishichina.com/recipe-279605.html
+#! source=美食天下 meishichina.com tier=blog
+# 过桥米线
+https://home.meishichina.com/space-514217-do-blog-id-374758.html
+#! source=美食天下 meishichina.com tier=blog
+# 叉烧
+https://home.meishichina.com/recipe-194658.html
+#! source=美食天下 meishichina.com tier=blog
+# 叉烧
+https://home.meishichina.com/recipe-457882.html
+#! source=美食天下 meishichina.com tier=blog
+# 叉烧
+https://home.meishichina.com/recipe-603607.html
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝
+https://home.meishichina.com/recipe-96064.html
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝
+https://home.meishichina.com/recipe-628481.html
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝
+https://home.meishichina.com/recipe-216367.html
+#! source=美食天下 meishichina.com tier=blog
+# 麻婆豆腐
+https://home.meishichina.com/recipe-314746.html
+#! source=美食天下 meishichina.com tier=blog
+# 麻婆豆腐
+https://home.meishichina.com/recipe-362723.html
+#! source=美食天下 meishichina.com tier=blog
+# 麻婆豆腐
+https://home.meishichina.com/recipe-472023.html
+#! source=美食天下 meishichina.com tier=blog
+# 宫保鸡丁
+https://home.meishichina.com/recipe-340969.html
+#! source=美食天下 meishichina.com tier=blog
+# 宫保鸡丁
+https://home.meishichina.com/recipe-68943.html
+#! source=美食天下 meishichina.com tier=blog
+# 宫保鸡丁
+https://home.meishichina.com/recipe-25291.html
+#! source=美食天下 meishichina.com tier=blog
+# 白切鸡
+https://home.meishichina.com/recipe-19051.html
+#! source=美食天下 meishichina.com tier=blog
+# 白切鸡
+https://home.meishichina.com/recipe-217760.html
+#! source=美食天下 meishichina.com tier=blog
+# 白切鸡
+https://home.meishichina.com/recipe-457803.html
+#! source=美食天下 meishichina.com tier=blog
+# 干炒牛河
+https://home.meishichina.com/recipe-28573.html
+#! source=美食天下 meishichina.com tier=blog
+# 干炒牛河
+https://home.meishichina.com/recipe-206077.html
+#! source=美食天下 meishichina.com tier=blog
+# 干炒牛河
+https://home.meishichina.com/recipe-72690.html
+#! source=美食天下 meishichina.com tier=blog
+# 水煮牛肉
+https://home.meishichina.com/recipe-178414.html
+#! source=美食天下 meishichina.com tier=blog
+# 水煮牛肉
+https://home.meishichina.com/recipe-44934.html
+#! source=美食天下 meishichina.com tier=blog
+# 水煮牛肉
+https://home.meishichina.com/recipe-243564.html
+#! source=美食天下 meishichina.com tier=blog
+# 红烧狮子头
+https://home.meishichina.com/recipe-644157.html
+#! source=美食天下 meishichina.com tier=blog
+# 红烧狮子头
+https://home.meishichina.com/recipe-234461.html
+#! source=美食天下 meishichina.com tier=blog
+# 红烧狮子头
+https://home.meishichina.com/recipe-253832.html
+#! source=美食天下 meishichina.com tier=blog
+# 热干面
+https://home.meishichina.com/recipe-66330.html
+#! source=美食天下 meishichina.com tier=blog
+# 热干面
+https://home.meishichina.com/recipe-260283.html
+#! source=美食天下 meishichina.com tier=blog
+# 热干面
+https://home.meishichina.com/recipe-399478.html
+#! source=美食天下 meishichina.com tier=blog
+# 口水鸡
+https://home.meishichina.com/recipe-379836.html
+#! source=美食天下 meishichina.com tier=blog
+# 口水鸡
+https://home.meishichina.com/recipe-282115.html
+#! source=美食天下 meishichina.com tier=blog
+# 口水鸡
+https://home.meishichina.com/recipe-419995.html
+#! source=美食天下 meishichina.com tier=blog
+# 地三鲜
+https://home.meishichina.com/recipe-416617.html
+#! source=美食天下 meishichina.com tier=blog
+# 地三鲜
+https://home.meishichina.com/recipe-340577.html
+#! source=美食天下 meishichina.com tier=blog
+# 地三鲜
+https://home.meishichina.com/recipe-490974.html

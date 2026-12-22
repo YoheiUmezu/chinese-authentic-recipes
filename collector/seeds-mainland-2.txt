@@ -1,0 +1,538 @@
+# mainland-China seeds, second batch (same one-off run, 2026-12-23).
+#! source=美食天下 meishichina.com tier=blog
+# 葱烧海参 (north)
+https://home.meishichina.com/space-461387-do-blog-id-370079.html
+#! source=美食天下 meishichina.com tier=blog
+# 葱烧海参 (north)
+https://home.meishichina.com/space-7513584-do-blog-id-974910.html
+#! source=下厨房 xiachufang.com tier=blog
+# 山西刀削面 (north)
+https://m.xiachufang.com/recipe/113211/
+#! source=美食天下 meishichina.com tier=blog
+# 京酱肉丝 (north)
+https://home.meishichina.com/space-578028-do-blog-id-316299.html
+#! source=美食天下 meishichina.com tier=blog
+# 京酱肉丝 (north)
+https://www.meishichina.com/Eat/RMenu/201202/103069.html
+#! source=美食天下 meishichina.com tier=blog
+# 京酱肉丝 (north)
+https://home.meishichina.com/space-5986543-do-blog-id-977304.html
+#! source=美食天下 meishichina.com tier=blog
+# 糖醋鲤鱼 (north)
+https://home.meishichina.com/space-48172-do-blog-id-128532.html
+#! source=美食天下 meishichina.com tier=blog
+# 糖醋鲤鱼 (north)
+https://home.meishichina.com/space-99718-do-blog-id-80549.html
+#! source=下厨房 xiachufang.com tier=blog
+# 白切鸡 (south)
+https://m.xiachufang.com/recipe/107512489/
+#! source=美食天下 meishichina.com tier=blog
+# 豉汁蒸鱼 (south)
+https://home.meishichina.com/space-371107-do-blog-id-144717.html
+#! source=下厨房 xiachufang.com tier=blog
+# 豉汁蒸鱼 (south)
+https://m.xiachufang.com/recipe/103568484/
+#! source=美食天下 meishichina.com tier=blog
+# 腊味煲仔饭 (south)
+https://home.meishichina.com/recipe-353872.html
+#! source=美食天下 meishichina.com tier=blog
+# 腊味煲仔饭 (south)
+https://home.meishichina.com/space-260836-do-blog-id-465925.html
+#! source=下厨房 xiachufang.com tier=blog
+# 萝卜糕 (south)
+https://m.xiachufang.com/recipe/106145814/
+#! source=美食天下 meishichina.com tier=blog
+# 毛氏红烧肉 (south)
+https://m.meishichina.com/recipe/209006/
+#! source=美食天下 meishichina.com tier=blog
+# 担担面 (west)
+https://home.meishichina.com/space-5835716-do-blog-id-554347.html
+#! source=美食天下 meishichina.com tier=blog
+# 毛血旺 (west)
+https://home.meishichina.com/recipe-236703.html
+#! source=下厨房 xiachufang.com tier=blog
+# 麻婆豆腐 (west)
+https://m.xiachufang.com/recipe/1046317/
+#! source=下厨房 xiachufang.com tier=blog
+# 麻婆豆腐 (west)
+https://m.xiachufang.com/recipe/102890226/
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝 (west)
+https://www.meishichina.com/Eat/RMenu/201205/115580.html
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝 (west)
+https://home.meishichina.com/space-96059-do-blog-id-145114.html
+#! source=美食天下 meishichina.com tier=blog
+# 新疆大盘鸡 (west)
+https://home.meishichina.com/recipe-309531.html
+#! source=美食天下 meishichina.com tier=blog
+# 新疆大盘鸡 (west)
+https://m.meishichina.com/recipe/342771/
+#! source=下厨房 xiachufang.com tier=blog
+# 新疆大盘鸡 (west)
+https://m.xiachufang.com/recipe/106123105/
+#! source=美食天下 meishichina.com tier=blog
+# 羊肉泡馍 (west)
+https://home.meishichina.com/space-578796-do-blog-id-306572.html
+#! source=美食天下 meishichina.com tier=blog
+# 东坡肉 (east)
+https://www.meishichina.com/Eat/RMenu/201108/105297.html
+#! source=美食天下 meishichina.com tier=blog
+# 东坡肉 (east)
+https://www.meishichina.com/Eat/RMenu/201409/128065.html
+#! source=美食天下 meishichina.com tier=blog
+# 本帮红烧肉 (east)
+https://home.meishichina.com/recipe-149511.html
+#! source=美食天下 meishichina.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://home.meishichina.com/recipe-29027.html
+#! source=美食天下 meishichina.com tier=blog
+# 三杯鸡 (east)
+https://www.meishichina.com/Eat/RMenu/201202/80135.html
+#! source=下厨房 xiachufang.com tier=blog
+# 北京烤鸭 (north)
+https://m.xiachufang.com/recipe/104104632/
+#! source=下厨房 xiachufang.com tier=blog
+# 北京烤鸭 (north)
+https://m.xiachufang.com/recipe/105836787/
+#! source=下厨房 xiachufang.com tier=blog
+# 北京烤鸭 (north)
+https://m.xiachufang.com/recipe/103422227/
+#! source=下厨房 xiachufang.com tier=blog
+# 北京烤鸭 (north)
+https://m.xiachufang.com/recipe/103829469/
+#! source=下厨房 xiachufang.com tier=blog
+# 葱烧海参 (north)
+https://www.xiachufang.com/recipe/106645924/
+#! source=下厨房 xiachufang.com tier=blog
+# 葱烧海参 (north)
+https://m.xiachufang.com/recipe/260201/
+#! source=下厨房 xiachufang.com tier=blog
+# 地三鲜 (north)
+https://m.xiachufang.com/recipe/265022/
+#! source=下厨房 xiachufang.com tier=blog
+# 地三鲜 (north)
+https://m.xiachufang.com/recipe/104125145/
+#! source=下厨房 xiachufang.com tier=blog
+# 地三鲜 (north)
+https://www.xiachufang.com/recipe/47608/
+#! source=下厨房 xiachufang.com tier=blog
+# 地三鲜 (north)
+https://m.xiachufang.com/recipe/102771973/
+#! source=下厨房 xiachufang.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://m.xiachufang.com/recipe/205776/
+#! source=下厨房 xiachufang.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://www.xiachufang.com/recipe/205776/
+#! source=下厨房 xiachufang.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://m.xiachufang.com/recipe/106021816/
+#! source=下厨房 xiachufang.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://www.xiachufang.com/recipe/104332346/
+#! source=下厨房 xiachufang.com tier=blog
+# 老北京炸酱面 (north)
+https://m.xiachufang.com/recipe/103724058/
+#! source=下厨房 xiachufang.com tier=blog
+# 老北京炸酱面 (north)
+https://m.xiachufang.com/recipe/107761824/
+#! source=下厨房 xiachufang.com tier=blog
+# 老北京炸酱面 (north)
+https://m.xiachufang.com/recipe/106124031/
+#! source=下厨房 xiachufang.com tier=blog
+# 老北京炸酱面 (north)
+https://www.xiachufang.com/recipe/106836778/printable/
+#! source=下厨房 xiachufang.com tier=blog
+# 山西刀削面 (north)
+https://m.xiachufang.com/recipe/100632023/
+#! source=下厨房 xiachufang.com tier=blog
+# 山西刀削面 (north)
+https://m.xiachufang.com/recipe/102844006/
+#! source=下厨房 xiachufang.com tier=blog
+# 山西刀削面 (north)
+https://m.xiachufang.com/recipe/100512563/
+#! source=下厨房 xiachufang.com tier=blog
+# 天津油条 (north)
+https://m.xiachufang.com/recipe/106490362/
+#! source=下厨房 xiachufang.com tier=blog
+# 天津油条 (north)
+https://m.xiachufang.com/recipe/104127892/
+#! source=下厨房 xiachufang.com tier=blog
+# 天津油条 (north)
+https://m.xiachufang.com/recipe/104309912/
+#! source=下厨房 xiachufang.com tier=blog
+# 天津油条 (north)
+https://m.xiachufang.com/recipe/104332829/
+#! source=下厨房 xiachufang.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://m.xiachufang.com/recipe/12962/
+#! source=下厨房 xiachufang.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://m.xiachufang.com/recipe/175830/
+#! source=下厨房 xiachufang.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://m.xiachufang.com/recipe/174198/
+#! source=下厨房 xiachufang.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://m.xiachufang.com/recipe/262054/
+#! source=下厨房 xiachufang.com tier=blog
+# 京酱肉丝 (north)
+https://m.xiachufang.com/recipe/104355532/
+#! source=下厨房 xiachufang.com tier=blog
+# 糖醋鲤鱼 (north)
+https://m.xiachufang.com/recipe/104132015/
+#! source=下厨房 xiachufang.com tier=blog
+# 糖醋鲤鱼 (north)
+https://m.xiachufang.com/recipe/77665/
+#! source=下厨房 xiachufang.com tier=blog
+# 白切鸡 (south)
+https://m.xiachufang.com/recipe/100569454/
+#! source=下厨房 xiachufang.com tier=blog
+# 白切鸡 (south)
+https://m.xiachufang.com/recipe/107214692/
+#! source=下厨房 xiachufang.com tier=blog
+# 白切鸡 (south)
+https://m.xiachufang.com/recipe/106767389/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式肠粉 (south)
+https://m.xiachufang.com/recipe/104139155/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式肠粉 (south)
+https://m.xiachufang.com/recipe/102752602/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式肠粉 (south)
+https://m.xiachufang.com/recipe/102165000/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式肠粉 (south)
+https://m.xiachufang.com/recipe/102368732/
+#! source=下厨房 xiachufang.com tier=blog
+# 清蒸鱼 广东 (south)
+https://m.xiachufang.com/recipe/107192883/
+#! source=下厨房 xiachufang.com tier=blog
+# 清蒸鱼 广东 (south)
+https://m.xiachufang.com/recipe/100512586/
+#! source=下厨房 xiachufang.com tier=blog
+# 清蒸鱼 广东 (south)
+https://m.xiachufang.com/recipe/104448608/
+#! source=下厨房 xiachufang.com tier=blog
+# 清蒸鱼 广东 (south)
+https://m.xiachufang.com/recipe/103800739/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉油鸡 (south)
+https://m.xiachufang.com/recipe/100385303/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉油鸡 (south)
+https://m.xiachufang.com/recipe/104338633/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉油鸡 (south)
+https://m.xiachufang.com/recipe/104496376/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉油鸡 (south)
+https://m.xiachufang.com/recipe/104372743/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉汁蒸鱼 (south)
+https://m.xiachufang.com/recipe/1000090/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉汁蒸鱼 (south)
+https://m.xiachufang.com/recipe/106654403/
+#! source=下厨房 xiachufang.com tier=blog
+# 干炒牛河 (south)
+https://m.xiachufang.com/recipe/247325/
+#! source=下厨房 xiachufang.com tier=blog
+# 干炒牛河 (south)
+https://m.xiachufang.com/recipe/101834838/
+#! source=下厨房 xiachufang.com tier=blog
+# 干炒牛河 (south)
+https://m.xiachufang.com/recipe/19273/
+#! source=下厨房 xiachufang.com tier=blog
+# 干炒牛河 (south)
+https://m.xiachufang.com/recipe/102189089/
+#! source=下厨房 xiachufang.com tier=blog
+# 咕噜肉 (south)
+https://m.xiachufang.com/recipe/100579264/
+#! source=下厨房 xiachufang.com tier=blog
+# 咕噜肉 (south)
+https://m.xiachufang.com/recipe/107629102/
+#! source=下厨房 xiachufang.com tier=blog
+# 咕噜肉 (south)
+https://m.xiachufang.com/recipe/106249793/
+#! source=下厨房 xiachufang.com tier=blog
+# 咕噜肉 (south)
+https://m.xiachufang.com/recipe/103095452/
+#! source=下厨房 xiachufang.com tier=blog
+# 客家酿豆腐 (south)
+https://m.xiachufang.com/recipe/103072543/
+#! source=下厨房 xiachufang.com tier=blog
+# 客家酿豆腐 (south)
+https://m.xiachufang.com/recipe/107150741/
+#! source=下厨房 xiachufang.com tier=blog
+# 客家酿豆腐 (south)
+https://www.xiachufang.com/recipe/100024671/
+#! source=下厨房 xiachufang.com tier=blog
+# 客家酿豆腐 (south)
+https://m.xiachufang.com/recipe/106983048/
+#! source=下厨房 xiachufang.com tier=blog
+# 腊味煲仔饭 (south)
+https://m.xiachufang.com/recipe/104111669/
+#! source=下厨房 xiachufang.com tier=blog
+# 腊味煲仔饭 (south)
+https://m.xiachufang.com/recipe/107488535/
+#! source=下厨房 xiachufang.com tier=blog
+# 萝卜糕 (south)
+https://m.xiachufang.com/recipe/106085054/
+#! source=下厨房 xiachufang.com tier=blog
+# 萝卜糕 (south)
+https://m.xiachufang.com/recipe/102174461/
+#! source=下厨房 xiachufang.com tier=blog
+# 萝卜糕 (south)
+https://m.xiachufang.com/recipe/102883592/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛氏红烧肉 (south)
+https://m.xiachufang.com/recipe/106523427/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛氏红烧肉 (south)
+https://m.xiachufang.com/recipe/117259/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛氏红烧肉 (south)
+https://m.xiachufang.com/recipe/106738810/
+#! source=下厨房 xiachufang.com tier=blog
+# 梅菜扣肉 (south)
+https://m.xiachufang.com/recipe/227495/
+#! source=下厨房 xiachufang.com tier=blog
+# 梅菜扣肉 (south)
+https://m.xiachufang.com/recipe/102955190/
+#! source=下厨房 xiachufang.com tier=blog
+# 梅菜扣肉 (south)
+https://m.xiachufang.com/recipe/100503965/
+#! source=下厨房 xiachufang.com tier=blog
+# 梅菜扣肉 (south)
+https://m.xiachufang.com/recipe/1068472/
+#! source=下厨房 xiachufang.com tier=blog
+# 剁椒鱼头 (south)
+https://m.xiachufang.com/recipe/261072/
+#! source=下厨房 xiachufang.com tier=blog
+# 剁椒鱼头 (south)
+https://m.xiachufang.com/recipe/103650853/
+#! source=下厨房 xiachufang.com tier=blog
+# 剁椒鱼头 (south)
+https://m.xiachufang.com/recipe/104067507/
+#! source=下厨房 xiachufang.com tier=blog
+# 剁椒鱼头 (south)
+https://m.xiachufang.com/recipe/103695797/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式叉烧 (south)
+https://m.xiachufang.com/recipe/107530317/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式叉烧 (south)
+https://m.xiachufang.com/recipe/104200836/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式叉烧 (south)
+https://www.xiachufang.com/recipe/107165811/
+#! source=下厨房 xiachufang.com tier=blog
+# 广式叉烧 (south)
+https://m.xiachufang.com/recipe/104190087/
+#! source=下厨房 xiachufang.com tier=blog
+# 重庆小面 (west)
+https://m.xiachufang.com/recipe/100586567/
+#! source=下厨房 xiachufang.com tier=blog
+# 重庆小面 (west)
+https://m.xiachufang.com/recipe/103677251/
+#! source=下厨房 xiachufang.com tier=blog
+# 重庆小面 (west)
+https://m.xiachufang.com/recipe/100512559/
+#! source=下厨房 xiachufang.com tier=blog
+# 担担面 (west)
+https://m.xiachufang.com/recipe/101813012/
+#! source=下厨房 xiachufang.com tier=blog
+# 担担面 (west)
+https://m.xiachufang.com/recipe/245806/
+#! source=下厨房 xiachufang.com tier=blog
+# 担担面 (west)
+https://m.xiachufang.com/recipe/267940/
+#! source=下厨房 xiachufang.com tier=blog
+# 夫妻肺片 (west)
+https://m.xiachufang.com/recipe/101839696/
+#! source=下厨房 xiachufang.com tier=blog
+# 夫妻肺片 (west)
+https://m.xiachufang.com/recipe/13705/
+#! source=下厨房 xiachufang.com tier=blog
+# 夫妻肺片 (west)
+https://m.xiachufang.com/recipe/100270345/
+#! source=下厨房 xiachufang.com tier=blog
+# 夫妻肺片 (west)
+https://www.xiachufang.com/recipe/102760442/
+#! source=下厨房 xiachufang.com tier=blog
+# 宫保鸡丁 (west)
+https://m.xiachufang.com/recipe/103072765/
+#! source=下厨房 xiachufang.com tier=blog
+# 宫保鸡丁 (west)
+https://m.xiachufang.com/recipe/102884601/
+#! source=下厨房 xiachufang.com tier=blog
+# 宫保鸡丁 (west)
+https://m.xiachufang.com/recipe/1069108/
+#! source=下厨房 xiachufang.com tier=blog
+# 宫保鸡丁 (west)
+https://m.xiachufang.com/recipe/104133045/
+#! source=下厨房 xiachufang.com tier=blog
+# 回锅肉 (west)
+https://m.xiachufang.com/recipe/1004685/
+#! source=下厨房 xiachufang.com tier=blog
+# 回锅肉 (west)
+https://m.xiachufang.com/recipe/210604/
+#! source=下厨房 xiachufang.com tier=blog
+# 回锅肉 (west)
+https://m.xiachufang.com/recipe/106735072/
+#! source=下厨房 xiachufang.com tier=blog
+# 回锅肉 (west)
+https://m.xiachufang.com/recipe/107348803/
+#! source=下厨房 xiachufang.com tier=blog
+# 口水鸡 (west)
+https://m.xiachufang.com/recipe/13699/
+#! source=下厨房 xiachufang.com tier=blog
+# 口水鸡 (west)
+https://m.xiachufang.com/recipe/106767104/
+#! source=下厨房 xiachufang.com tier=blog
+# 口水鸡 (west)
+https://m.xiachufang.com/recipe/101832082/
+#! source=下厨房 xiachufang.com tier=blog
+# 口水鸡 (west)
+https://m.xiachufang.com/recipe/104643308/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛血旺 (west)
+https://m.xiachufang.com/recipe/106644190/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛血旺 (west)
+https://m.xiachufang.com/recipe/102824920/
+#! source=下厨房 xiachufang.com tier=blog
+# 毛血旺 (west)
+https://m.xiachufang.com/recipe/106653127/
+#! source=下厨房 xiachufang.com tier=blog
+# 麻婆豆腐 (west)
+https://m.xiachufang.com/recipe/104219711/
+#! source=下厨房 xiachufang.com tier=blog
+# 麻婆豆腐 (west)
+https://m.xiachufang.com/recipe/104682587/
+#! source=下厨房 xiachufang.com tier=blog
+# 水煮牛肉 (west)
+https://m.xiachufang.com/recipe/106583343/
+#! source=下厨房 xiachufang.com tier=blog
+# 水煮牛肉 (west)
+https://m.xiachufang.com/recipe/104332616/
+#! source=下厨房 xiachufang.com tier=blog
+# 水煮牛肉 (west)
+https://m.xiachufang.com/recipe/102817725/
+#! source=下厨房 xiachufang.com tier=blog
+# 水煮牛肉 (west)
+https://m.xiachufang.com/recipe/104238328/
+#! source=下厨房 xiachufang.com tier=blog
+# 鱼香肉丝 (west)
+https://m.xiachufang.com/recipe/106431812/
+#! source=下厨房 xiachufang.com tier=blog
+# 鱼香肉丝 (west)
+https://m.xiachufang.com/recipe/104654995/
+#! source=下厨房 xiachufang.com tier=blog
+# 新疆大盘鸡 (west)
+https://m.xiachufang.com/recipe/103694965/
+#! source=下厨房 xiachufang.com tier=blog
+# 羊肉泡馍 (west)
+https://m.xiachufang.com/recipe/37634/
+#! source=下厨房 xiachufang.com tier=blog
+# 羊肉泡馍 (west)
+https://m.xiachufang.com/recipe/102853169/
+#! source=下厨房 xiachufang.com tier=blog
+# 羊肉泡馍 (west)
+https://m.xiachufang.com/recipe/239496/
+#! source=下厨房 xiachufang.com tier=blog
+# 过桥米线 (west)
+https://m.xiachufang.com/recipe/19035/
+#! source=下厨房 xiachufang.com tier=blog
+# 过桥米线 (west)
+https://m.xiachufang.com/recipe/76610/
+#! source=下厨房 xiachufang.com tier=blog
+# 过桥米线 (west)
+https://m.xiachufang.com/recipe/102304636/
+#! source=下厨房 xiachufang.com tier=blog
+# 过桥米线 (west)
+https://www.xiachufang.com/recipe/25592/
+#! source=下厨房 xiachufang.com tier=blog
+# 东坡肉 (east)
+https://m.xiachufang.com/recipe/103835363/
+#! source=下厨房 xiachufang.com tier=blog
+# 东坡肉 (east)
+https://m.xiachufang.com/recipe/104256237/
+#! source=下厨房 xiachufang.com tier=blog
+# 佛跳墙 (east)
+https://m.xiachufang.com/recipe/1001088/
+#! source=下厨房 xiachufang.com tier=blog
+# 佛跳墙 (east)
+https://m.xiachufang.com/recipe/102209185/
+#! source=下厨房 xiachufang.com tier=blog
+# 佛跳墙 (east)
+https://m.xiachufang.com/recipe/102215344/
+#! source=下厨房 xiachufang.com tier=blog
+# 佛跳墙 (east)
+https://m.xiachufang.com/recipe/104624156/
+#! source=下厨房 xiachufang.com tier=blog
+# 本帮红烧肉 (east)
+https://m.xiachufang.com/recipe/106103004/
+#! source=下厨房 xiachufang.com tier=blog
+# 本帮红烧肉 (east)
+https://m.xiachufang.com/recipe/106484080/
+#! source=下厨房 xiachufang.com tier=blog
+# 本帮红烧肉 (east)
+https://m.xiachufang.com/recipe/104738206/
+#! source=下厨房 xiachufang.com tier=blog
+# 红烧狮子头 (east)
+https://m.xiachufang.com/recipe/238232/
+#! source=下厨房 xiachufang.com tier=blog
+# 红烧狮子头 (east)
+https://m.xiachufang.com/recipe/103920318/
+#! source=下厨房 xiachufang.com tier=blog
+# 红烧狮子头 (east)
+https://m.xiachufang.com/recipe/107552286/
+#! source=下厨房 xiachufang.com tier=blog
+# 红烧狮子头 (east)
+https://m.xiachufang.com/recipe/103778270/
+#! source=下厨房 xiachufang.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://m.xiachufang.com/recipe/104088240/
+#! source=下厨房 xiachufang.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://m.xiachufang.com/recipe/100046518/
+#! source=下厨房 xiachufang.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://m.xiachufang.com/recipe/103570293/
+#! source=下厨房 xiachufang.com tier=blog
+# 热干面 (east)
+https://m.xiachufang.com/recipe/102768267/
+#! source=下厨房 xiachufang.com tier=blog
+# 热干面 (east)
+https://m.xiachufang.com/recipe/106828120/
+#! source=下厨房 xiachufang.com tier=blog
+# 热干面 (east)
+https://m.xiachufang.com/recipe/103760321/
+#! source=下厨房 xiachufang.com tier=blog
+# 热干面 (east)
+https://m.xiachufang.com/recipe/104692691/
+#! source=下厨房 xiachufang.com tier=blog
+# 三杯鸡 (east)
+https://m.xiachufang.com/recipe/100097603/
+#! source=下厨房 xiachufang.com tier=blog
+# 三杯鸡 (east)
+https://m.xiachufang.com/recipe/102157565/
+#! source=下厨房 xiachufang.com tier=blog
+# 三杯鸡 (east)
+https://m.xiachufang.com/recipe/102941789/
+#! source=下厨房 xiachufang.com tier=blog
+# 西湖醋鱼 (east)
+https://m.xiachufang.com/recipe/103897338/
+#! source=下厨房 xiachufang.com tier=blog
+# 西湖醋鱼 (east)
+https://m.xiachufang.com/recipe/107609320/
+#! source=下厨房 xiachufang.com tier=blog
+# 西湖醋鱼 (east)
+https://m.xiachufang.com/recipe/102808004/
+#! source=下厨房 xiachufang.com tier=blog
+# 西湖醋鱼 (east)
+https://m.xiachufang.com/recipe/102873292/

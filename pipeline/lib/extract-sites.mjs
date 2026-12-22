@@ -1,9 +1,11 @@
 // Per-site recipe extraction for collected raw HTML (used by `node pipeline/cli.mjs extract`).
-// Order: schema.org JSON-LD Recipe → site selectors (icook.tw, christinesrecipes, cook1cook, umami, wikibooks, wikipedia/wikisource) → generic.
+// Order: schema.org JSON-LD Recipe → site selectors (mainland: 下厨房 xiachufang, 豆果 douguo, 美食天下 meishichina, 百度百科 baike;
+// others: icook.tw, christinesrecipes, cook1cook, wikibooks, wikipedia/wikisource) → heading-based sections → generic.
 // The result is a *digest for curators* (title, ingredient lines, step lines, intro, images). It never invents content and is not
 // a data/collected record: translation, province, category and ingredient normalization are curation steps.
 // Everything in raw/ is untrusted third-party text: it is only ever read as data here.
 import * as cheerio from 'cheerio';
+import { editionOfHost } from '../../web/src/edition.js';
 
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const clean = (s) => String(s ?? '').replace(/[\s ]+/g, ' ').trim();
@@ -90,12 +92,12 @@ function christines($) {
 }
 
 /** Section-based extraction for prose pages (wikibooks recipes, blogs): headings like 材料/食材/配料 and 做法/步骤/作法/製作. */
-const ING_H = /^(?:材料|食材|配料|原料|用料|主料|ingredients?)[:：]?$/i;
-const STEP_H = /^(?:做法|作法|步骤|步驟|製作|制作|烹饪方法|烹飪方法|做法步骤|directions?|method|instructions?)[:：]?$/i;
-function sections($, root) {
+const ING_H = /^(?:所需)?(?:材料|食材|配料|原料|用料|主料|主要食材|食材清单|用料清单|ingredients?)[:：]?$/i;
+const STEP_H = /^(?:做法|作法|步骤|步驟|製作|制作|制作方法|制作步骤|烹饪方法|烹飪方法|烹饪步骤|做法步骤|详细做法|directions?|method|instructions?)[:：]?$/i;
+function sections($, root, selector = 'h1, h2, h3, h4, p, li, dd, dt, tr') {
   const out = { ingredients: [], steps: [], other: [] };
   let mode = 'other';
-  root.find('h1, h2, h3, h4, p, li, dd, dt, tr').each((_, e) => {
+  root.find(selector).each((_, e) => {
     const el = $(e);
     if (el.parents('li, tr, dd, p').length && !el.is('li')) return;
     const t = clean(el.text());
@@ -134,13 +136,91 @@ function cook1cook($) {
   return { title: clean($('h1').first().text()), description: clean($('meta[name="description"]').attr('content')), ingredients, steps, notes: [], images: [$('meta[property="og:image"]').attr('content')].filter(Boolean) };
 }
 
+const og = ($) => [$('meta[property="og:image"]').attr('content')].filter(Boolean);
+const metaDesc = ($) => clean($('meta[name="description"]').attr('content')) || clean($('meta[property="og:description"]').attr('content'));
+const texts = ($, sel) => $(sel).map((_, e) => clean($(e).text())).get().filter(Boolean);
+const firstText = ($, sel) => clean($(sel).first().text());
+
+// ---- mainland sites (大陸版). Selectors follow each site's documented page layout; every one has a generic fallback in sections()/textSections(). ----
+
+/** 下厨房 xiachufang.com: `.ings` table (td.name / td.unit), `.steps li .text`, `.tip`. Section headings may also be present. */
+function xiachufang($) {
+  const ingredients = [];
+  $('.ings tr, .ings li').each((_, e) => {
+    const el = $(e);
+    const n = clean(el.find('.name').text()) || clean(el.find('td').first().text());
+    const u = clean(el.find('.unit').text()) || (el.find('td').length > 1 ? clean(el.find('td').last().text()) : '');
+    if (n) ingredients.push(u ? `${n} ${u}` : n);
+  });
+  const steps = texts($, '.steps li .text, .steps li p.text, .steps li p');
+  const tip = firstText($, '.tip, .recipe-tip');
+  return { title: firstText($, 'h1.page-title, h1'), description: firstText($, '.desc, .recipe-desc') || metaDesc($), ingredients, steps, notes: tip ? [tip] : [], images: og($) };
+}
+
+/** 豆果美食 douguo.com: `.retew`/`.recipe-material` ingredient rows (name + amount cells), `.step .stepcont`/`.stepcont`. */
+function douguo($) {
+  const ingredients = [];
+  $('[class*="material" i] tr, [class*="retew" i] tr, [class*="material" i] li').each((_, e) => {
+    const cells = $(e).find('td, span').map((__, c) => clean($(c).text())).get().filter(Boolean);
+    const line = cells.length ? [...new Set(cells)].join(' ') : clean($(e).text());
+    if (line) ingredients.push(line);
+  });
+  const steps = texts($, '.step .stepcont, .stepcont, [class*="step" i] [class*="cont" i]');
+  const tip = firstText($, '[class*="tip" i]');
+  return { title: firstText($, 'h1, .recipe-title') || clean($('meta[property="og:title"]').attr('content')), description: firstText($, '.recipe-desc, .intro') || metaDesc($), ingredients, steps, notes: tip ? [tip] : [], images: og($) };
+}
+
+/** 美食天下 meishichina.com: `.recipeCategory_sub_R li` (b = name, span.category_s2 = amount), `.recipeStep li .recipeStep_word`, `.recipeTip`. */
+function meishichina($) {
+  const ingredients = [];
+  $('.recipeCategory_sub_R li, .recipe_ingredients li').each((_, e) => {
+    const el = $(e);
+    const n = clean(el.find('b, .name').first().text());
+    const u = clean(el.find('.category_s2, .unit').first().text());
+    if (n) ingredients.push(u ? `${n} ${u}` : n); else { const t = clean(el.text()); if (t) ingredients.push(t); }
+  });
+  const steps = $('.recipeStep li').map((_, e) => clean($(e).find('.recipeStep_word').text()) || clean($(e).text())).get().filter(Boolean);
+  const tip = firstText($, '.recipeTip, .recipe_tip');
+  return { title: firstText($, '#recipe_title, .recipe_De_title, h1'), description: firstText($, '#block_txt1, .recipeDe_intro') || metaDesc($), ingredients, steps, notes: tip ? [tip] : [], images: og($) };
+}
+
+/** 百度百科 baike.baidu.com: prose entry. Summary + sections whose heading is 原料/用料/食材 … and 做法/制作方法/烹饪方法 …. */
+function baike($) {
+  const root = $('[class*="contentWrapper" i], .main-content, #content, .body-wrapper, body').first();
+  root.find('script, style, sup, [class*="editLemma" i], [class*="reference" i], .anchor-list').remove();
+  // Baidu wraps headings as <div class="para-title"><h2>…</h2></div> (older) or <h2 class*="title"> (newer): sections() reads h1–h4, textSections() reads plain lines.
+  let s = sections($, root, 'h1, h2, h3, h4, .para, li, tr'); // Baidu body text lives in div.para
+  if (!s.ingredients.length || !s.steps.length) {
+    const t = textSections(root.text().split(/\n+/));
+    s = { ...s, ingredients: s.ingredients.length ? s.ingredients : t.ingredients, steps: s.steps.length ? s.steps : t.steps };
+  }
+  const summary = firstText($, '.lemma-summary, [class*="lemmaSummary" i], [class*="summary" i]');
+  return { title: firstText($, 'h1'), description: summary || metaDesc($), ingredients: s.ingredients, steps: s.steps, notes: [], images: og($), other: s.other };
+}
+
+const SITE_EXTRACTORS = [
+  [/(^|\.)xiachufang\.com$/, 'xiachufang', xiachufang],
+  [/(^|\.)douguo\.com$/, 'douguo', douguo],
+  [/(^|\.)meishichina\.com$/, 'meishichina', meishichina],
+  [/(^|\.)baike\.baidu\.com$/, 'baike', baike],
+];
+
 export function extractPage(html, { url = '' } = {}) {
   const $ = cheerio.load(html);
   const host = (() => { try { return new URL(url).hostname; } catch { return ''; } })();
   const ld = fromJsonLd($);
   let r = ld ? { ...ld, method: 'jsonld' } : null;
   if (!r) {
-    if (host.endsWith('icook.tw')) r = { ...icook($), method: 'icook' };
+    const site = SITE_EXTRACTORS.find(([re]) => re.test(host));
+    if (site) {
+      r = { ...site[2]($), method: site[1] };
+      if (!(r.ingredients ?? []).length || !(r.steps ?? []).length) { // layout changed or prose page: fill the gaps from heading-based sections
+        const root = $('main, article, #content, .content, body').first();
+        root.find('script, style').remove();
+        const s = sections($, root);
+        r = { ...r, ingredients: r.ingredients?.length ? r.ingredients : s.ingredients, steps: r.steps?.length ? r.steps : s.steps, method: `${site[1]}+sections` };
+      }
+    } else if (host.endsWith('icook.tw')) r = { ...icook($), method: 'icook' };
     else if (host.includes('christinesrecipes')) r = { ...christines($), method: 'christines' };
     else if (host.includes('cook1cook')) r = { ...cook1cook($), method: 'cook1cook' };
     else if (/wikibooks|wikipedia|wikisource/.test(host)) r = { ...wiki($), method: 'wiki' };
@@ -149,5 +229,6 @@ export function extractPage(html, { url = '' } = {}) {
   // if a selector found nothing, fall back to the page's own visible text so the curator never loses content
   r.ingredients = (r.ingredients ?? []).map(clean).filter(Boolean);
   r.steps = (r.steps ?? []).map(clean).filter(Boolean);
+  r.edition = editionOfHost(host); // hint for the curator (null = host not in the edition table → set "edition" by hand)
   return r;
 }

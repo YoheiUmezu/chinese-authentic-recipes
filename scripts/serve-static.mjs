@@ -3,7 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json; charset=utf-8', '.ico': 'image/x-icon', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8' };
+
+// Revalidate everything (sw.js, index.html, manifest, config.js, data) except content-hashed bundles under /assets/.
+export function cacheControl(rel) {
+  return /^\/assets\/.+-[\w-]{8}\.(js|css)$/.test(rel) ? 'public, max-age=31536000, immutable' : 'no-cache';
+}
 
 export function startStaticServer(root, { host = '127.0.0.1', port = 0 } = {}) {
   if (host === '0.0.0.0' || host === '::') throw new Error('refusing to bind a wildcard address');
@@ -15,7 +20,7 @@ export function startStaticServer(root, { host = '127.0.0.1', port = 0 } = {}) {
     if (!file.startsWith(path.resolve(root))) { res.writeHead(403).end(); return; }
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
-      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(buf);
+      res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'cache-control': cacheControl(rel) }).end(buf);
     });
   });
   return new Promise((resolve) => server.listen(port, host, () => resolve({ server, port: server.address().port, host })));

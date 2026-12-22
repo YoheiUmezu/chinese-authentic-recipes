@@ -1,5 +1,6 @@
 import './styles.css';
-import { buildIndex, suggest, matchRecipes, sortResults, SORTS, imageChain, cuisinesFor, zhLabel } from './search.js';
+import { buildIndex, suggest, matchRecipes, sortResults, SORTS, imageChain, cuisinesFor, zhLabel, editionCounts } from './search.js';
+import { EDITIONS } from './edition.js';
 
 const CONFIG = { R2_BASE_URL: '/media', ...(window.APP_CONFIG ?? {}) };
 const $ = (sel) => document.querySelector(sel);
@@ -15,7 +16,7 @@ const ICON = {
 const MACRO_ORDER = ['north', 'south', 'west', 'east'];
 const MACRO_GLYPH = { north: '北', south: '南', west: '西', east: '東' };
 
-const state = { recipes: [], ingredients: {}, categories: {}, regions: {}, index: [], selected: new Set(), macro: '', cuisine: '', course: '', sort: '', sortTouched: false, browseCat: '', expanded: new Set(), active: -1, suggestions: [] };
+const state = { recipes: [], ingredients: {}, categories: {}, regions: {}, index: [], selected: new Set(), macro: '', edition: '', cuisine: '', course: '', name: '', sort: '', sortTouched: false, browseCat: '', expanded: new Set(), active: -1, suggestions: [] };
 
 /* ---------- images: R2_BASE_URL + "/" + image_key → category fallback → recipe fallback ---------- */
 function imgTag({ key, category, alt, cls = '', w, h, eager = false }) {
@@ -44,17 +45,22 @@ function readHash() {
   for (const c of (p.get('i') ?? '').split(',').filter(Boolean)) if (state.ingredients[c]) state.selected.add(c);
   const m = p.get('m') ?? '';
   state.macro = MACRO_ORDER.includes(m) ? m : '';
+  const e = p.get('e') ?? '';
+  state.edition = EDITIONS[e] && state.recipes.some((r) => r.edition === e) ? e : '';
   const u = p.get('u') ?? '';
   state.cuisine = state.regions.cuisines[u] ? u : '';
   state.course = state.categories.recipe_categories[p.get('c')] ? p.get('c') : '';
+  state.name = (p.get('q') ?? '').slice(0, 60);
   if (SORTS[p.get('s')]) { state.sort = p.get('s'); state.sortTouched = true; }
 }
 function writeHash() {
   const p = new URLSearchParams();
   if (state.selected.size) p.set('i', [...state.selected].join(','));
   if (state.macro) p.set('m', state.macro);
+  if (state.edition) p.set('e', state.edition);
   if (state.cuisine) p.set('u', state.cuisine);
   if (state.course) p.set('c', state.course);
+  if (state.name.trim()) p.set('q', state.name.trim());
   if (state.sortTouched) p.set('s', state.sort);
   history.replaceState(null, '', p.toString() ? `#${p}` : location.pathname + location.search);
 }
@@ -134,12 +140,25 @@ function moveActive(delta) {
 
 /* ---------- rendering: regions ---------- */
 function renderMacroTabs() {
-  const counts = Object.fromEntries(MACRO_ORDER.map((k) => [k, state.recipes.filter((r) => r.macro_region === k).length]));
+  const pool = state.recipes.filter((r) => !state.edition || r.edition === state.edition); // counts follow the edition filter
+  const counts = Object.fromEntries(MACRO_ORDER.map((k) => [k, pool.filter((r) => r.macro_region === k).length]));
   const tab = (key, ja, zh, n, glyph) => `<button type="button" class="macro" data-macro="${key}" data-tone="${key || 'all'}" aria-pressed="${state.macro === key}">
       <span class="macro__glyph" aria-hidden="true">${glyph}</span><span class="macro__text"><span class="macro__ja">${ja}</span><span class="macro__zh" lang="zh-Hans">${zh}</span></span><span class="macro__n num">${n}</span></button>`;
-  $('#macro-tabs').innerHTML = tab('', 'すべて', '全部', state.recipes.length, '全')
+  $('#macro-tabs').innerHTML = tab('', 'すべて', '全部', pool.length, '全')
     + MACRO_ORDER.map((k) => tab(k, state.regions.macro_regions[k].label_ja, state.regions.macro_regions[k].label_zh, counts[k], MACRO_GLYPH[k])).join('');
   $('#macro-hint').textContent = state.macro ? state.regions.macro_regions[state.macro].hint : '4つの地域（北部・南部・西部・東部）で絞り込めます。省と地方料理の対応は README の「地域区分」に定義があります。';
+}
+
+/* ---------- rendering: editions (出典の版) ---------- */
+function renderEditionTabs() {
+  const box = $('#edition-tabs');
+  const list = editionCounts(state.recipes, state.macro);
+  box.hidden = list.length < 2; // a single edition needs no filter
+  if (box.hidden) return;
+  const total = list.reduce((a, [, n]) => a + n, 0);
+  const btn = (key, label, n) => `<button type="button" class="edition" data-edition="${key}" aria-pressed="${state.edition === key}"><span>${esc(label)}</span><span class="edition__n num">${n}</span></button>`;
+  box.innerHTML = '<span class="editions__lead">出典の版</span>' + btn('', 'すべて', total)
+    + list.map(([k, n]) => btn(k, EDITIONS[k].label_ja, n)).join('');
 }
 
 function fillFilters() {
@@ -157,6 +176,11 @@ function fillFilters() {
 
 /* ---------- rendering: results ---------- */
 // "(…)" glosses in Japanese step text that hold Latin text are not used in this project; zh lines carry the original wording.
+/** title_ja = "カタカナ読み（説明）": the reading is the heading, the gloss wraps as its own softer line when the card is narrow. */
+function titleHtml(r) {
+  const gloss = r.title_ja.startsWith(r.title_kana) ? r.title_ja.slice(r.title_kana.length) : '';
+  return `<span class="card__kana">${esc(r.title_kana)}</span>${gloss ? `<span class="card__gloss">${esc(gloss)}</span>` : ''}`;
+}
 function cardHtml(m, hasSel) {
   const r = m.recipe;
   const open = state.expanded.has(r.slug);
@@ -182,12 +206,16 @@ function cardHtml(m, hasSel) {
   const prov = state.regions.provinces[r.province];
   const cui = r.cuisine ? state.regions.cuisines[r.cuisine] : null;
   const zhOf = (e) => (r.zh_lang === 'zh-Hant' ? e.label_zh_hant ?? e.label_zh : e.label_zh);
+  const ed = EDITIONS[r.edition];
   const tags = `<span class="tag tag--region" data-tone="${r.macro_region}"><b aria-hidden="true">${MACRO_GLYPH[r.macro_region]}</b>${esc(state.regions.macro_regions[r.macro_region].label_ja)}</span>
-      <span class="tag">${esc(prov.label_ja)}</span>${cui ? `<span class="tag">${esc(cui.label_ja)}</span>` : ''}<span class="tag tag--plain">${esc(state.categories.recipe_categories[r.category] ?? r.category)}</span>`;
-  const langNote = r.source_area === 'mainland' ? '簡体字（中国大陸）' : r.source_area === 'hongkong' ? '繁体字（香港）' : '繁体字（台湾）';
+      <span class="tag">${esc(prov.label_ja)}</span>${cui ? `<span class="tag">${esc(cui.label_ja)}</span>` : ''}<span class="tag tag--plain">${esc(state.categories.recipe_categories[r.category] ?? r.category)}</span>
+      <span class="tag tag--edition" data-edition="${r.edition}" title="${esc(ed.note_ja)}">${esc(ed.label_ja)}</span>`;
+  const script = r.zh_lang === 'zh-Hans' ? '簡体字' : '繁体字';
+  const langNote = r.edition === 'wiki' ? `${script}（${ed.label_ja}・地域不明）` : `${script}（${ed.label_ja}）`;
+  const editionLine = `<p class="edition-note"><span>出典の版:</span> <strong>${esc(ed.label_ja)}</strong> — ${esc(ed.note_ja)}</p>`;
   return `<li><article class="card" data-slug="${esc(r.slug)}" data-macro="${r.macro_region}">
-    <div class="card__media">${imgTag({ key: r.image_key, category: r.category, alt: `${r.title_ja}のイメージ（生成プレースホルダ）`, w: 184, h: 138 })}</div>
-    <div class="card__head"><div class="card__titles"><h3 class="card__zh" lang="${r.zh_lang}">${esc(r.title_zh)}</h3><p class="card__ja">${esc(r.title_ja)}</p>
+    <div class="card__media">${imgTag({ key: r.image_key, category: r.category, alt: `${r.title_kana}のイメージ（生成プレースホルダ）`, w: 184, h: 138 })}</div>
+    <div class="card__head"><div class="card__titles"><h3 class="card__ja">${titleHtml(r)}</h3><p class="card__zh" lang="${r.zh_lang}">${esc(r.title_zh)}</p>
       <div class="tags">${tags}</div></div>
       <div class="badge" role="img" aria-label="伝統度 ${r.authenticity_score}／5">伝統度 ${r.authenticity_score}／5<div class="badge__dots" aria-hidden="true">${dots}</div></div></div>
     <div class="card__match">${match}</div>
@@ -196,6 +224,7 @@ function cardHtml(m, hasSel) {
       <section aria-label="材料"><h4>材料</h4><ul class="ings">${ings}</ul></section>
       <section aria-label="伝統的な作り方（日本語と中国語原文）"><h4>伝統的な作り方 <span class="h4__sub">日本語＋原文（${esc(langNote)}）</span></h4><ol class="steps">${r.steps.map((s) => `<li><p class="step__ja">${esc(s.ja)}</p><p class="step__zh" lang="${r.zh_lang}">${esc(s.zh)}</p></li>`).join('')}</ol></section>
       ${notes}
+      ${editionLine}
       ${source}
     </div></div></div>
   </article></li>`;
@@ -205,13 +234,13 @@ function renderResults() {
   const hasSel = state.selected.size > 0;
   if (!state.sortTouched) state.sort = hasSel ? 'match' : 'authenticity';
   $('#f-sort').value = state.sort;
-  const matched = sortResults(matchRecipes(state.recipes, state.selected, { macro: state.macro, cuisine: state.cuisine, category: state.course }), state.sort);
+  const matched = sortResults(matchRecipes(state.recipes, state.selected, { macro: state.macro, edition: state.edition, cuisine: state.cuisine, category: state.course, name: state.name }), state.sort);
   $('#result-count').textContent = `${matched.length} 件`;
   $('#match-note').textContent = hasSel
     ? '選んだ食材のどれかを使う料理を表示しています。一致率 = 手持ちの必須食材 ÷ 必須食材の総数。'
     : '食材を選ぶと、手持ちで作れる度合い（一致率）と不足食材が表示されます。';
   const status = $('#status');
-  if (!matched.length) status.innerHTML = '<strong>一致する料理が見つかりませんでした</strong>食材を減らすか、地域・地方料理・区分の絞り込みを解除してみてください。';
+  if (!matched.length) status.innerHTML = '<strong>一致する料理が見つかりませんでした</strong>食材を減らすか、地域・版・地方料理・区分・料理名の絞り込みを解除してみてください。';
   else status.innerHTML = '';
   $('#cards').innerHTML = matched.map((m) => cardHtml(m, hasSel)).join('');
 }
@@ -220,6 +249,7 @@ function renderAll() {
   renderSelected();
   renderBrowse();
   renderMacroTabs();
+  renderEditionTabs();
   fillFilters();
   renderResults();
   writeHash();
@@ -256,6 +286,19 @@ function bind() {
     renderAll();
     document.querySelector(`[data-macro="${state.macro}"]`)?.focus();
   });
+  $('#edition-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-edition]');
+    if (!b) return;
+    state.edition = b.dataset.edition;
+    renderAll();
+    document.querySelector(`.edition[data-edition="${state.edition}"]`)?.focus();
+  });
+  $('#f-name').value = state.name;
+  $('#f-name').addEventListener('input', (e) => {
+    if (e.isComposing) return; // wait for the IME to commit (kana input)
+    state.name = e.target.value; renderResults(); writeHash();
+  });
+  $('#f-name').addEventListener('compositionend', (e) => { state.name = e.target.value; renderResults(); writeHash(); });
   $('#f-cuisine').addEventListener('change', (e) => { state.cuisine = e.target.value; renderAll(); });
   $('#f-category').addEventListener('change', (e) => { state.course = e.target.value; renderAll(); });
   $('#f-sort').addEventListener('change', (e) => { state.sort = e.target.value; state.sortTouched = true; renderAll(); });
@@ -297,3 +340,8 @@ async function load() {
 }
 $('#status').textContent = '読み込み中…';
 load();
+
+// PWA: offline shell + data (sw.js is generated at build time; skipped on the Vite dev server)
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  addEventListener('load', () => { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => { /* unsupported context */ }); });
+}

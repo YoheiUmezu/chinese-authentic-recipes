@@ -16,7 +16,7 @@ export function cli(args, env = {}) {
 }
 /** A minimal valid collected-style source record. */
 export const goodRecord = (over = {}) => ({
-  slug: 'test-dish', title_ja: 'テスト料理', title_zh: '测试菜', zh_lang: 'zh-Hans', source_area: 'mainland',
+  slug: 'test-dish', title_ja: 'テストリョウリ（検証用の料理）', title_kana: 'テストリョウリ', title_zh: '测试菜', zh_lang: 'zh-Hans', source_area: 'mainland', edition: 'mainland',
   province: 'sichuan', cuisine: 'sichuan', category: 'recai', source_tier: 'reference',
   source_url: 'https://example.com/recipe', source_name: 'Test', text_zh: '传统川菜。',
   ingredients: [{ name: '豆腐', required: true, amount_label: '1块' }, { name: '花椒', required: true, amount_label: '1小匙' }],

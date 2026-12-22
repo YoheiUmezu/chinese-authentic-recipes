@@ -1,8 +1,9 @@
 // Extraction step: raw HTML → draft source record. Prefers schema.org JSON-LD Recipe, falls back to generic DOM heuristics.
-// Drafts have NO title_ja / steps[].ja / province / category: they need translation + review (LLM / Claude Code) before entering data/collected.
+// Drafts have NO title_ja / title_kana / steps[].ja / province / category: they need translation + review (LLM / Claude Code) before entering data/collected.
 import crypto from 'node:crypto';
 import * as cheerio from 'cheerio';
 import { scriptOf } from '../../web/src/fold.js';
+import { editionOfHost, hostOf } from '../../web/src/edition.js';
 
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -88,9 +89,11 @@ export function extractRecipeFromHtml(html, { url = '', source_name = '', source
     // Chinese titles have no ASCII slug: the draft gets a stable placeholder; the curator renames it to a pinyin kebab-case slug.
     slug: slugify(title) || `draft-${crypto.createHash('sha1').update(url || title).digest('hex').slice(0, 8)}`,
     title_zh: title,
-    title_ja: '',
+    title_ja: '', // "カタカナ読み（日本語の説明）" — docs/furigana.md
+    title_kana: '', // カタカナのみ（長音・中黒可）。空のまま data/collected に入れると validate が落とす
     zh_lang,
     source_area: area,
+    edition: editionOfHost(hostOf(url)), // null for unknown hosts: the curator must set it (validation rejects an undecidable edition)
     province: '',
     cuisine: null,
     category: '',

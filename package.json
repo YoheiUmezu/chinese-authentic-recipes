@@ -16,6 +16,8 @@
     "web:build": "vite build web",
     "web:dev": "vite web",
     "screenshots": "node scripts/screenshots.mjs",
+    "pwa:icons": "node scripts/make-icons.mjs",
+    "pwa:check": "node scripts/pwa-check.mjs",
     "all": "bash scripts/run-all.sh"
   },
   "dependencies": {

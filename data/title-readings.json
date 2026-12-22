@@ -1,0 +1,731 @@
+[
+  {
+    "id": "pekin-duck",
+    "kana": "ペキンダック",
+    "desc": "皮を香ばしく焼いた鴨を薄餅で包んで食べる北京の名菜",
+    "pinyin": "běi jīng kǎo yā",
+    "basis": "established",
+    "note": "「北京ダック」は日本で定着した呼称",
+    "slugs": [
+      "beijing-kaoya",
+      "beijing-kaoya-yiya-liangchi"
+    ]
+  },
+  {
+    "id": "zhajiangmian",
+    "kana": "ジャージャーメン",
+    "desc": "甘辛い肉味噌をのせた北京の和え麺",
+    "pinyin": "zhá jiàng miàn",
+    "basis": "established",
+    "note": "日本の中華料理店・料理書で「ジャージャー麺」",
+    "slugs": [
+      "zhajiang-mian",
+      "laobeijing-zhajiangmian",
+      "zhajiangmian-cn"
+    ]
+  },
+  {
+    "id": "cong-bao-yangrou",
+    "kana": "ツォンバオヤンロウ",
+    "desc": "羊肉とねぎを強火でさっと炒める山東の料理",
+    "pinyin": "cōng bào yáng ròu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "cong-bao-yangrou"
+    ]
+  },
+  {
+    "id": "tangcu-liyu",
+    "kana": "タンツーリーユイ",
+    "desc": "揚げた鯉に甘酢あんをかける山東の名菜",
+    "pinyin": "táng cù lǐ yú",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "tangcu-liyu",
+      "tang-cu-liyu-cn"
+    ]
+  },
+  {
+    "id": "guobaorou",
+    "kana": "グオバオロウ",
+    "desc": "衣をつけて揚げた豚肉に甘酢あんを絡める東北の料理",
+    "pinyin": "guō bāo ròu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "guobaorou"
+    ]
+  },
+  {
+    "id": "daoxiaomian",
+    "kana": "トウショウメン",
+    "desc": "生地の塊を包丁で削ぎ落として茹でる山西の麺",
+    "pinyin": "dāo xiāo miàn",
+    "basis": "established",
+    "note": "日本では「刀削麺（とうしょうめん）」",
+    "slugs": [
+      "daoxiaomian",
+      "shanxi-daoxiaomian-jiating"
+    ]
+  },
+  {
+    "id": "suancai-bairou",
+    "kana": "スワンツァイバイロウ",
+    "desc": "白菜の漬物と茹でた豚バラ肉を煮込む東北の料理",
+    "pinyin": "suān cài bái ròu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "suancai-bairou-cn"
+    ]
+  },
+  {
+    "id": "suancai-bairou-guo",
+    "kana": "スワンツァイバイロウグオ",
+    "desc": "白菜の漬物と豚バラ肉を煮る東北の鍋",
+    "pinyin": "suān cài bái ròu guō",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "dongbei-suancai-bairouguo"
+    ]
+  },
+  {
+    "id": "youtiao",
+    "kana": "ヨウティアオ",
+    "desc": "小麦粉の生地を棒状に揚げた朝食の揚げパン",
+    "pinyin": "yóu tiáo",
+    "basis": "established",
+    "note": "日本の料理サイトで「ヨウティアオ」（delishkitchen.tv）",
+    "slugs": [
+      "tianjin-youtiao"
+    ]
+  },
+  {
+    "id": "congshao-haishen",
+    "kana": "ツォンシャオハイシェン",
+    "desc": "なまこをねぎ油で煮込む山東の名菜",
+    "pinyin": "cōng shāo hǎi shēn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "congshao-haishen",
+      "cong-shao-haishen-cn"
+    ]
+  },
+  {
+    "id": "xiaoji-dun-mogu",
+    "kana": "シャオジードゥンモーグ",
+    "desc": "若鶏ときのこを煮込む東北の家庭料理",
+    "pinyin": "xiǎo jī dùn mó gu",
+    "basis": "phonetic",
+    "note": "蘑菇 gu は軽声",
+    "slugs": [
+      "xiaoji-dun-mogu",
+      "xiaoji-dun-mogu-cn"
+    ]
+  },
+  {
+    "id": "di-san-xian",
+    "kana": "ディーサンシェン",
+    "desc": "じゃがいも・なす・ピーマンを炒め煮にする東北の家庭料理",
+    "pinyin": "dì sān xiān",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "di-san-xian",
+      "di-san-xian-cn"
+    ]
+  },
+  {
+    "id": "oa-chian",
+    "kana": "オアチェン",
+    "desc": "牡蠣と青菜をいも粉の生地で焼き、甘辛いたれで食べる台湾の屋台料理",
+    "pinyin": "kē zǎi jiān（台湾語 ô-á-chian）",
+    "basis": "established",
+    "note": "台湾語由来の「オアチェン」が日本の紹介記事で一般的（普通話 kēzǎijiān は台湾でほぼ使われない）",
+    "slugs": [
+      "ke-zai-jian"
+    ]
+  },
+  {
+    "id": "hai-li-jian",
+    "kana": "ハイリージェン",
+    "desc": "牡蠣入りのさつま芋でんぷん生地を焼く福建の小吃",
+    "pinyin": "hǎi lì jiān",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "hai-li-jian-cn"
+    ]
+  },
+  {
+    "id": "dongpo-rou",
+    "kana": "トンポーロー",
+    "desc": "豚バラ肉を黄酒と醤油でじっくり煮込む角煮",
+    "pinyin": "dōng pō ròu",
+    "basis": "established",
+    "note": "日本で定着した「東坡肉（トンポーロー）」",
+    "slugs": [
+      "dong-po-rou",
+      "dong-po-rou-cn",
+      "dongpo-rou"
+    ]
+  },
+  {
+    "id": "lu-rou-fan",
+    "kana": "ルーローハン",
+    "desc": "甘辛く煮た豚肉をご飯にかける台湾の定番",
+    "pinyin": "lǔ ròu fàn（台湾語 lô-bah-png）",
+    "basis": "established",
+    "note": "日本で定着した「魯肉飯（ルーローハン）」",
+    "slugs": [
+      "lu-rou-fan",
+      "lurou-fan"
+    ]
+  },
+  {
+    "id": "hong-shao-niu-rou-mian",
+    "kana": "ホンシャオニューローメン",
+    "desc": "醤油味のスープで牛肉を煮込んだ台湾の麺",
+    "pinyin": "hóng shāo niú ròu miàn",
+    "basis": "established",
+    "note": "日本の旅行・グルメ記事で「ホンシャオニューローメン」（allabout.co.jp ほか）",
+    "slugs": [
+      "tai-shi-hong-shao-niu-rou-mian"
+    ]
+  },
+  {
+    "id": "san-bei-ji",
+    "kana": "サンベイジー",
+    "desc": "油・醤油・酒を同量ずつ加えて煮る鶏料理",
+    "pinyin": "sān bēi jī",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "san-bei-ji",
+      "san-bei-ji-cn"
+    ]
+  },
+  {
+    "id": "fo-tiao-qiang",
+    "kana": "フォーティャオチャン",
+    "desc": "干し貝柱や海鮮などを壺で長時間煮込む福建の宴席スープ",
+    "pinyin": "fó tiào qiáng",
+    "basis": "phonetic",
+    "note": "jisho.org に フォーティャオチァン の記載あり。広東語読み（ファッチューチョン）は採らず普通話",
+    "slugs": [
+      "fo-tiao-qiang",
+      "fo-tiao-qiang-cn"
+    ]
+  },
+  {
+    "id": "hong-shao-rou",
+    "kana": "ホンシャオロウ",
+    "desc": "豚バラ肉を醤油と砂糖で甘辛く煮る角煮",
+    "pinyin": "hóng shāo ròu",
+    "basis": "established",
+    "note": "日本で「紅焼肉（ホンシャオロウ）」",
+    "slugs": [
+      "hong-shao-rou",
+      "benbang-hongshaorou-cn",
+      "shanghai-hongshaorou"
+    ]
+  },
+  {
+    "id": "mao-shi-hong-shao-rou",
+    "kana": "マオシーホンシャオロウ",
+    "desc": "湖南の毛氏流で作る豚バラの角煮",
+    "pinyin": "máo shì hóng shāo ròu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "mao-shi-hongshao-rou",
+      "mao-shi-hongshao-rou-cn",
+      "hunan-hongshaorou"
+    ]
+  },
+  {
+    "id": "hong-shao-shizitou",
+    "kana": "ホンシャオシーズトウ",
+    "desc": "大きな肉団子を醤油で煮込む淮揚の名菜",
+    "pinyin": "hóng shāo shī zi tóu",
+    "basis": "established",
+    "note": "「獅子頭」は日本のレシピサイトで「シーズトウ」（macaro-ni.jp）",
+    "slugs": [
+      "hong-shao-shi-zi-tou",
+      "hongshao-shizitou-cn"
+    ]
+  },
+  {
+    "id": "qingdun-shizitou",
+    "kana": "チンドゥンシーズトウ",
+    "desc": "大きな肉団子を澄んだスープでやわらかく煮る淮揚の名菜",
+    "pinyin": "qīng dùn shī zi tóu",
+    "basis": "established",
+    "note": "同上（シーズトウ）",
+    "slugs": [
+      "qingdun-shizitou"
+    ]
+  },
+  {
+    "id": "xihu-cuyu",
+    "kana": "シーフーツーユイ",
+    "desc": "茹でた草魚に甘酢あんをかける杭州の名菜",
+    "pinyin": "xī hú cù yú",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "xi-hu-cu-yu",
+      "xi-hu-cu-yu-cn",
+      "xihu-cuyu"
+    ]
+  },
+  {
+    "id": "re-gan-mian",
+    "kana": "レッカンミェン",
+    "desc": "胡麻だれで和える武漢の汁なし麺",
+    "pinyin": "rè gān miàn",
+    "basis": "established",
+    "note": "日本のグルメ記事で「熱乾麵（レッカンミェン）」（serai.jp）",
+    "slugs": [
+      "re-gan-mian",
+      "re-gan-mian-cn"
+    ]
+  },
+  {
+    "id": "meicai-kourou",
+    "kana": "メイツァイコウロウ",
+    "desc": "梅干菜と豚バラ肉を重ねて蒸し煮にする料理",
+    "pinyin": "méi cài kòu ròu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "meicai-kourou-zj-cn",
+      "meicai-kourou"
+    ]
+  },
+  {
+    "id": "jingjiang-rousi",
+    "kana": "ジンジャンロウスー",
+    "desc": "豚肉の細切りを甜麺醤で炒め、湯葉で包んで食べる北京の料理",
+    "pinyin": "jīng jiàng ròu sī",
+    "basis": "phonetic",
+    "note": "Wikipedia 英語版のピンイン jīngjiàng ròusī に拠る",
+    "slugs": [
+      "jingjiang-rousi-cn"
+    ]
+  },
+  {
+    "id": "kejia-niang-doufu",
+    "kana": "クージャーニャンドウフ",
+    "desc": "豆腐に肉あんを詰めて煮る客家の料理",
+    "pinyin": "kè jiā niàng dòu fu",
+    "basis": "phonetic",
+    "note": "客家 kè は「クー」で表記",
+    "slugs": [
+      "kejia-niang-doufu-cn"
+    ]
+  },
+  {
+    "id": "kejia-jian-niang-doufu",
+    "kana": "クージャージェンニャンドウフ",
+    "desc": "豆腐に肉あんを詰めて焼く客家の料理",
+    "pinyin": "kè jiā jiān niàng dòu fu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "kejia-jian-niang-doufu"
+    ]
+  },
+  {
+    "id": "kejia-xiaochao",
+    "kana": "クージャーシャオチャオ",
+    "desc": "干しイカと豆腐干などを炒める客家の炒め物",
+    "pinyin": "kè jiā xiǎo chǎo",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "kejia-xiaochao"
+    ]
+  },
+  {
+    "id": "fucai-men-doufu",
+    "kana": "フーツァイメンドウフ",
+    "desc": "客家の漬け菜と豆腐をじっくり煮る料理",
+    "pinyin": "fú cài mèn dòu fu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "fucai-men-doufu"
+    ]
+  },
+  {
+    "id": "chizhi-zheng-yu",
+    "kana": "チージージョンユイ",
+    "desc": "魚に豆豉だれをのせて蒸す広東の蒸し魚",
+    "pinyin": "chǐ zhī zhēng yú",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "chi-zhi-zheng-yu-cn"
+    ]
+  },
+  {
+    "id": "chizhi-zheng-changyu",
+    "kana": "チージージョンチャンユイ",
+    "desc": "マナガツオに豆豉だれをのせて蒸す料理",
+    "pinyin": "chǐ zhī zhēng chāng yú",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "chizhi-zheng-changyu"
+    ]
+  },
+  {
+    "id": "chenpi-zheng-liyu",
+    "kana": "チェンピーチンジョンリーユイ",
+    "desc": "陳皮の香りをきかせて魚を蒸す料理",
+    "pinyin": "chén pí qīng zhēng lì yú",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "chenpi-zheng-liyu"
+    ]
+  },
+  {
+    "id": "gan-chao-niu-he",
+    "kana": "ガンチャオニウホー",
+    "desc": "牛肉と幅広の米麺を強火で炒める広東の焼きそば",
+    "pinyin": "gān chǎo niú hé",
+    "basis": "phonetic",
+    "note": "広東語読みの定着は確認できず（普通話で表記）",
+    "slugs": [
+      "gan-chao-niu-he",
+      "gan-chao-niu-he-cn"
+    ]
+  },
+  {
+    "id": "luobo-gao",
+    "kana": "ルオボガオ",
+    "desc": "大根入りの米粉の蒸し餅を焼いた飲茶の点心",
+    "pinyin": "luó bo gāo",
+    "basis": "phonetic",
+    "note": "広東語読み（ローバッコー系）は表記が揺れており確認できず",
+    "slugs": [
+      "luobo-gao",
+      "luobo-gao-cn"
+    ]
+  },
+  {
+    "id": "gu-lu-rou",
+    "kana": "グールーロウ",
+    "desc": "揚げた豚肉に甘酢あんを絡める広東の酢豚",
+    "pinyin": "gū lū ròu",
+    "basis": "phonetic",
+    "note": "日本語の読みは資料で確認できず（ピンインから表記）",
+    "slugs": [
+      "gu-lu-rou",
+      "gu-lu-rou-cn"
+    ]
+  },
+  {
+    "id": "chi-you-ji",
+    "kana": "チーヨウジー",
+    "desc": "醤油だれで煮込む広東風の鶏料理",
+    "pinyin": "chǐ yóu jī",
+    "basis": "phonetic",
+    "note": "広東語読み（シーヤウガイ）は日本語資料で確認できず",
+    "slugs": [
+      "chi-you-ji",
+      "chi-you-ji-cn"
+    ]
+  },
+  {
+    "id": "bai-qie-ji",
+    "kana": "パイチエジー",
+    "desc": "茹でた鶏を氷水で締め、薬味だれで食べる広東の鶏料理",
+    "pinyin": "bái qiē jī",
+    "basis": "phonetic",
+    "note": "日本語カタカナの定着は確認できず",
+    "slugs": [
+      "bai-qie-ji",
+      "baiqie-ji",
+      "bai-qie-ji-cn"
+    ]
+  },
+  {
+    "id": "chang-fen",
+    "kana": "チョンファン",
+    "desc": "米粉の生地を薄く蒸して巻いた広東の点心",
+    "pinyin": "cháng fěn（広東語 coeng4 fan2）",
+    "basis": "established",
+    "note": "日本のグルメ記事で広東語由来の「腸粉（チョンファン）」（mapple.net / macaro-ni.jp）",
+    "slugs": [
+      "chang-fen",
+      "chang-fen-cn"
+    ]
+  },
+  {
+    "id": "la-wei-bao-zai-fan",
+    "kana": "ラーウェイバオザイファン",
+    "desc": "中華ソーセージなどをのせて炊く広東の土鍋ご飯",
+    "pinyin": "là wèi bāo zǎi fàn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "la-wei-bao-zai-fan",
+      "la-wei-bao-zai-fan-cn"
+    ]
+  },
+  {
+    "id": "bao-zai-fan",
+    "kana": "バオザイファン",
+    "desc": "小さな土鍋で炊き、おこげまで楽しむ広東のご飯",
+    "pinyin": "bāo zǎi fàn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "bao-zai-fan"
+    ]
+  },
+  {
+    "id": "duojiao-yutou",
+    "kana": "ドゥオジャオユイトウ",
+    "desc": "魚の頭に刻み唐辛子をのせて蒸す湖南の名菜",
+    "pinyin": "duò jiāo yú tóu",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "duojiao-yutou",
+      "duojiao-yutou-cn"
+    ]
+  },
+  {
+    "id": "cha-shao",
+    "kana": "チャーシュー",
+    "desc": "蜜だれを塗って焼き上げる香港式の焼き豚",
+    "pinyin": "chā shāo（広東語 caa1 siu1）",
+    "basis": "established",
+    "note": "日本で定着した「叉焼（チャーシュー）」",
+    "slugs": [
+      "cha-shao"
+    ]
+  },
+  {
+    "id": "dongguayimi-laoya-tang",
+    "kana": "ドングアイーミーラオヤータン",
+    "desc": "冬瓜とハトムギを入れて煮込む滋養の鴨スープ",
+    "pinyin": "dōng guā yì mǐ lǎo yā tāng",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "dongguayimi-laoya-tang"
+    ]
+  },
+  {
+    "id": "yuxiang-rousi",
+    "kana": "ユイシャンロースー",
+    "desc": "豚肉の細切りを魚香ソースで炒める四川料理",
+    "pinyin": "yú xiāng ròu sī",
+    "basis": "established",
+    "note": "日本で「魚香肉絲（ユイシャンロースー）」。肉絲は青椒肉絲（チンジャオロース）と同じ表記",
+    "slugs": [
+      "yuxiang-rousi-cn",
+      "yuxiang-rousi-tw"
+    ]
+  },
+  {
+    "id": "gongbao-jiding",
+    "kana": "クンパオチーディン",
+    "desc": "鶏肉の角切りを唐辛子・花椒・ピーナッツと炒める四川料理",
+    "pinyin": "gōng bǎo jī dīng",
+    "basis": "established",
+    "note": "日本の料理書で「宮保鶏丁（クンパオチーディン）」。ゴンバオ等の揺れあり（ja.wikibooks.org）",
+    "slugs": [
+      "gongbao-jiding",
+      "gongbao-jiding-cn",
+      "gongbao-jiding-tw"
+    ]
+  },
+  {
+    "id": "mapo-doufu",
+    "kana": "マーボードウフ",
+    "desc": "豆腐とひき肉を唐辛子と花椒で煮込む四川の名菜",
+    "pinyin": "má pó dòu fu",
+    "basis": "established",
+    "note": "日本で定着（指定）",
+    "slugs": [
+      "mapo-doufu",
+      "mapo-doufu-cn",
+      "mapo-doufu-tw"
+    ]
+  },
+  {
+    "id": "huiguorou",
+    "kana": "ホイコーロー",
+    "desc": "茹でた豚肉を薄切りにして甜麺醤などで炒める四川料理",
+    "pinyin": "huí guō ròu",
+    "basis": "established",
+    "note": "日本で定着（指定）",
+    "slugs": [
+      "huiguorou",
+      "huiguorou-cn",
+      "huiguorou-tw"
+    ]
+  },
+  {
+    "id": "shuizhu-niurou",
+    "kana": "シュイジューニューロー",
+    "desc": "牛肉と野菜を唐辛子・花椒の油で煮る四川料理",
+    "pinyin": "shuǐ zhǔ niú ròu",
+    "basis": "established",
+    "note": "日本のレシピ・解説で「シュイジューニューロー」（dic.nicovideo.jp ほか）",
+    "slugs": [
+      "shuizhu-niurou",
+      "shuizhu-niurou-cn"
+    ]
+  },
+  {
+    "id": "mao-xue-wang",
+    "kana": "マオシュエワン",
+    "desc": "鴨血などの具を辛いスープで煮る重慶の鍋料理",
+    "pinyin": "máo xuè wàng",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "mao-xue-wang",
+      "mao-xue-wang-cn"
+    ]
+  },
+  {
+    "id": "koushui-ji",
+    "kana": "ヨダレドリ",
+    "desc": "茹でた鶏に辛くて酸っぱいたれをかける四川の冷菜",
+    "pinyin": "kǒu shuǐ jī",
+    "basis": "established",
+    "note": "日本では「よだれ鶏」（delishkitchen.tv ほか）。普通話読みは コウシュイジー",
+    "slugs": [
+      "koushui-ji",
+      "koushui-ji-cn"
+    ]
+  },
+  {
+    "id": "chongqing-xiaomian",
+    "kana": "チョンチンシャオミェン",
+    "desc": "唐辛子と花椒を効かせた重慶の麺",
+    "pinyin": "chóng qìng xiǎo miàn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "chongqing-xiaomian",
+      "chongqing-xiaomian-cn"
+    ]
+  },
+  {
+    "id": "fuqi-feipian",
+    "kana": "フーチーフェイピェン",
+    "desc": "牛肉と牛もつを辛いたれで和える成都の冷菜",
+    "pinyin": "fū qī fèi piàn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "fuqi-feipian",
+      "fuqi-feipian-cn"
+    ]
+  },
+  {
+    "id": "dapanji",
+    "kana": "ダーパンジー",
+    "desc": "鶏肉とじゃがいもを辛く煮て太麺と食べる新疆の大皿料理",
+    "pinyin": "dà pán jī",
+    "basis": "established",
+    "note": "日本語記事で「大盤鶏（ダーパンジー）」（wanderinchina.com）",
+    "slugs": [
+      "xinjiang-dapanji",
+      "dapanji-cn"
+    ]
+  },
+  {
+    "id": "yangrou-paomo",
+    "kana": "ヤンロウパオモー",
+    "desc": "羊のスープにちぎった餅を浸して食べる西安の名物",
+    "pinyin": "yáng ròu pào mó",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "yangrou-paomo",
+      "yangrou-paomo-cn"
+    ]
+  },
+  {
+    "id": "guoqiao-mixian",
+    "kana": "グオチャオミーシェン",
+    "desc": "熱いスープに具を入れて食べる雲南の米線",
+    "pinyin": "guò qiáo mǐ xiàn",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "guoqiao-mixian-cn"
+    ]
+  },
+  {
+    "id": "dandanmian",
+    "kana": "タンタンメン",
+    "desc": "辣油とごまだれ、ひき肉を合わせた四川の麺",
+    "pinyin": "dàn dan miàn",
+    "basis": "established",
+    "note": "日本で定着（指定）",
+    "slugs": [
+      "dandan-mian",
+      "dandan-mian-cn",
+      "dandan-mian-hk"
+    ]
+  },
+  {
+    "id": "roujiamo",
+    "kana": "ロージャーモー",
+    "desc": "煮込んだ豚肉を平たいパンに挟む陝西の軽食",
+    "pinyin": "ròu jiā mó",
+    "basis": "established",
+    "note": "日本の紹介記事で「ロージャーモー（肉夹馍）」（gdm.or.jp）",
+    "slugs": [
+      "roujiamo"
+    ]
+  },
+  {
+    "id": "paigu-outang",
+    "kana": "パイグーオウタン",
+    "desc": "豚のスペアリブとれんこんを煮込んだ滋味深いスープ",
+    "pinyin": "pái gǔ ǒu tāng",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "paigu-ou-tang"
+    ]
+  },
+  {
+    "id": "shao-bai",
+    "kana": "チョンチンシャオバイ",
+    "desc": "漬け菜と豚バラ肉を重ねて蒸す重慶の宴席料理",
+    "pinyin": "shāo bái",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "shao-bai-cn"
+    ]
+  },
+  {
+    "id": "su-shao-e",
+    "kana": "スーシャオオー",
+    "desc": "湯葉を鵞鳥に見立てた精進の煮込み",
+    "pinyin": "sù shāo é",
+    "basis": "phonetic",
+    "note": "",
+    "slugs": [
+      "su-shao-e"
+    ]
+  }
+]

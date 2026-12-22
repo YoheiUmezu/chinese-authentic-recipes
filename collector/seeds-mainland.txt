@@ -1,0 +1,499 @@
+# mainland-China seeds (one-off, 2026-12-23). Candidates from web search; not fetched before the US VPN run.
+#! source=广东省人民政府 gd.gov.cn tier=editorial
+# 咕噜肉 (south)
+https://www.gd.gov.cn/zjgd/lnms/gzms/content/post_111587.html
+#! source=泉州市人民政府 quanzhou.gov.cn tier=editorial
+# 蚵仔煎 闽南 海蛎煎 (east)
+http://www.quanzhou.gov.cn/qzitp/interface/download/download.action?appFile=AD2025062309164065.pdf
+#! source=美食天下 meishichina.com tier=blog
+# 北京烤鸭 (north)
+https://home.meishichina.com/space-578028-do-blog-id-313207.html
+#! source=下厨房 xiachufang.com tier=blog
+# 山西刀削面 (north)
+https://m.xiachufang.com/recipe/103847678/
+#! source=豆果美食 douguo.com tier=blog
+# 北京烤鸭 (north)
+https://www.douguo.com/cookbook/192218.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 北京烤鸭 (north)
+https://baike.baidu.com/item/%E5%8C%97%E4%BA%AC%E7%83%A4%E9%B4%A8/664769
+#! source=美食天下 meishichina.com tier=blog
+# 葱烧海参 (north)
+https://home.meishichina.com/space-96059-do-blog-id-198012.html
+#! source=下厨房 xiachufang.com tier=blog
+# 天津油条 (north)
+https://m.xiachufang.com/recipe/106014823/
+#! source=豆果美食 douguo.com tier=blog
+# 北京烤鸭 (north)
+https://www.douguo.com/cookbook/1237169.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 葱烧海参 (north)
+https://baike.baidu.com/item/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/961016
+#! source=美食天下 meishichina.com tier=blog
+# 地三鲜 (north)
+https://home.meishichina.com/recipe-425053.html
+#! source=下厨房 xiachufang.com tier=blog
+# 白切鸡 (south)
+https://m.xiachufang.com/recipe/102752773/
+#! source=豆果美食 douguo.com tier=blog
+# 葱烧海参 (north)
+https://www.douguo.com/cookbook/1056677.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 地三鲜 (north)
+https://baike.baidu.com/item/%E5%9C%B0%E4%B8%89%E9%B2%9C/32207
+#! source=美食天下 meishichina.com tier=blog
+# 京酱肉丝 (north)
+https://home.meishichina.com/space-96059-do-blog-id-82978.html
+#! source=下厨房 xiachufang.com tier=blog
+# 清蒸鱼 广东 (south)
+https://m.xiachufang.com/recipe/104258648/
+#! source=豆果美食 douguo.com tier=blog
+# 葱烧海参 (north)
+https://www.douguo.com/cookbook/2305602.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 山西刀削面 (north)
+https://baike.baidu.com/item/%E5%88%80%E5%89%8A%E9%9D%A2/580074
+#! source=美食天下 meishichina.com tier=blog
+# 糖醋鲤鱼 (north)
+https://m.meishichina.com/recipe/275770/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉油鸡 (south)
+https://m.xiachufang.com/recipe/103505277/
+#! source=豆果美食 douguo.com tier=blog
+# 地三鲜 (north)
+https://www.douguo.com/cookbook/2413261.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 白切鸡 (south)
+https://baike.baidu.com/item/%E6%BB%91%E5%AB%A9%E7%99%BD%E5%88%87%E9%B8%A1/5681579
+#! source=美食天下 meishichina.com tier=blog
+# 白切鸡 (south)
+https://m.meishichina.com/recipe/300547/
+#! source=下厨房 xiachufang.com tier=blog
+# 豉汁蒸鱼 (south)
+https://m.xiachufang.com/recipe/107596088/
+#! source=豆果美食 douguo.com tier=blog
+# 地三鲜 (north)
+https://www.douguo.com/cookbook/3065947.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 清蒸鱼 广东 (south)
+https://baike.baidu.com/item/%E5%B9%BF%E5%BC%8F%E8%92%B8%E9%B1%BC/1757299
+#! source=美食天下 meishichina.com tier=blog
+# 广式肠粉 (south)
+https://m.meishichina.com/recipe/560516/
+#! source=下厨房 xiachufang.com tier=blog
+# 干炒牛河 (south)
+https://www.xiachufang.com/recipe/102189089/
+#! source=豆果美食 douguo.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://www.douguo.com/cookbook/1523578.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 豉油鸡 (south)
+https://baike.baidu.com/item/%E8%B1%89%E6%B2%B9%E9%9B%9E/4432593
+#! source=美食天下 meishichina.com tier=blog
+# 清蒸鱼 广东 (south)
+https://www.meishichina.com/Eat/RMenu/201007/84978.html
+#! source=下厨房 xiachufang.com tier=blog
+# 萝卜糕 (south)
+https://m.xiachufang.com/recipe/184994/
+#! source=豆果美食 douguo.com tier=blog
+# 东北酸菜白肉锅 (north)
+https://www.douguo.com/cookbook/81256.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 豉汁蒸鱼 (south)
+https://baike.baidu.com/item/%E8%B1%89%E6%B1%81%E8%92%B8%E9%B1%BC/3174315
+#! source=美食天下 meishichina.com tier=blog
+# 豉汁蒸鱼 (south)
+https://home.meishichina.com/space-1926811-do-blog-id-387261.html
+#! source=下厨房 xiachufang.com tier=blog
+# 广式叉烧 (south)
+https://m.xiachufang.com/recipe/107153208/
+#! source=豆果美食 douguo.com tier=blog
+# 老北京炸酱面 (north)
+https://www.douguo.com/cookbook/3147338.html?f=www
+#! source=百度百科 baike.baidu.com tier=blog
+# 咕噜肉 (south)
+https://baike.baidu.com/item/%E5%92%95%E5%9A%95%E8%82%89/979746
+#! source=美食天下 meishichina.com tier=blog
+# 干炒牛河 (south)
+https://home.meishichina.com/space-201900-do-blog-id-289092.html
+#! source=下厨房 xiachufang.com tier=blog
+# 重庆小面 (west)
+https://m.xiachufang.com/recipe/104642500/
+#! source=豆果美食 douguo.com tier=blog
+# 老北京炸酱面 (north)
+https://www.douguo.com/cookbook/2411099.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 腊味煲仔饭 (south)
+https://baike.baidu.com/item/%E8%85%8A%E5%91%B3%E7%85%B2%E4%BB%94%E9%A5%AD/3570399
+#! source=美食天下 meishichina.com tier=blog
+# 咕噜肉 (south)
+https://home.meishichina.com/space-1392-do-blog-id-239935.html
+#! source=下厨房 xiachufang.com tier=blog
+# 担担面 (west)
+https://m.xiachufang.com/recipe/107648659/
+#! source=豆果美食 douguo.com tier=blog
+# 山西刀削面 (north)
+https://www.douguo.com/cookbook/2442589.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 梅菜扣肉 (south)
+https://baike.baidu.com/item/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/347632
+#! source=美食天下 meishichina.com tier=blog
+# 腊味煲仔饭 (south)
+https://m.meishichina.com/recipe/362487/
+#! source=下厨房 xiachufang.com tier=blog
+# 夫妻肺片 (west)
+https://m.xiachufang.com/recipe/104139849/
+#! source=豆果美食 douguo.com tier=blog
+# 天津油条 (north)
+https://www.douguo.com/cookbook/3114807.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 剁椒鱼头 (south)
+https://baike.baidu.com/item/%E5%89%81%E6%A4%92%E9%AD%9A%E9%A0%AD/1171373
+#! source=美食天下 meishichina.com tier=blog
+# 毛氏红烧肉 (south)
+https://home.meishichina.com/recipe-30999.html
+#! source=下厨房 xiachufang.com tier=blog
+# 宫保鸡丁 (west)
+https://www.xiachufang.com/recipe/102884601/
+#! source=豆果美食 douguo.com tier=blog
+# 天津油条 (north)
+https://www.douguo.com/cookbook/1646462.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 重庆小面 (west)
+https://baike.baidu.com/item/%E9%87%8D%E5%BA%86%E5%B0%8F%E9%9D%A2/2949818
+#! source=美食天下 meishichina.com tier=blog
+# 剁椒鱼头 (south)
+https://m.meishichina.com/recipe/290301/
+#! source=下厨房 xiachufang.com tier=blog
+# 麻婆豆腐 (west)
+https://m.xiachufang.com/recipe/134288/
+#! source=豆果美食 douguo.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://www.douguo.com/cookbook/1477970.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 担担面 (west)
+https://baike.baidu.com/item/%E5%9B%9B%E5%B7%9D%E6%8B%85%E6%8B%85%E9%9D%A2/2014548
+#! source=美食天下 meishichina.com tier=blog
+# 广式叉烧 (south)
+https://home.meishichina.com/space-664005-do-blog-id-599130.html
+#! source=下厨房 xiachufang.com tier=blog
+# 水煮牛肉 (west)
+https://m.xiachufang.com/recipe/1052133/
+#! source=豆果美食 douguo.com tier=blog
+# 小鸡炖蘑菇 (north)
+https://www.douguo.com/cookbook/773943.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 夫妻肺片 (west)
+https://baike.baidu.com/item/%E5%A4%AB%E5%A6%BB%E8%82%BA%E7%89%87
+#! source=美食天下 meishichina.com tier=blog
+# 担担面 (west)
+https://home.meishichina.com/recipe-72094.html
+#! source=下厨房 xiachufang.com tier=blog
+# 新疆大盘鸡 (west)
+https://m.xiachufang.com/recipe/103792180/
+#! source=豆果美食 douguo.com tier=blog
+# 京酱肉丝 (north)
+https://www.douguo.com/cookbook/1262066.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 宫保鸡丁 (west)
+https://baike.baidu.com/item/%E5%AE%AE%E4%BF%9D%E9%9B%9E%E4%B8%81/1570
+#! source=美食天下 meishichina.com tier=blog
+# 夫妻肺片 (west)
+https://www.meishichina.com/Eat/RMenu/200908/66660.html
+#! source=下厨房 xiachufang.com tier=blog
+# 东坡肉 (east)
+https://m.xiachufang.com/recipe/107641606/
+#! source=豆果美食 douguo.com tier=blog
+# 京酱肉丝 (north)
+https://www.douguo.com/cookbook/1228441.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 回锅肉 (west)
+https://baike.baidu.com/item/%E5%9B%9E%E9%8D%8B%E8%82%89/254670
+#! source=美食天下 meishichina.com tier=blog
+# 宫保鸡丁 (west)
+https://home.meishichina.com/recipe-23212.html
+#! source=下厨房 xiachufang.com tier=blog
+# 本帮红烧肉 (east)
+https://m.xiachufang.com/recipe/102891789/
+#! source=豆果美食 douguo.com tier=blog
+# 糖醋鲤鱼 (north)
+https://www.douguo.com/cookbook/3358209.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 新疆大盘鸡 (west)
+https://baike.baidu.com/item/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1/245636
+#! source=美食天下 meishichina.com tier=blog
+# 口水鸡 (west)
+https://home.meishichina.com/space-24171-do-blog-id-199469.html
+#! source=下厨房 xiachufang.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://www.xiachufang.com/recipe/100442158/
+#! source=豆果美食 douguo.com tier=blog
+# 糖醋鲤鱼 (north)
+https://www.douguo.com/cookbook/2330106.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 羊肉泡馍 (west)
+https://baike.baidu.com/item/%E7%BE%8A%E8%82%89%E6%B3%A1%E9%A6%8D/635061
+#! source=美食天下 meishichina.com tier=blog
+# 毛血旺 (west)
+https://home.meishichina.com/recipe-27139.html
+#! source=下厨房 xiachufang.com tier=blog
+# 热干面 (east)
+https://m.xiachufang.com/recipe/100248163/
+#! source=豆果美食 douguo.com tier=blog
+# 白切鸡 (south)
+https://www.douguo.com/cookbook/1505288.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 过桥米线 (west)
+https://baike.baidu.com/item/%E8%BF%87%E6%A1%A5%E7%B1%B3%E7%BA%BF/120893
+#! source=美食天下 meishichina.com tier=blog
+# 麻婆豆腐 (west)
+https://home.meishichina.com/recipe-401638.html
+#! source=下厨房 xiachufang.com tier=blog
+# 西湖醋鱼 (east)
+https://m.xiachufang.com/recipe/105888446/
+#! source=豆果美食 douguo.com tier=blog
+# 白切鸡 (south)
+https://www.douguo.com/cookbook/2056116.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 佛跳墙 (east)
+https://baike.baidu.com/item/%E4%BD%9B%E8%B7%B3%E7%89%86/18853
+#! source=美食天下 meishichina.com tier=blog
+# 水煮牛肉 (west)
+https://m.meishichina.com/recipe/160576/
+#! source=豆果美食 douguo.com tier=blog
+# 广式肠粉 (south)
+https://www.douguo.com/cookbook/2456852.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 本帮红烧肉 (east)
+https://baike.baidu.com/item/%E6%9C%AC%E5%B8%AE%E7%BA%A2%E7%83%A7%E8%82%89/8230421
+#! source=美食天下 meishichina.com tier=blog
+# 鱼香肉丝 (west)
+https://www.meishichina.com/Eat/RMenu/201311/117030.html
+#! source=豆果美食 douguo.com tier=blog
+# 广式肠粉 (south)
+https://www.douguo.com/cookbook/2449227.html
+#! source=百度百科 baike.baidu.com tier=blog
+# 红烧狮子头 (east)
+https://baike.baidu.com/item/%E7%BA%A2%E7%83%A7%E7%8B%AE%E5%AD%90%E5%A4%B4/1652307
+#! source=美食天下 meishichina.com tier=blog
+# 新疆大盘鸡 (west)
+https://home.meishichina.com/recipe-254327.html
+#! source=豆果美食 douguo.com tier=blog
+# 清蒸鱼 广东 (south)
+https://www.douguo.com/cookbook/1649544.html
+#! source=美食天下 meishichina.com tier=blog
+# 羊肉泡馍 (west)
+https://m.meishichina.com/recipe/216101/
+#! source=豆果美食 douguo.com tier=blog
+# 豉油鸡 (south)
+https://www.douguo.com/cookbook/1717008.html
+#! source=美食天下 meishichina.com tier=blog
+# 东坡肉 (east)
+https://www.meishichina.com/Eat/RMenu/201202/105297.html
+#! source=豆果美食 douguo.com tier=blog
+# 豉油鸡 (south)
+https://www.douguo.com/cookbook/2517147.html
+#! source=美食天下 meishichina.com tier=blog
+# 本帮红烧肉 (east)
+https://home.meishichina.com/recipe-160581.html
+#! source=豆果美食 douguo.com tier=blog
+# 豉汁蒸鱼 (south)
+https://www.douguo.com/cookbook/2382154.html
+#! source=美食天下 meishichina.com tier=blog
+# 红烧狮子头 (east)
+https://m.meishichina.com/recipe/248730/
+#! source=豆果美食 douguo.com tier=blog
+# 豉汁蒸鱼 (south)
+https://www.douguo.com/cookbook/2365261.html
+#! source=美食天下 meishichina.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://m.meishichina.com/recipe/22170/
+#! source=豆果美食 douguo.com tier=blog
+# 干炒牛河 (south)
+https://www.douguo.com/cookbook/1363244.html
+#! source=美食天下 meishichina.com tier=blog
+# 热干面 (east)
+https://home.meishichina.com/space-272949-do-blog-id-358964.html
+#! source=豆果美食 douguo.com tier=blog
+# 干炒牛河 (south)
+https://www.douguo.com/cookbook/194497.html
+#! source=美食天下 meishichina.com tier=blog
+# 三杯鸡 (east)
+https://home.meishichina.com/recipe-64330.html
+#! source=豆果美食 douguo.com tier=blog
+# 咕噜肉 (south)
+https://www.douguo.com/cookbook/2486382.html
+#! source=美食天下 meishichina.com tier=blog
+# 西湖醋鱼 (east)
+https://home.meishichina.com/recipe-92272.html
+#! source=豆果美食 douguo.com tier=blog
+# 咕噜肉 (south)
+https://www.douguo.com/cookbook/1215450.html
+#! source=豆果美食 douguo.com tier=blog
+# 客家酿豆腐 (south)
+https://www.douguo.com/cookbook/2357013.html
+#! source=豆果美食 douguo.com tier=blog
+# 客家酿豆腐 (south)
+https://www.douguo.com/cookbook/1186740.html
+#! source=豆果美食 douguo.com tier=blog
+# 腊味煲仔饭 (south)
+https://www.douguo.com/cookbook/3355447.html
+#! source=豆果美食 douguo.com tier=blog
+# 腊味煲仔饭 (south)
+https://www.douguo.com/cookbook/1461777.html
+#! source=豆果美食 douguo.com tier=blog
+# 萝卜糕 (south)
+https://www.douguo.com/cookbook/1632966.html
+#! source=豆果美食 douguo.com tier=blog
+# 萝卜糕 (south)
+https://www.douguo.com/cookbook/1718442.html
+#! source=豆果美食 douguo.com tier=blog
+# 毛氏红烧肉 (south)
+https://www.douguo.com/cookbook/2410652.html?f=www
+#! source=豆果美食 douguo.com tier=blog
+# 毛氏红烧肉 (south)
+https://www.douguo.com/cookbook/3093386.html
+#! source=豆果美食 douguo.com tier=blog
+# 梅菜扣肉 (south)
+https://www.douguo.com/cookbook/1665051.html
+#! source=豆果美食 douguo.com tier=blog
+# 梅菜扣肉 (south)
+https://www.douguo.com/cookbook/2305270.html
+#! source=豆果美食 douguo.com tier=blog
+# 剁椒鱼头 (south)
+https://www.douguo.com/cookbook/1415929.html
+#! source=豆果美食 douguo.com tier=blog
+# 剁椒鱼头 (south)
+https://www.douguo.com/cookbook/2435472.html
+#! source=豆果美食 douguo.com tier=blog
+# 广式叉烧 (south)
+https://www.douguo.com/cookbook/1610911.html
+#! source=豆果美食 douguo.com tier=blog
+# 广式叉烧 (south)
+https://www.douguo.com/cookbook/1617243.html
+#! source=豆果美食 douguo.com tier=blog
+# 重庆小面 (west)
+https://www.douguo.com/cookbook/2490028.html
+#! source=豆果美食 douguo.com tier=blog
+# 重庆小面 (west)
+https://www.douguo.com/cookbook/2334782.html
+#! source=豆果美食 douguo.com tier=blog
+# 担担面 (west)
+http://www.douguo.com/cookbook/1589311.html
+#! source=豆果美食 douguo.com tier=blog
+# 担担面 (west)
+https://www.douguo.com/cookbook/1229268.html
+#! source=豆果美食 douguo.com tier=blog
+# 夫妻肺片 (west)
+https://www.douguo.com/cookbook/1399811.html
+#! source=豆果美食 douguo.com tier=blog
+# 夫妻肺片 (west)
+https://www.douguo.com/cookbook/2075533.html
+#! source=豆果美食 douguo.com tier=blog
+# 宫保鸡丁 (west)
+https://www.douguo.com/cookbook/1724938.html
+#! source=豆果美食 douguo.com tier=blog
+# 宫保鸡丁 (west)
+https://www.douguo.com/cookbook/1460814.html
+#! source=豆果美食 douguo.com tier=blog
+# 回锅肉 (west)
+https://www.douguo.com/cookbook/205015.html
+#! source=豆果美食 douguo.com tier=blog
+# 回锅肉 (west)
+https://www.douguo.com/cookbook/3062501.html?f=www
+#! source=豆果美食 douguo.com tier=blog
+# 口水鸡 (west)
+https://www.douguo.com/cookbook/177757.html
+#! source=豆果美食 douguo.com tier=blog
+# 口水鸡 (west)
+https://www.douguo.com/cookbook/1066172.html
+#! source=豆果美食 douguo.com tier=blog
+# 毛血旺 (west)
+https://www.douguo.com/cookbook/3304752.html
+#! source=豆果美食 douguo.com tier=blog
+# 毛血旺 (west)
+https://www.douguo.com/cookbook/2505678.html
+#! source=豆果美食 douguo.com tier=blog
+# 麻婆豆腐 (west)
+https://www.douguo.com/cookbook/1716561.html
+#! source=豆果美食 douguo.com tier=blog
+# 麻婆豆腐 (west)
+https://www.douguo.com/cookbook/1301396.html
+#! source=豆果美食 douguo.com tier=blog
+# 水煮牛肉 (west)
+https://www.douguo.com/cookbook/3013318.html
+#! source=豆果美食 douguo.com tier=blog
+# 水煮牛肉 (west)
+https://www.douguo.com/cookbook/3354842.html
+#! source=豆果美食 douguo.com tier=blog
+# 鱼香肉丝 (west)
+https://www.douguo.com/cookbook/3127597.html
+#! source=豆果美食 douguo.com tier=blog
+# 鱼香肉丝 (west)
+https://www.douguo.com/cookbook/218910.html
+#! source=豆果美食 douguo.com tier=blog
+# 新疆大盘鸡 (west)
+https://www.douguo.com/cookbook/2447085.html
+#! source=豆果美食 douguo.com tier=blog
+# 新疆大盘鸡 (west)
+https://www.douguo.com/cookbook/1076677.html
+#! source=豆果美食 douguo.com tier=blog
+# 羊肉泡馍 (west)
+https://www.douguo.com/cookbook/1632943.html
+#! source=豆果美食 douguo.com tier=blog
+# 羊肉泡馍 (west)
+https://www.douguo.com/cookbook/1470806.html
+#! source=豆果美食 douguo.com tier=blog
+# 过桥米线 (west)
+https://www.douguo.com/cookbook/1491042.html
+#! source=豆果美食 douguo.com tier=blog
+# 过桥米线 (west)
+https://www.douguo.com/cookbook/2449797.html
+#! source=豆果美食 douguo.com tier=blog
+# 东坡肉 (east)
+https://www.douguo.com/cookbook/1627898.html
+#! source=豆果美食 douguo.com tier=blog
+# 东坡肉 (east)
+https://www.douguo.com/cookbook/1728286.html
+#! source=豆果美食 douguo.com tier=blog
+# 佛跳墙 (east)
+https://www.douguo.com/cookbook/1619879.html
+#! source=豆果美食 douguo.com tier=blog
+# 佛跳墙 (east)
+https://www.douguo.com/cookbook/2311434.html?f=www
+#! source=豆果美食 douguo.com tier=blog
+# 本帮红烧肉 (east)
+https://www.douguo.com/cookbook/1392394.html
+#! source=豆果美食 douguo.com tier=blog
+# 本帮红烧肉 (east)
+https://www.douguo.com/cookbook/2526604.html
+#! source=豆果美食 douguo.com tier=blog
+# 红烧狮子头 (east)
+https://www.douguo.com/cookbook/1384292.html
+#! source=豆果美食 douguo.com tier=blog
+# 红烧狮子头 (east)
+https://www.douguo.com/cookbook/1264841.html
+#! source=豆果美食 douguo.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://www.douguo.com/cookbook/2413236.html
+#! source=豆果美食 douguo.com tier=blog
+# 蚵仔煎 闽南 海蛎煎 (east)
+https://www.douguo.com/cookbook/811268.html
+#! source=豆果美食 douguo.com tier=blog
+# 热干面 (east)
+http://www.douguo.com/cookbook/1205083.html
+#! source=豆果美食 douguo.com tier=blog
+# 热干面 (east)
+https://www.douguo.com/cookbook/3180226.html
+#! source=豆果美食 douguo.com tier=blog
+# 三杯鸡 (east)
+https://www.douguo.com/cookbook/175083.html
+#! source=豆果美食 douguo.com tier=blog
+# 三杯鸡 (east)
+https://www.douguo.com/cookbook/1483084.html
+#! source=豆果美食 douguo.com tier=blog
+# 西湖醋鱼 (east)
+https://www.douguo.com/cookbook/2381590.html
+#! source=豆果美食 douguo.com tier=blog
+# 西湖醋鱼 (east)
+https://www.douguo.com/cookbook/1497483.html

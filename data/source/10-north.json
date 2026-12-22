@@ -9,7 +9,7 @@
       "家庭のオーブンでは吊るし焼きができないため、網にのせ、天板に水を張って焼くと近い仕上がりになる。"
     ],
     "slug": "beijing-kaoya",
-    "title_ja": "北京ダック",
+    "title_ja": "ペキンダック（皮を香ばしく焼いた鴨を薄餅で包んで食べる北京の名菜）",
     "title_zh": "北京烤鸭",
     "province": "beijing",
     "cuisine": "beijing",
@@ -85,7 +85,8 @@
         "ja": "小麦粉を熱湯でこねて薄く焼いた薄餅に、皮付きの肉、甜麺醤、白髪ねぎ、きゅうりを巻いて食べる。",
         "zh": "片下带皮鸭肉，配薄饼、甜面酱、葱丝和黄瓜条卷食。"
       }
-    ]
+    ],
+    "title_kana": "ペキンダック"
   },
   {
     "data_status": "sample",
@@ -95,7 +96,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "zhajiang-mian",
-    "title_ja": "北京炸醤麺",
+    "title_ja": "ジャージャーメン（甘辛い肉味噌をのせた北京の和え麺）",
     "title_zh": "北京炸酱面",
     "province": "beijing",
     "cuisine": "beijing",
@@ -171,7 +172,8 @@
         "ja": "炸醤をのせ、きゅうりの千切りとゆでもやしを添えてよく混ぜる。",
         "zh": "浇上炸酱，配黄瓜丝和焯过的豆芽，拌匀即食。"
       }
-    ]
+    ],
+    "title_kana": "ジャージャーメン"
   },
   {
     "data_status": "sample",
@@ -181,7 +183,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "cong-bao-yangrou",
-    "title_ja": "羊肉のねぎ強火炒め",
+    "title_ja": "ツォンバオヤンロウ（羊肉とねぎを強火でさっと炒める山東の料理）",
     "title_zh": "葱爆羊肉",
     "province": "shandong",
     "cuisine": "shandong",
@@ -262,7 +264,8 @@
         "ja": "塩で味を整えてごま油を回しかけ、ねぎがしんなりしたら火を止める。",
         "zh": "加盐调味，淋香油，葱段断生即可出锅。"
       }
-    ]
+    ],
+    "title_kana": "ツォンバオヤンロウ"
   },
   {
     "data_status": "sample",
@@ -272,7 +275,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "tangcu-liyu",
-    "title_ja": "鯉の甘酢あんかけ",
+    "title_ja": "タンツーリーユイ（揚げた鯉に甘酢あんをかける山東の名菜）",
     "title_zh": "糖醋鲤鱼",
     "province": "shandong",
     "cuisine": "shandong",
@@ -368,7 +371,8 @@
         "ja": "熱いあんを揚げた魚にかける。",
         "zh": "趁热将糖醋汁浇在鱼身上。"
       }
-    ]
+    ],
+    "title_kana": "タンツーリーユイ"
   },
   {
     "data_status": "sample",
@@ -378,7 +382,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "guobaorou",
-    "title_ja": "豚肉の甘酢カリカリ揚げ",
+    "title_ja": "グオバオロウ（衣をつけて揚げた豚肉に甘酢あんを絡める東北の料理）",
     "title_zh": "锅包肉",
     "province": "heilongjiang",
     "cuisine": "dongbei",
@@ -474,7 +478,8 @@
         "ja": "揚げた肉を入れ、素早く絡めて皿に盛る。",
         "zh": "倒入炸好的肉片，快速翻匀出锅。"
       }
-    ]
+    ],
+    "title_kana": "グオバオロウ"
   },
   {
     "data_status": "sample",
@@ -484,7 +489,7 @@
     "source_area": "mainland",
     "notes_alt": [],
     "slug": "daoxiaomian",
-    "title_ja": "刀削麺",
+    "title_ja": "トウショウメン（生地の塊を包丁で削ぎ落として茹でる山西の麺）",
     "title_zh": "刀削面",
     "province": "shanxi",
     "cuisine": "shanxi",
@@ -560,6 +565,7 @@
         "ja": "麺が浮いたらすくい、卤をかけ、老陳酢を回しかけてねぎを散らす。",
         "zh": "面浮起后捞出，浇上卤，淋老陈醋，撒葱花。"
       }
-    ]
+    ],
+    "title_kana": "トウショウメン"
   }
 ]
